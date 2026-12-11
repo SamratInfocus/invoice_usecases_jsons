@@ -92,7 +92,8 @@
           "id": "Z",
           "percent": 0,
           "taxSchemeID": "VAT"
-        }
+        },
+        "classificationListVersionID": "1.0"
       },
       "price": {
         "priceAmount": 100,

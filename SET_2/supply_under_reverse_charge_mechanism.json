@@ -92,7 +92,8 @@
           "percent": 5,
           "taxSchemeID": "VAT"
         },
-        "natureCode": "DL8.48.3.1"
+        "natureCode": "DL8.48.3.1",
+        "classificationListVersionID": "1.0"
       },
       "price": {
         "priceAmount": 100,

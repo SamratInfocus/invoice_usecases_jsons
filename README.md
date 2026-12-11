@@ -141,7 +141,7 @@ Main index:
     <tr>
       <td><code>UNCL7143</code></td>
       <td>Item type identification code</td>
-      <td><code>item.classificationListID</code> as <code>cbc:ItemClassificationCode/@listID</code>; used with <code>item.itemClassificationCode</code></td>
+      <td><code>item.classificationListID</code> as <code>cbc:ItemClassificationCode/@listID</code>; <code>item.classificationListVersionID</code> as <code>@listVersionID</code>; used with <code>item.itemClassificationCode</code></td>
       <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7143/" target="_blank" rel="noopener noreferrer">Open item ID codelist</a></td>
     </tr>
     <tr>
