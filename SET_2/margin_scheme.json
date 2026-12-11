@@ -39,16 +39,16 @@
   },
   "taxTotals": [
     {
-      "taxAmount": 45,
+      "taxAmount": 0,
       "currencyID": "AED",
       "taxIncludedIndicator": false,
       "taxSubtotals": [
         {
           "taxableAmount": 900,
-          "taxAmount": 45,
+          "taxAmount": 0,
           "currencyID": "AED",
           "taxCategory": {
-            "id": "S",
+            "id": "N",
             "percent": 5,
             "taxSchemeID": "VAT"
           }
@@ -59,8 +59,8 @@
   "legalMonetaryTotal": {
     "lineExtensionAmount": 900,
     "taxExclusiveAmount": 900,
-    "taxInclusiveAmount": 945,
-    "payableAmount": 945,
+    "taxInclusiveAmount": 900,
+    "payableAmount": 900,
     "currencyID": "AED"
   },
   "invoiceLines": [
@@ -88,7 +88,7 @@
         "itemClassificationCode": "847130",
         "classificationListID": "HS",
         "classifiedTaxCategory": {
-          "id": "S",
+          "id": "N",
           "percent": 5,
           "taxSchemeID": "VAT"
         }
@@ -100,8 +100,8 @@
         "baseAmount": 100
       },
       "itemPriceExtension": {
-        "amount": 945,
-        "taxAmount": 45
+        "amount": 900,
+        "taxAmount": 0
       }
     }
   ],

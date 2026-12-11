@@ -123,6 +123,7 @@
           "currencyID": "AED",
           "taxCategory": {
             "id": "E",
+            "percent": 0,
             "taxSchemeID": "VAT"
           }
         },
@@ -132,6 +133,7 @@
           "currencyID": "AED",
           "taxCategory": {
             "id": "O",
+            "percent": 0,
             "taxSchemeID": "VAT"
           }
         },
@@ -213,6 +215,7 @@
         "name": "Local Passenger Transport",
         "classifiedTaxCategory": {
           "id": "E",
+          "percent": 0,
           "taxSchemeID": "VAT",
           "taxExemptionReasonCode": "DL8.46.4",
           "taxExemptionReason": "Local passenger transport"
@@ -243,6 +246,7 @@
         "name": "Out of Scope Fee",
         "classifiedTaxCategory": {
           "id": "O",
+          "percent": 0,
           "taxSchemeID": "VAT"
         },
         "commodityCode": "S",

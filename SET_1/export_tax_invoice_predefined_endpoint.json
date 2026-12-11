@@ -22,6 +22,8 @@
     "legalCompanyID": "CN0102000001123",
     "tradeName": "Export Traders",
     "postalZone": "6000",
+    "taxCompanyID": "300000000000003",
+    "taxSchemeID": "VAT",
     "legalSchemeAgencyID": "PAS",
     "legalSchemeAgencyName": "AU",
     "contact": {

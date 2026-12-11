@@ -48,6 +48,7 @@
       "currencyID": "AED",
       "taxCategory": {
         "id": "O",
+        "percent": 0,
         "taxSchemeID": "VAT"
       }
     }
@@ -74,6 +75,7 @@
           "currencyID": "AED",
           "taxCategory": {
             "id": "O",
+            "percent": 0,
             "taxSchemeID": "VAT"
           }
         }

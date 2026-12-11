@@ -1,17 +1,26 @@
-# Invoice Use-case JSONs
+# Emteja Invoice Use-case JSONs
 
-This folder contains ready-to-submit External ERP invoice payloads for UAE PINT AE use cases.
+This folder contains ready-to-submit External ERP invoice payloads for **Emteja** UAE PINT AE use cases.
 
-## Folder layout
+## Quick Links
+
+- [Folder Layout](#folder-layout)
+- [PINT AE Transaction Type Codes](#pint-ae-transaction-type-codes)
+- [PINT AE Rules Matrix](#pint-ae-rules-matrix)
+- [Correct Use-case Examples](#correct-use-case-examples)
+- [External ERP Submission](#external-erp-submission)
+- [Excel Upload Column Mapping](#excel-upload-column-mapping)
+
+## Folder Layout
 
 - `SET_1/` — original one-file-per-use-case JSON payloads.
-- `SET_2/` — regenerated one-file-per-use-case payloads plus:
+- `SET_2/` — regenerated one-file-per-use-case JSON payloads plus:
   - `all_invoice_variations_bulk_request.json`
   - `all_invoice_variations_bulk_response.json`
 
 Payloads use the `StandardInvoiceDTO` JSON shape consumed by the External ERP intake flow. The company `SELF` seller profile is normally resolved by the backend, so the use-case JSONs focus on invoice header, buyer/customer, payment, tax totals, and line details.
 
-## PINT AE transaction type codes
+## PINT AE Transaction Type Codes
 
 `profileExecutionID` is the 8-bit PINT AE `BTAE-02` transaction flag.
 
@@ -28,14 +37,86 @@ Payloads use the `StandardInvoiceDTO` JSON shape consumed by the External ERP in
 
 > Note: the backend field is currently named `principleId` for the PINT AE Principal ID (`BTAE-14`). Keep this spelling in JSON payloads until the API model is renamed.
 
-## Correct use-case examples
+## PINT AE Rules Matrix
+
+Use this matrix to choose the correct JSON fields for each Emteja invoice use case.
+
+### Document type rules
+
+| `invoiceTypeCode` | Document | Notes |
+|---|---|---|
+| `380` | Tax invoice / commercial invoice | Standard invoice root. |
+| `381` | Credit note | Requires credit note reason when applicable. |
+| `383` | Debit note | Use only when supported by the target environment. |
+| `386` | Prepayment invoice | Use only when supported by the target environment. |
+| `389` | Self-billed invoice | Uses self-billing customization/profile. |
+| `261` | Self-billed credit note | Uses self-billing customization/profile. |
+
+### Transaction flag rules
+
+| Bit | `profileExecutionID` | Use case | Required JSON fields | Main validation rule | XML target |
+|---|---|---|---|---|---|
+| 1 | `10000000` | Free Trade Zone supply | `beneficiaryId` | Beneficiary ID is mandatory. | `cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID` |
+| 2 | `01000000` | Deemed supply | Buyer endpoint `9900000097` | Buyer endpoint must be the predefined deemed-supply endpoint. Payment due date is optional. | `cac:AccountingCustomerParty/cac:Party/cbc:EndpointID` |
+| 3 | `00100000` | Margin scheme | None extra | Must not be combined with Summary invoice. | `cbc:ProfileExecutionID` |
+| 4 | `00010000` | Summary invoice | `invoiceStartDate`, `invoiceEndDate` | Invoicing period is mandatory. Must not be combined with Deemed Supply or Margin Scheme. | `cac:InvoicePeriod/cbc:StartDate`, `cbc:EndDate` |
+| 5 | `00001000` | Continuous supply | `contractReference`, `invoiceStartDate`, `invoiceEndDate`, `frequencyOfBilling` | Contract, invoicing period, and billing frequency are mandatory. | `cac:ContractDocumentReference`, `cac:InvoicePeriod/cbc:DescriptionCode` |
+| 6 | `00000100` | Disclosed agent billing | `principleId` | Principal ID is mandatory and must differ from seller identifier/TRN. | `cac:SellerSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID` |
+| 7 | `00000010` | E-commerce supply | Delivery details | Delivery details are mandatory. UAE delivery region must be a valid emirate code. | `cac:Delivery` |
+| 8 | `00000001` | Export supply | Export buyer/delivery/tax details | Delivery country must not be `AE`; export tax/category rules apply. | Buyer/delivery/tax XML |
+
+### Period and billing frequency rules
+
+| Use case | Required fields | Notes |
+|---|---|---|
+| Summary invoice | `invoiceStartDate`, `invoiceEndDate` | `frequencyOfBilling` is not required. |
+| Continuous supply | `contractReference`, `invoiceStartDate`, `invoiceEndDate`, `frequencyOfBilling` | `frequencyOfBilling` is emitted as `cbc:DescriptionCode`. |
+
+Allowed billing frequency examples:
+
+| Code | Meaning |
+|---|---|
+| `DLY` | Daily |
+| `WKY` | Weekly |
+| `Q15` | Every 15 days |
+| `MTH` | Monthly |
+| `Q45` | Every 45 days |
+| `Q60` | Every 60 days |
+| `QTR` | Quarterly |
+| `HYR` | Half yearly |
+| `YRL` | Yearly |
+| `OTH` | Other |
+
+If `frequencyOfBilling` is `OTH`, add a clear explanatory note where the target workflow requires it.
+
+### Credit note rules
+
+| Field | Required when | Notes |
+|---|---|---|
+| `creditNoteReasonCode` | Credit note use cases except pure volume discount handling where configured otherwise | Emitted in `cac:DiscrepancyResponse/cbc:ResponseCode`. |
+| `precedingInvoiceReferences` | Credit note references an earlier invoice | Emitted as `cac:BillingReference`. |
+| `principleId` | Disclosed agent billing credit note (`00000100`) | Same rule as invoice: Principal ID is mandatory. |
+
+### Excel upload rules
+
+| Excel column key | JSON field | Required when |
+|---|---|---|
+| `beneficiary_id` | `beneficiaryId` | Free Trade Zone supply (`10000000`) |
+| `principal_id` | `principleId` | Disclosed agent billing (`00000100`) |
+| `period_start` | `invoiceStartDate` | Summary / Continuous supply |
+| `period_end` | `invoiceEndDate` | Summary / Continuous supply |
+| `contract_reference` | `contractReference` | Continuous supply |
+
+The Excel mapper carries these columns into the same DTO/XML fields used by direct JSON API payloads.
+
+## Correct Use-case Examples
 
 ### Continuous supply
 
-File examples:
+Files:
 
-- `SET_1/continuous_supply_tax_invoice.json`
-- `SET_2/continuous_supplies.json`
+- `continuous_supply_tax_invoice.json`
+- `continuous_supplies.json`
 
 Required JSON header fields:
 
@@ -65,10 +146,9 @@ Generated XML:
 
 ### Summary invoice
 
-File examples:
+Files:
 
-- `SET_1/summary_tax_invoice.json`
-- `SET_2/summary_tax_invoice.json`
+- `summary_tax_invoice.json`
 
 Required JSON header fields:
 
@@ -92,10 +172,10 @@ Generated XML:
 
 ### Free Trade Zone supply
 
-File examples:
+Files:
 
-- `SET_1/free_trade_zone_supply_tax_invoice.json`
-- `SET_2/supply_involving_free_trade_zone.json`
+- `free_trade_zone_supply_tax_invoice.json`
+- `supply_involving_free_trade_zone.json`
 
 Required JSON header fields:
 
@@ -121,11 +201,11 @@ Generated XML:
 
 ### Disclosed agent billing
 
-File examples:
+Files:
 
-- `SET_1/disclosed_agent_billing_tax_invoice.json`
-- `SET_2/disclosed_agent_billing.json`
-- `SET_2/disclosed_agent_billing_tax_credit_note.json`
+- `disclosed_agent_billing_tax_invoice.json`
+- `disclosed_agent_billing.json`
+- `disclosed_agent_billing_tax_credit_note.json`
 
 Required JSON header fields:
 
@@ -151,25 +231,41 @@ Generated XML:
 
 ## External ERP submission
 
-Submit a single use-case JSON:
+Use the dev API host:
 
-```bash
-curl -X POST "http://localhost:8080/api/v1/integration/sap/EXTERNAL_ERP_INVOICE" \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: <YOUR_API_KEY>" \
-  -d @generated-external-erp-payloads/invoice_usecases_jsons/SET_1/continuous_supply_tax_invoice.json
+```text
+http://dev-api.emteja.com/
 ```
 
-Submit the bulk SET_2 payload:
+Endpoint:
 
-```bash
-curl -X POST "http://localhost:8080/api/v1/integration/sap/EXTERNAL_ERP_INVOICE" \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: <YOUR_API_KEY>" \
-  -d @generated-external-erp-payloads/invoice_usecases_jsons/SET_2/all_invoice_variations_bulk_request.json
+```text
+POST /api/v1/integration/sap/EXTERNAL_ERP_INVOICE
 ```
 
-## Excel upload column mapping
+### Submit one JSON file
+
+Run the command from the folder that contains the JSON file.
+
+```bash
+curl -X POST "http://dev-api.emteja.com/api/v1/integration/sap/EXTERNAL_ERP_INVOICE" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: <YOUR_API_KEY>" \
+  -d @continuous_supply_tax_invoice.json
+```
+
+### Submit a bulk JSON file
+
+Run the command from the folder that contains the bulk request file.
+
+```bash
+curl -X POST "http://dev-api.emteja.com/api/v1/integration/sap/EXTERNAL_ERP_INVOICE" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: <YOUR_API_KEY>" \
+  -d @all_invoice_variations_bulk_request.json
+```
+
+## Excel Upload Column Mapping
 
 The Excel upload template uses these conditional columns:
 

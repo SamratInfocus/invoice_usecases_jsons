@@ -21,6 +21,8 @@
     "legalCompanyID": "112345679000001",
     "tradeName": "Infocus Technologies LLC FZ",
     "postalZone": "10001",
+    "taxCompanyID": "104217797000003",
+    "taxSchemeID": "VAT",
     "legalSchemeAgencyID": "TL",
     "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
     "contact": {

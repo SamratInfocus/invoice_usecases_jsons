@@ -112,12 +112,12 @@
   "buyerAccountingReference": "ACCT-4025",
   "delivery": {
     "actualDeliveryDate": "2026-12-12",
-    "locationID": "DXB-EXPORT",
+    "locationID": "RUH-EXPORT",
     "locationSchemeID": "0088",
-    "streetName": "Jebel Ali Free Zone",
-    "cityName": "Dubai",
-    "countrySubentity": "DXB",
-    "countryCode": "AE",
+    "streetName": "King Fahd Road",
+    "cityName": "Riyadh",
+    "countrySubentity": "Riyadh",
+    "countryCode": "SA",
     "partyName": "Export Consignee"
   }
 }

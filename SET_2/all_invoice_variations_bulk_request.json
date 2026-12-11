@@ -1892,12 +1892,12 @@
     "buyerAccountingReference": "ACCT-4025",
     "delivery": {
       "actualDeliveryDate": "2026-12-12",
-      "locationID": "DXB-EXPORT",
+      "locationID": "RUH-EXPORT",
       "locationSchemeID": "0088",
-      "streetName": "Jebel Ali Free Zone",
-      "cityName": "Dubai",
-      "countrySubentity": "DXB",
-      "countryCode": "AE",
+      "streetName": "King Fahd Road",
+      "cityName": "Riyadh",
+      "countrySubentity": "Riyadh",
+      "countryCode": "SA",
       "partyName": "Export Consignee"
     }
   },
@@ -2015,12 +2015,12 @@
     "buyerAccountingReference": "ACCT-4025",
     "delivery": {
       "actualDeliveryDate": "2026-12-12",
-      "locationID": "DXB-EXPORT",
+      "locationID": "RUH-EXPORT",
       "locationSchemeID": "0088",
-      "streetName": "Jebel Ali Free Zone",
-      "cityName": "Dubai",
-      "countrySubentity": "DXB",
-      "countryCode": "AE",
+      "streetName": "King Fahd Road",
+      "cityName": "Riyadh",
+      "countrySubentity": "Riyadh",
+      "countryCode": "SA",
       "partyName": "Export Consignee"
     }
   },
@@ -2065,16 +2065,16 @@
     },
     "taxTotals": [
       {
-        "taxAmount": 45,
+        "taxAmount": 0,
         "currencyID": "AED",
         "taxIncludedIndicator": false,
         "taxSubtotals": [
           {
             "taxableAmount": 900,
-            "taxAmount": 45,
+            "taxAmount": 0,
             "currencyID": "AED",
             "taxCategory": {
-              "id": "S",
+              "id": "N",
               "percent": 5,
               "taxSchemeID": "VAT"
             }
@@ -2085,8 +2085,8 @@
     "legalMonetaryTotal": {
       "lineExtensionAmount": 900,
       "taxExclusiveAmount": 900,
-      "taxInclusiveAmount": 945,
-      "payableAmount": 945,
+      "taxInclusiveAmount": 900,
+      "payableAmount": 900,
       "currencyID": "AED"
     },
     "invoiceLines": [
@@ -2114,7 +2114,7 @@
           "itemClassificationCode": "847130",
           "classificationListID": "HS",
           "classifiedTaxCategory": {
-            "id": "S",
+            "id": "N",
             "percent": 5,
             "taxSchemeID": "VAT"
           }
@@ -2126,8 +2126,8 @@
           "baseAmount": 100
         },
         "itemPriceExtension": {
-          "amount": 945,
-          "taxAmount": 45
+          "amount": 900,
+          "taxAmount": 0
         }
       }
     ],
@@ -3416,7 +3416,18 @@
     "orderReference": "PO-026",
     "contractReference": "CON-026",
     "projectReference": "PRJ-026",
-    "buyerAccountingReference": "ACCT-4025"
+    "buyerAccountingReference": "ACCT-4025",
+    "delivery": {
+      "actualDeliveryDate": "2026-12-11",
+      "locationID": "ECOM-ADDR-01",
+      "locationSchemeID": "0088",
+      "streetName": "Al Wasl Road, Villa 12",
+      "cityName": "Dubai",
+      "postalZone": "50001",
+      "countrySubentity": "DXB",
+      "countryCode": "AE",
+      "partyName": "Infocus Technologies LLC FZ"
+    }
   },
   {
     "customizationID": "urn:peppol:pint:billing-1@ae-1",

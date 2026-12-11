@@ -15,12 +15,6 @@
   "buyerAccountingReference": "4025:123:4343",
   "paymentTerms": "Annual volume rebate",
   "creditNoteReasonCode": "VD",
-  "precedingInvoiceReferences": [
-    {
-      "id": "INV-STD-001",
-      "issueDate": "2026-12-01"
-    }
-  ],
   "customer": {
     "endpointID": "1042177970",
     "endpointSchemeID": "0235",

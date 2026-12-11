@@ -81,6 +81,7 @@
           "currencyID": "AED",
           "taxCategory": {
             "id": "E",
+            "percent": 0,
             "taxSchemeID": "VAT"
           }
         }
@@ -137,6 +138,7 @@
         "name": "Local Shuttle Service",
         "classifiedTaxCategory": {
           "id": "E",
+          "percent": 0,
           "taxSchemeID": "VAT",
           "taxExemptionReasonCode": "DL8.46.4",
           "taxExemptionReason": "Local passenger transport"

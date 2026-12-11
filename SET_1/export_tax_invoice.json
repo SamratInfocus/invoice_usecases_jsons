@@ -22,6 +22,10 @@
     "legalCompanyID": "CN0102000001123",
     "tradeName": "Pacific Export Imports",
     "postalZone": "6000",
+    "taxCompanyID": "51824753556",
+    "taxSchemeID": "VAT",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Australian Securities and Investments Commission",
     "contact": {
       "email": "ap@alnoor.ae",
       "phone": "+971502345678"

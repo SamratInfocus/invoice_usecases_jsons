@@ -109,5 +109,16 @@
   "orderReference": "PO-026",
   "contractReference": "CON-026",
   "projectReference": "PRJ-026",
-  "buyerAccountingReference": "ACCT-4025"
+  "buyerAccountingReference": "ACCT-4025",
+  "delivery": {
+    "actualDeliveryDate": "2026-12-11",
+    "locationID": "ECOM-ADDR-01",
+    "locationSchemeID": "0088",
+    "streetName": "Al Wasl Road, Villa 12",
+    "cityName": "Dubai",
+    "postalZone": "50001",
+    "countrySubentity": "DXB",
+    "countryCode": "AE",
+    "partyName": "Infocus Technologies LLC FZ"
+  }
 }

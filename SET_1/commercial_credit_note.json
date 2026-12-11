@@ -52,6 +52,7 @@
           "currencyID": "AED",
           "taxCategory": {
             "id": "O",
+            "percent": 0,
             "taxSchemeID": "VAT"
           }
         },
@@ -87,6 +88,7 @@
         "name": "Out of Scope Commercial Reversal",
         "classifiedTaxCategory": {
           "id": "O",
+          "percent": 0,
           "taxSchemeID": "VAT"
         },
         "commodityCode": "S",
