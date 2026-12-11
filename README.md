@@ -6,6 +6,7 @@ This folder contains ready-to-submit External ERP invoice payloads for **Emteja*
 
 - [Folder Layout](#folder-layout)
 - [PINT AE Transaction Type Codes](#pint-ae-transaction-type-codes)
+- [Official PINT AE Codelist Links](#official-pint-ae-codelist-links)
 - [PINT AE Rules Matrix](#pint-ae-rules-matrix)
 - [Correct Use-case Examples](#correct-use-case-examples)
 - [External ERP Submission](#external-erp-submission)
@@ -36,6 +37,44 @@ Payloads use the `StandardInvoiceDTO` JSON shape consumed by the External ERP in
 | `00000001` | Export supply | export buyer/delivery/tax fields | export-specific buyer/delivery/tax XML |
 
 > Note: the backend field is currently named `principleId` for the PINT AE Principal ID (`BTAE-14`). Keep this spelling in JSON payloads until the API model is renamed.
+
+## Official PINT AE Codelist Links
+
+Use the official Peppol PINT AE 1.0.5 codelists when preparing Emteja JSON payloads, Excel upload values, or validating generated XML.
+
+Main index:
+
+- [PINT AE 1.0.5 Invoice Transaction codelists](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/)
+
+| Identifier | Codelist | Link |
+|---|---|---|
+| `ICD` | ISO 6523 ICD list | [Open ICD codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ICD/) |
+| `EAS` | Electronic Address Scheme | [Open EAS codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/eas/) |
+| `UNCL1001` | Invoice type / document name codes | [Open invoice type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1001-inv/) |
+| `AE-TransType` | UAE transaction type flags | [Open transaction type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/transactiontype/) |
+| `AE-FreqBill` | Billing frequency codes | [Open frequency codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/FreqBilling/) |
+| `AETaxCat` | AE VAT category codes | [Open VAT category codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxCategoryCodes/) |
+| `AE-Exempt` | VAT exemption reason codes | [Open exemption reason codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxExemptionCodes/) |
+| `AE-GoodsType` | Type of goods/services subject to RCM | [Open goods type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/GoodsType/) |
+| `AE-ItemType` | Item type | [Open item type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ItemType/) |
+| `UNCL7143` | Item type identification code | [Open item ID codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7143/) |
+| `UNCL5189` | Allowance reason code | [Open allowance codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL5189/) |
+| `UNCL7161` | Charge reason code | [Open charge codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7161/) |
+| `UNCL4461` | Payment means codes | [Open payment means codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL4461/) |
+| `UNCL1153` | Invoiced object identifier scheme | [Open object identifier codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1153/) |
+| `UNECERec20` | Unit of measure codes | [Open unit codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNECERec20/) |
+| `ISO4217` | Currency codes | [Open currency codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO4217/) |
+| `ISO3166-1:Alpha2` | Country codes | [Open country codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO3166/) |
+| `IANAMT` | Media / MIME type codes | [Open media type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/MimeCode/) |
+
+### ICD usage notes
+
+- Use the [ISO 6523 ICD list](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ICD/) for identifier `schemeID` values on party identifiers, legal registration identifiers, delivery location identifiers, and item standard identifiers where PINT AE requires an ICD scheme.
+- For UAE Peppol electronic addresses, use `0235` where the party is identified by UAE Tax Identification Number / TRN.
+- Predefined UAE endpoint values used by Emteja examples:
+  - `9900000097` — deemed supply buyer endpoint
+  - `9900000098` — domestic non-Peppol buyer endpoint
+  - `9900000099` — export non-Peppol buyer endpoint
 
 ## PINT AE Rules Matrix
 
