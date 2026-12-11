@@ -11,6 +11,7 @@ Website: [https://emteja.com/](https://emteja.com/)
 - [Folder Layout](#folder-layout)
 - [PINT AE Transaction Type Codes](#pint-ae-transaction-type-codes)
 - [Official PINT AE Codelist Links](#official-pint-ae-codelist-links)
+- [Emteja Platform Codelists](#emteja-platform-codelists)
 - [PINT AE Rules Matrix](#pint-ae-rules-matrix)
 - [Correct Use-case Examples](#correct-use-case-examples)
 - [External ERP Submission](#external-erp-submission)
@@ -179,6 +180,108 @@ Main index:
   - `9900000097` — deemed supply buyer endpoint
   - `9900000098` — domestic non-Peppol buyer endpoint
   - `9900000099` — export non-Peppol buyer endpoint
+
+## Emteja Platform Codelists
+
+These codelists are used by the Emteja API, UI dropdowns, Excel upload templates, validation rules, and XML generation. Some are official PINT AE codelists; others are Emteja platform master data that support PINT AE field capture.
+
+<table>
+  <thead>
+    <tr>
+      <th>Codelist</th>
+      <th>Platform key / table</th>
+      <th>Used in Emteja key / field</th>
+      <th>Source / reference</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Legal Registration Authorities</td>
+      <td><code>cl_authority</code> / legal-registration authority API alias</td>
+      <td><code>legalSchemeAgencyName</code>, seller/buyer <code>authorityName</code></td>
+      <td>Emteja platform master data</td>
+      <td>Used mainly when legal registration identifier type is <code>TL</code> trade license.</td>
+    </tr>
+    <tr>
+      <td>Legal Registration Identifier Types</td>
+      <td><code>cl_legal_registration_identifier_type</code></td>
+      <td><code>legalSchemeAgencyID</code>, seller/buyer legal registration type</td>
+      <td>Emteja platform master data aligned to PINT AE BTAE-15/BTAE-16</td>
+      <td>Common values: <code>TL</code>, <code>EID</code>, <code>PAS</code>, <code>CD</code>.</td>
+    </tr>
+    <tr>
+      <td>Tax Scheme Code</td>
+      <td><code>cl_tax_scheme_code</code></td>
+      <td><code>taxSchemeID</code>, <code>supplier.taxSchemeID</code>, <code>customer.taxSchemeID</code></td>
+      <td>Emteja platform master data / PINT AE rule requirement</td>
+      <td>PINT AE commonly requires <code>VAT</code>.</td>
+    </tr>
+    <tr>
+      <td>Global Exchange Rate</td>
+      <td><code>global_exchange_rate</code> / exchange-rate master</td>
+      <td><code>currencyExchangeRate</code>, <code>taxCurrencyCode</code>, API exchange-rate defaults</td>
+      <td>Emteja platform master data</td>
+      <td>Non-AED invoices require AED tax currency and a valid exchange rate.</td>
+    </tr>
+    <tr>
+      <td>PhoneCode</td>
+      <td><code>cl_phone_code</code></td>
+      <td>seller/buyer contact phone, party contact phone formatting</td>
+      <td>Emteja platform master data</td>
+      <td>Supports contact data capture; not emitted as a standalone PINT code.</td>
+    </tr>
+    <tr>
+      <td>State</td>
+      <td><code>cl_state</code></td>
+      <td><code>countrySubentity</code>, delivery region, UAE emirate validation</td>
+      <td>Emteja platform master data</td>
+      <td>UAE values include <code>AUH</code>, <code>DXB</code>, <code>SHJ</code>, <code>UAQ</code>, <code>FUJ</code>, <code>AJM</code>, <code>RAK</code>.</td>
+    </tr>
+    <tr>
+      <td>Transaction Type</td>
+      <td><code>cl_transaction_type</code></td>
+      <td><code>profileExecutionID</code>, API <code>invoiceTransactionTypeCode</code>, Excel <code>transaction_type</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/transactiontype/" target="_blank" rel="noopener noreferrer">Official AE-TransType codelist</a></td>
+      <td>Stores one-bit flags used to validate combined 8-bit transaction strings.</td>
+    </tr>
+    <tr>
+      <td>Credit Note Type Code</td>
+      <td><code>cl_creditnote_type_code</code></td>
+      <td>credit note document type categorization, <code>invoiceTypeCode</code> when value is <code>381</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1001-inv/" target="_blank" rel="noopener noreferrer">Official UNCL1001 invoice type codelist</a></td>
+      <td>Credit note document type is usually <code>381</code>.</td>
+    </tr>
+    <tr>
+      <td>Credit Note Reason Code</td>
+      <td><code>cl_creditnote_reason_code</code></td>
+      <td><code>creditNoteReasonCode</code></td>
+      <td>Emteja platform master data aligned to UAE PINT AE BTAE-03 rules</td>
+      <td>Examples: <code>DL8.61.1.A</code>, <code>DL8.61.1.B</code>, <code>DL8.61.1.C</code>, <code>DL8.61.1.D</code>, <code>DL8.61.1.E</code>, <code>VD</code>. Reason <code>VD</code> is volume discount.</td>
+    </tr>
+    <tr>
+      <td>Invoice Type Code Categories</td>
+      <td><code>invoice_type</code> / invoice type category master</td>
+      <td><code>invoiceTypeCategoryCode</code></td>
+      <td>Emteja platform master data</td>
+      <td>Business category values: <code>PRODUCT</code>, <code>SERVICE</code>, <code>MIXED</code>. This is not the same as <code>invoiceTypeCode</code>.</td>
+    </tr>
+    <tr>
+      <td>Item Type</td>
+      <td><code>cl_item_type</code></td>
+      <td><code>item.commodityCode</code>, Excel item type / goods-services-both selection</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ItemType/" target="_blank" rel="noopener noreferrer">Official AE-ItemType codelist</a></td>
+      <td>Used to distinguish goods, services, or both.</td>
+    </tr>
+    <tr>
+      <td>Item Type ID Codes</td>
+      <td><code>cl_item_type_id_code</code></td>
+      <td><code>item.itemStandardSchemeCode</code>, <code>itemStandardIdentifier</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7143/" target="_blank" rel="noopener noreferrer">Official UNCL7143 codelist</a></td>
+      <td>Used when an item has a standard identifier such as GTIN or another recognized item identifier scheme.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## PINT AE Rules Matrix
 
