@@ -109,5 +109,7 @@
   "orderReference": "PO-024",
   "contractReference": "CON-024",
   "projectReference": "PRJ-024",
-  "buyerAccountingReference": "ACCT-4025"
+  "buyerAccountingReference": "ACCT-4025",
+  "invoiceStartDate": "2026-11-01",
+  "invoiceEndDate": "2026-11-30"
 }

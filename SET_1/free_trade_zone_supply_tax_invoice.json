@@ -1,7 +1,7 @@
 {
   "customizationID": "urn:peppol:pint:billing-1@ae-1",
   "profileID": "urn:peppol:bis:billing",
-  "profileExecutionID": "00000000",
+  "profileExecutionID": "10000000",
   "id": "INV-FTZ-001",
   "uuid": "11111111-1111-4111-8111-000000000010",
   "issueDate": "2026-12-03",
@@ -9,6 +9,7 @@
   "invoiceTypeCode": "380",
   "documentCurrencyCode": "AED",
   "dueDate": "2027-01-02",
+  "beneficiaryId": "189098765401003",
   "paymentTerms": "Net 30 days",
   "customer": {
     "endpointID": "1042177970",

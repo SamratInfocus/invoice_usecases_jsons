@@ -50,7 +50,8 @@
         "id": "E",
         "percent": 0,
         "taxSchemeID": "VAT",
-        "taxExemptionReasonCode": "DL8.46.4"
+        "taxExemptionReasonCode": "DL8.46.4",
+        "taxExemptionReason": "Local passenger transport"
       }
     }
   ],

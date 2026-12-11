@@ -109,6 +109,7 @@
   "contractReference": "CON-029",
   "projectReference": "PRJ-029",
   "buyerAccountingReference": "ACCT-4025",
+  "principleId": "100998877600003",
   "creditNoteReasonCode": "DL8.61.1.D",
   "precedingInvoiceReferences": [
     {

@@ -109,5 +109,6 @@
   "orderReference": "PO-025",
   "contractReference": "CON-025",
   "projectReference": "PRJ-025",
-  "buyerAccountingReference": "ACCT-4025"
+  "buyerAccountingReference": "ACCT-4025",
+  "beneficiaryId": "189098765401003"
 }

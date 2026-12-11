@@ -9,6 +9,9 @@
   "invoiceTypeCode": "380",
   "documentCurrencyCode": "AED",
   "dueDate": "2027-01-02",
+  "invoiceStartDate": "2026-11-01",
+  "invoiceEndDate": "2026-11-30",
+  "frequencyOfBilling": "MTH",
   "contractReference": "CT-CONT-2026-01",
   "paymentTerms": "Monthly recurring billing",
   "customer": {

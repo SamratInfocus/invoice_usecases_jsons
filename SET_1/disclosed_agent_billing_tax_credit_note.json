@@ -1,7 +1,7 @@
 {
   "customizationID": "urn:peppol:pint:billing-1@ae-1",
   "profileID": "urn:peppol:bis:billing",
-  "profileExecutionID": "00000000",
+  "profileExecutionID": "00000100",
   "id": "CN-DAB-001",
   "uuid": "11111111-1111-4111-8111-000000000030",
   "issueDate": "2026-12-03",
@@ -9,6 +9,7 @@
   "invoiceTypeCode": "381",
   "documentCurrencyCode": "AED",
   "dueDate": "2027-01-02",
+  "principleId": "100998877600003",
   "buyerReference": "BR-CN-DAB-001",
   "orderReference": "PO-CN-DAB-001",
   "contractReference": "CT-CN-DAB-001",

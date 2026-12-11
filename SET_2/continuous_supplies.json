@@ -110,12 +110,7 @@
   "contractReference": "CON-003",
   "projectReference": "PRJ-003",
   "buyerAccountingReference": "ACCT-4025",
-  "invoicePeriodStartDate": "2026-10-01",
-  "invoicePeriodEndDate": "2026-10-31",
-  "frequencyOfBilling": "Monthly",
-  "billingFrequency": "Monthly",
-  "invoicePeriod": {
-    "startDate": "2026-10-01",
-    "endDate": "2026-10-31"
-  }
+  "invoiceStartDate": "2026-10-01",
+  "invoiceEndDate": "2026-10-31",
+  "frequencyOfBilling": "MTH"
 }
