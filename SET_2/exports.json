@@ -11,22 +11,22 @@
   "documentCurrencyCode": "AED",
   "paymentTerms": "Net 30 days",
   "customer": {
-    "registrationName": "Infocus Technologies LLC FZ",
-    "endpointID": "1042177970",
-    "endpointSchemeID": "0235",
-    "streetName": "King Fahd Road",
-    "cityName": "Riyadh",
-    "countrySubentity": "Riyadh",
-    "postalZone": "12211",
-    "countryCode": "SA",
-    "taxCompanyID": "300000000000003",
+    "registrationName": "Pacific Export Imports Pty Ltd",
+    "endpointID": "51824753556",
+    "endpointSchemeID": "0151",
+    "streetName": "100 St Georges Terrace",
+    "cityName": "Perth",
+    "countrySubentity": "WA",
+    "postalZone": "6000",
+    "countryCode": "AU",
+    "taxCompanyID": "51824753556",
     "taxSchemeID": "VAT",
-    "legalCompanyID": "SA-EXPORT-BUYER-001",
+    "legalCompanyID": "CN0102000001123",
     "legalSchemeAgencyID": "TL",
-    "legalSchemeAgencyName": "Saudi Ministry of Commerce",
+    "legalSchemeAgencyName": "Australian Securities and Investments Commission",
     "contact": {
-      "email": "ap@buyer.ae",
-      "phone": "+971500000000"
+      "email": "ap@pacificexport.au",
+      "phone": "+61890000000"
     }
   },
   "paymentMeans": {

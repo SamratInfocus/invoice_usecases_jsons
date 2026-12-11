@@ -11,8 +11,8 @@
   "documentCurrencyCode": "AED",
   "paymentTerms": "Net 30 days",
   "customer": {
-    "registrationName": "Infocus Technologies LLC FZ",
-    "endpointID": "1042177970",
+    "registrationName": "Al Riyadh Trading Co.",
+    "endpointID": "9900000099",
     "endpointSchemeID": "0235",
     "streetName": "King Fahd Road",
     "cityName": "Riyadh",
@@ -25,8 +25,8 @@
     "legalSchemeAgencyID": "TL",
     "legalSchemeAgencyName": "Saudi Ministry of Commerce",
     "contact": {
-      "email": "ap@buyer.ae",
-      "phone": "+971500000000"
+      "email": "ap@alriyadh.sa",
+      "phone": "+966110000000"
     }
   },
   "paymentMeans": {

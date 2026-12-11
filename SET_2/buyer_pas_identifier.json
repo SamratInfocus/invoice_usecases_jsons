@@ -21,9 +21,9 @@
     "countryCode": "AE",
     "taxCompanyID": "104217797000003",
     "taxSchemeID": "VAT",
-    "legalCompanyID": "123456",
-    "legalSchemeAgencyID": "TL",
-    "legalSchemeAgencyName": "Dubai Department of Economy and Tourism",
+    "legalCompanyID": "P1234567890",
+    "legalSchemeAgencyID": "PAS",
+    "legalSchemeAgencyName": "IN",
     "contact": {
       "email": "ap@buyer.ae",
       "phone": "+971500000000"

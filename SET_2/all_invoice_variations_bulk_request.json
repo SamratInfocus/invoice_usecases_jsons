@@ -22,9 +22,9 @@
       "countryCode": "AE",
       "taxCompanyID": "104217797000003",
       "taxSchemeID": "VAT",
-      "legalCompanyID": "123456",
-      "legalSchemeAgencyID": "TL",
-      "legalSchemeAgencyName": "Dubai Department of Economy and Tourism",
+      "legalCompanyID": "P1234567890",
+      "legalSchemeAgencyID": "PAS",
+      "legalSchemeAgencyName": "IN",
       "contact": {
         "email": "ap@buyer.ae",
         "phone": "+971500000000"
@@ -154,13 +154,23 @@
     },
     "taxTotals": [
       {
-        "taxAmount": 45,
+        "taxAmount": 50,
         "currencyID": "AED",
         "taxIncludedIndicator": false,
         "taxSubtotals": [
           {
-            "taxableAmount": 900,
-            "taxAmount": 45,
+            "taxableAmount": 150000,
+            "taxAmount": 0,
+            "currencyID": "AED",
+            "taxCategory": {
+              "id": "O",
+              "percent": 0,
+              "taxSchemeID": "VAT"
+            }
+          },
+          {
+            "taxableAmount": 1000,
+            "taxAmount": 50,
             "currencyID": "AED",
             "taxCategory": {
               "id": "S",
@@ -172,52 +182,67 @@
       }
     ],
     "legalMonetaryTotal": {
-      "lineExtensionAmount": 900,
-      "taxExclusiveAmount": 900,
-      "taxInclusiveAmount": 945,
-      "payableAmount": 945,
+      "lineExtensionAmount": 151000,
+      "taxExclusiveAmount": 151000,
+      "taxInclusiveAmount": 151050,
+      "payableAmount": 151050,
       "currencyID": "AED"
     },
     "invoiceLines": [
       {
         "id": "1",
-        "invoicedQuantity": 10,
-        "unitCode": "H87",
-        "lineExtensionAmount": 900,
+        "invoicedQuantity": 1,
+        "unitCode": "E48",
+        "lineExtensionAmount": 150000,
         "currencyID": "AED",
-        "allowanceCharges": [
-          {
-            "chargeIndicator": false,
-            "reasonCode": "95",
-            "reason": "Discount",
-            "amount": 100,
-            "currencyID": "AED"
-          }
-        ],
         "item": {
-          "description": "Laptop 14-inch, 16 GB RAM",
-          "name": "Laptop 14",
-          "itemStandardIdentifier": "06291001234567",
-          "itemStandardSchemeCode": "0160",
-          "commodityCode": "G",
-          "itemClassificationCode": "847130",
-          "classificationListID": "HS",
+          "description": "Commercial transaction not subject to VAT",
+          "name": "Out of Scope Commercial Supply",
+          "commodityCode": "S",
+          "serviceAccountingCode": "999799",
+          "classifiedTaxCategory": {
+            "id": "O",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
+        },
+        "price": {
+          "priceAmount": 150000,
+          "baseQuantity": 1,
+          "baseQuantityUnitCode": "E48",
+          "baseAmount": 150000
+        },
+        "itemPriceExtension": {
+          "amount": 150000,
+          "taxAmount": 0
+        }
+      },
+      {
+        "id": "2",
+        "invoicedQuantity": 1,
+        "unitCode": "E48",
+        "lineExtensionAmount": 1000,
+        "currencyID": "AED",
+        "item": {
+          "description": "Standard-rated commercial fee",
+          "name": "Standard Commercial Fee",
+          "commodityCode": "S",
+          "serviceAccountingCode": "998315",
           "classifiedTaxCategory": {
             "id": "S",
             "percent": 5,
             "taxSchemeID": "VAT"
-          },
-          "classificationListVersionID": "1.0"
+          }
         },
         "price": {
-          "priceAmount": 100,
+          "priceAmount": 1000,
           "baseQuantity": 1,
-          "baseQuantityUnitCode": "H87",
-          "baseAmount": 100
+          "baseQuantityUnitCode": "E48",
+          "baseAmount": 1000
         },
         "itemPriceExtension": {
-          "amount": 945,
-          "taxAmount": 45
+          "amount": 1050,
+          "taxAmount": 50
         }
       }
     ],
@@ -352,13 +377,12 @@
     "uuid": "cd5047f5-f088-482b-b8d6-318654f30d19",
     "issueDate": "2026-12-11",
     "issueTime": "10:15:00",
-    "dueDate": "2027-01-10",
     "invoiceTypeCode": "380",
     "documentCurrencyCode": "AED",
     "paymentTerms": "Net 30 days",
     "customer": {
       "registrationName": "Infocus Technologies LLC FZ",
-      "endpointID": "1042177970",
+      "endpointID": "9900000097",
       "endpointSchemeID": "0235",
       "streetName": "Sheikh Zayed Road",
       "cityName": "Dubai",
@@ -888,9 +912,7 @@
             "taxCategory": {
               "id": "E",
               "percent": 0,
-              "taxSchemeID": "VAT",
-              "taxExemptionReasonCode": "DL8.46.4",
-              "taxExemptionReason": "Local passenger transport"
+              "taxSchemeID": "VAT"
             }
           }
         ]
@@ -1437,9 +1459,7 @@
             "taxCategory": {
               "id": "E",
               "percent": 0,
-              "taxSchemeID": "VAT",
-              "taxExemptionReasonCode": "DL8.46.4",
-              "taxExemptionReason": "Local passenger transport"
+              "taxSchemeID": "VAT"
             }
           }
         ]
@@ -1805,22 +1825,22 @@
     "documentCurrencyCode": "AED",
     "paymentTerms": "Net 30 days",
     "customer": {
-      "registrationName": "Infocus Technologies LLC FZ",
-      "endpointID": "1042177970",
-      "endpointSchemeID": "0235",
-      "streetName": "King Fahd Road",
-      "cityName": "Riyadh",
-      "countrySubentity": "Riyadh",
-      "postalZone": "12211",
-      "countryCode": "SA",
-      "taxCompanyID": "300000000000003",
+      "registrationName": "Pacific Export Imports Pty Ltd",
+      "endpointID": "51824753556",
+      "endpointSchemeID": "0151",
+      "streetName": "100 St Georges Terrace",
+      "cityName": "Perth",
+      "countrySubentity": "WA",
+      "postalZone": "6000",
+      "countryCode": "AU",
+      "taxCompanyID": "51824753556",
       "taxSchemeID": "VAT",
-      "legalCompanyID": "SA-EXPORT-BUYER-001",
+      "legalCompanyID": "CN0102000001123",
       "legalSchemeAgencyID": "TL",
-      "legalSchemeAgencyName": "Saudi Ministry of Commerce",
+      "legalSchemeAgencyName": "Australian Securities and Investments Commission",
       "contact": {
-        "email": "ap@buyer.ae",
-        "phone": "+971500000000"
+        "email": "ap@pacificexport.au",
+        "phone": "+61890000000"
       }
     },
     "paymentMeans": {
@@ -1929,8 +1949,8 @@
     "documentCurrencyCode": "AED",
     "paymentTerms": "Net 30 days",
     "customer": {
-      "registrationName": "Infocus Technologies LLC FZ",
-      "endpointID": "1042177970",
+      "registrationName": "Al Riyadh Trading Co.",
+      "endpointID": "9900000099",
       "endpointSchemeID": "0235",
       "streetName": "King Fahd Road",
       "cityName": "Riyadh",
@@ -1943,8 +1963,8 @@
       "legalSchemeAgencyID": "TL",
       "legalSchemeAgencyName": "Saudi Ministry of Commerce",
       "contact": {
-        "email": "ap@buyer.ae",
-        "phone": "+971500000000"
+        "email": "ap@alriyadh.sa",
+        "phone": "+966110000000"
       }
     },
     "paymentMeans": {
@@ -2380,16 +2400,7 @@
     "orderReference": "PO-018",
     "contractReference": "CON-018",
     "projectReference": "PRJ-018",
-    "buyerAccountingReference": "ACCT-4025",
-    "taxRepresentative": {
-      "name": "UAE Tax Representative LLC",
-      "streetName": "Business Bay",
-      "cityName": "Dubai",
-      "countrySubentity": "DXB",
-      "countryCode": "AE",
-      "taxCompanyID": "100000000000003",
-      "taxSchemeID": "VAT"
-    }
+    "buyerAccountingReference": "ACCT-4025"
   },
   {
     "customizationID": "urn:peppol:pint:billing-1@ae-1",
@@ -2508,17 +2519,22 @@
   {
     "customizationID": "urn:peppol:pint:billing-1@ae-1",
     "profileID": "urn:peppol:bis:billing",
-    "profileExecutionID": "00000000",
+    "profileExecutionID": "10001010",
     "id": "STANDARD_INVOICE_EXTENSIVE-114209-22",
     "uuid": "3f9af266-6b0e-4e4c-a8ed-4d6a90402b02",
     "issueDate": "2026-12-11",
     "issueTime": "10:15:00",
     "dueDate": "2027-01-10",
+    "invoiceStartDate": "2026-11-01",
+    "invoiceEndDate": "2026-11-30",
+    "frequencyOfBilling": "MTH",
+    "beneficiaryId": "189098765401003",
     "invoiceTypeCode": "380",
     "documentCurrencyCode": "AED",
     "paymentTerms": "Net 30 days",
     "customer": {
       "registrationName": "Infocus Technologies LLC FZ",
+      "tradeName": "Infocus Technologies LLC FZ",
       "endpointID": "1042177970",
       "endpointSchemeID": "0235",
       "streetName": "Sheikh Zayed Road",
@@ -2544,19 +2560,89 @@
       "payeeAccountName": "Acme Trading LLC",
       "payeeBranchID": "EBILAEAD"
     },
+    "allowanceCharges": [
+      {
+        "chargeIndicator": false,
+        "reasonCode": "95",
+        "reason": "Discount",
+        "multiplierFactor": 2,
+        "amount": 100,
+        "baseAmount": 5000,
+        "currencyID": "AED",
+        "taxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        }
+      },
+      {
+        "chargeIndicator": true,
+        "reasonCode": "FC",
+        "reason": "Freight service",
+        "multiplierFactor": 1,
+        "amount": 50,
+        "baseAmount": 5000,
+        "currencyID": "AED",
+        "taxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        }
+      }
+    ],
     "taxTotals": [
       {
-        "taxAmount": 45,
+        "taxAmount": 247.5,
         "currencyID": "AED",
         "taxIncludedIndicator": false,
         "taxSubtotals": [
           {
-            "taxableAmount": 900,
-            "taxAmount": 45,
+            "taxableAmount": 4950,
+            "taxAmount": 247.5,
             "currencyID": "AED",
             "taxCategory": {
               "id": "S",
               "percent": 5,
+              "taxSchemeID": "VAT"
+            }
+          },
+          {
+            "taxableAmount": 1000,
+            "taxAmount": 0,
+            "currencyID": "AED",
+            "taxCategory": {
+              "id": "E",
+              "percent": 0,
+              "taxSchemeID": "VAT"
+            }
+          },
+          {
+            "taxableAmount": 500,
+            "taxAmount": 0,
+            "currencyID": "AED",
+            "taxCategory": {
+              "id": "O",
+              "percent": 0,
+              "taxSchemeID": "VAT"
+            }
+          },
+          {
+            "taxableAmount": 2000,
+            "taxAmount": 0,
+            "currencyID": "AED",
+            "taxCategory": {
+              "id": "AE",
+              "percent": 5,
+              "taxSchemeID": "VAT"
+            }
+          },
+          {
+            "taxableAmount": 1500,
+            "taxAmount": 0,
+            "currencyID": "AED",
+            "taxCategory": {
+              "id": "Z",
+              "percent": 0,
               "taxSchemeID": "VAT"
             }
           }
@@ -2564,52 +2650,175 @@
       }
     ],
     "legalMonetaryTotal": {
-      "lineExtensionAmount": 900,
-      "taxExclusiveAmount": 900,
-      "taxInclusiveAmount": 945,
-      "payableAmount": 945,
-      "currencyID": "AED"
+      "lineExtensionAmount": 10000,
+      "taxExclusiveAmount": 9950,
+      "taxInclusiveAmount": 10197.5,
+      "payableAmount": 10197.5,
+      "currencyID": "AED",
+      "allowanceTotalAmount": 100,
+      "chargeTotalAmount": 50
     },
     "invoiceLines": [
       {
         "id": "1",
-        "invoicedQuantity": 10,
+        "invoicedQuantity": 5,
         "unitCode": "H87",
-        "lineExtensionAmount": 900,
+        "lineExtensionAmount": 5000,
         "currencyID": "AED",
-        "allowanceCharges": [
-          {
-            "chargeIndicator": false,
-            "reasonCode": "95",
-            "reason": "Discount",
-            "amount": 100,
-            "currencyID": "AED"
-          }
-        ],
         "item": {
-          "description": "Laptop 14-inch, 16 GB RAM",
-          "name": "Laptop 14",
-          "itemStandardIdentifier": "06291001234567",
+          "description": "42U Server Rack",
+          "name": "Server Rack",
+          "itemStandardIdentifier": "04012345123456",
           "itemStandardSchemeCode": "0160",
           "commodityCode": "G",
-          "itemClassificationCode": "847130",
+          "itemClassificationCode": "851762",
           "classificationListID": "HS",
+          "classificationListVersionID": "1.0",
           "classifiedTaxCategory": {
             "id": "S",
             "percent": 5,
             "taxSchemeID": "VAT"
-          },
-          "classificationListVersionID": "1.0"
+          }
+        },
+        "price": {
+          "priceAmount": 1000,
+          "currencyID": "AED",
+          "baseQuantity": 1,
+          "baseQuantityUnitCode": "H87",
+          "baseAmount": 1000
+        },
+        "itemPriceExtension": {
+          "amount": 5250,
+          "currencyID": "AED",
+          "taxAmount": 250
+        }
+      },
+      {
+        "id": "2",
+        "invoicedQuantity": 1,
+        "unitCode": "E48",
+        "lineExtensionAmount": 1000,
+        "currencyID": "AED",
+        "item": {
+          "description": "Staff shuttle service",
+          "name": "Local Passenger Transport",
+          "commodityCode": "S",
+          "serviceAccountingCode": "996411",
+          "classifiedTaxCategory": {
+            "id": "E",
+            "percent": 0,
+            "taxSchemeID": "VAT",
+            "taxExemptionReasonCode": "DL8.46.4",
+            "taxExemptionReason": "Local passenger transport"
+          }
+        },
+        "price": {
+          "priceAmount": 1000,
+          "currencyID": "AED",
+          "baseQuantity": 1,
+          "baseQuantityUnitCode": "E48",
+          "baseAmount": 1000
+        },
+        "itemPriceExtension": {
+          "amount": 1000,
+          "currencyID": "AED"
+        }
+      },
+      {
+        "id": "3",
+        "invoicedQuantity": 1,
+        "unitCode": "E48",
+        "lineExtensionAmount": 500,
+        "currencyID": "AED",
+        "item": {
+          "description": "Statutory reimbursement",
+          "name": "Out of Scope Fee",
+          "commodityCode": "S",
+          "serviceAccountingCode": "999799",
+          "classifiedTaxCategory": {
+            "id": "O",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
+        },
+        "price": {
+          "priceAmount": 500,
+          "currencyID": "AED",
+          "baseQuantity": 1,
+          "baseQuantityUnitCode": "E48",
+          "baseAmount": 500
+        },
+        "itemPriceExtension": {
+          "amount": 500,
+          "currencyID": "AED",
+          "taxAmount": 0
+        }
+      },
+      {
+        "id": "4",
+        "invoicedQuantity": 10,
+        "unitCode": "H87",
+        "lineExtensionAmount": 2000,
+        "currencyID": "AED",
+        "item": {
+          "description": "Refined industrial oil",
+          "name": "Crude Oil Drums",
+          "itemStandardIdentifier": "06291001234567",
+          "itemStandardSchemeCode": "0160",
+          "commodityCode": "G",
+          "itemClassificationCode": "270900",
+          "classificationListID": "HS",
+          "classificationListVersionID": "1.0",
+          "natureCode": "DL8.48.3.1",
+          "classifiedTaxCategory": {
+            "id": "AE",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        },
+        "price": {
+          "priceAmount": 200,
+          "currencyID": "AED",
+          "baseQuantity": 1,
+          "baseQuantityUnitCode": "H87",
+          "baseAmount": 200
+        },
+        "itemPriceExtension": {
+          "amount": 2000,
+          "currencyID": "AED",
+          "taxAmount": 0
+        }
+      },
+      {
+        "id": "5",
+        "invoicedQuantity": 15,
+        "unitCode": "H87",
+        "lineExtensionAmount": 1500,
+        "currencyID": "AED",
+        "item": {
+          "description": "Zero-rated healthcare consumables",
+          "name": "Medical Supplies",
+          "commodityCode": "G",
+          "itemClassificationCode": "300590",
+          "classificationListID": "HS",
+          "classificationListVersionID": "1.0",
+          "classifiedTaxCategory": {
+            "id": "Z",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
         },
         "price": {
           "priceAmount": 100,
+          "currencyID": "AED",
           "baseQuantity": 1,
           "baseQuantityUnitCode": "H87",
           "baseAmount": 100
         },
         "itemPriceExtension": {
-          "amount": 945,
-          "taxAmount": 45
+          "amount": 1500,
+          "currencyID": "AED",
+          "taxAmount": 0
         }
       }
     ],
@@ -2646,11 +2855,9 @@
     "id": "STANDARD_INVOICE_MANDATORY_FIELDS-114209-20",
     "uuid": "962af551-d590-46f0-9a59-f92abf134a1e",
     "issueDate": "2026-12-11",
-    "issueTime": "10:15:00",
     "dueDate": "2027-01-10",
     "invoiceTypeCode": "380",
     "documentCurrencyCode": "AED",
-    "paymentTerms": "Net 30 days",
     "customer": {
       "registrationName": "Infocus Technologies LLC FZ",
       "endpointID": "1042177970",
@@ -2658,35 +2865,25 @@
       "streetName": "Sheikh Zayed Road",
       "cityName": "Dubai",
       "countrySubentity": "DXB",
-      "postalZone": "00000",
       "countryCode": "AE",
       "taxCompanyID": "104217797000003",
       "taxSchemeID": "VAT",
       "legalCompanyID": "123456",
       "legalSchemeAgencyID": "TL",
-      "legalSchemeAgencyName": "Dubai Department of Economy and Tourism",
-      "contact": {
-        "email": "ap@buyer.ae",
-        "phone": "+971500000000"
-      }
+      "legalSchemeAgencyName": "Dubai Department of Economy and Tourism"
     },
     "paymentMeans": {
-      "paymentMeansCode": "30",
-      "paymentMeansName": "Credit transfer",
-      "payeeAccountID": "AE070331234567890123456",
-      "payeeAccountScheme": "IBAN",
-      "payeeAccountName": "Acme Trading LLC",
-      "payeeBranchID": "EBILAEAD"
+      "paymentMeansCode": "1"
     },
     "taxTotals": [
       {
-        "taxAmount": 45,
+        "taxAmount": 50,
         "currencyID": "AED",
         "taxIncludedIndicator": false,
         "taxSubtotals": [
           {
-            "taxableAmount": 900,
-            "taxAmount": 45,
+            "taxableAmount": 1000,
+            "taxAmount": 50,
             "currencyID": "AED",
             "taxCategory": {
               "id": "S",
@@ -2698,10 +2895,10 @@
       }
     ],
     "legalMonetaryTotal": {
-      "lineExtensionAmount": 900,
-      "taxExclusiveAmount": 900,
-      "taxInclusiveAmount": 945,
-      "payableAmount": 945,
+      "lineExtensionAmount": 1000,
+      "taxExclusiveAmount": 1000,
+      "taxInclusiveAmount": 1050,
+      "payableAmount": 1050,
       "currencyID": "AED"
     },
     "invoiceLines": [
@@ -2709,49 +2906,35 @@
         "id": "1",
         "invoicedQuantity": 10,
         "unitCode": "H87",
-        "lineExtensionAmount": 900,
+        "lineExtensionAmount": 1000,
         "currencyID": "AED",
-        "allowanceCharges": [
-          {
-            "chargeIndicator": false,
-            "reasonCode": "95",
-            "reason": "Discount",
-            "amount": 100,
-            "currencyID": "AED"
-          }
-        ],
         "item": {
           "description": "Laptop 14-inch, 16 GB RAM",
           "name": "Laptop 14",
-          "itemStandardIdentifier": "06291001234567",
-          "itemStandardSchemeCode": "0160",
           "commodityCode": "G",
           "itemClassificationCode": "847130",
           "classificationListID": "HS",
+          "classificationListVersionID": "1.0",
           "classifiedTaxCategory": {
             "id": "S",
             "percent": 5,
             "taxSchemeID": "VAT"
-          },
-          "classificationListVersionID": "1.0"
+          }
         },
         "price": {
           "priceAmount": 100,
+          "currencyID": "AED",
           "baseQuantity": 1,
           "baseQuantityUnitCode": "H87",
           "baseAmount": 100
         },
         "itemPriceExtension": {
-          "amount": 945,
-          "taxAmount": 45
+          "amount": 1050,
+          "currencyID": "AED",
+          "taxAmount": 50
         }
       }
-    ],
-    "buyerReference": "BR-020",
-    "orderReference": "PO-020",
-    "contractReference": "CON-020",
-    "projectReference": "PRJ-020",
-    "buyerAccountingReference": "ACCT-4025"
+    ]
   },
   {
     "customizationID": "urn:peppol:pint:billing-1@ae-1",
@@ -3001,7 +3184,7 @@
     "paymentTerms": "Net 30 days",
     "customer": {
       "registrationName": "Infocus Technologies LLC FZ",
-      "endpointID": "1042177970",
+      "endpointID": "9900000098",
       "endpointSchemeID": "0235",
       "streetName": "Sheikh Zayed Road",
       "cityName": "Dubai",
@@ -3684,13 +3867,7 @@
     "contractReference": "CON-031",
     "projectReference": "PRJ-031",
     "buyerAccountingReference": "ACCT-4025",
-    "creditNoteReasonCode": "DL8.61.1.D",
-    "precedingInvoiceReferences": [
-      {
-        "id": "ORIG-INV-2026-001",
-        "issueDate": "2026-11-30"
-      }
-    ]
+    "creditNoteReasonCode": "VD"
   },
   {
     "customizationID": "urn:peppol:pint:billing-1@ae-1",

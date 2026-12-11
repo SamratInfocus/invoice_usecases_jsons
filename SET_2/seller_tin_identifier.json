@@ -110,14 +110,5 @@
   "orderReference": "PO-018",
   "contractReference": "CON-018",
   "projectReference": "PRJ-018",
-  "buyerAccountingReference": "ACCT-4025",
-  "taxRepresentative": {
-    "name": "UAE Tax Representative LLC",
-    "streetName": "Business Bay",
-    "cityName": "Dubai",
-    "countrySubentity": "DXB",
-    "countryCode": "AE",
-    "taxCompanyID": "100000000000003",
-    "taxSchemeID": "VAT"
-  }
+  "buyerAccountingReference": "ACCT-4025"
 }
