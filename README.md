@@ -1,6 +1,10 @@
 # Emteja Invoice Use-case JSONs
 
+[![EMteja — UAE E-Invoicing](https://emteja.com/emteja-logo-v3.png)](https://emteja.com/)
+
 This folder contains ready-to-submit External ERP invoice payloads for **Emteja** UAE PINT AE use cases.
+
+Website: [https://emteja.com/](https://emteja.com/)
 
 ## Quick Links
 
