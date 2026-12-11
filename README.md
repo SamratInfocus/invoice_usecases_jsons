@@ -50,26 +50,126 @@ Main index:
 
 - [PINT AE 1.0.5 Invoice Transaction codelists](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/)
 
-| Identifier | Codelist | Link |
-|---|---|---|
-| `ICD` | ISO 6523 ICD list | [Open ICD codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ICD/) |
-| `EAS` | Electronic Address Scheme | [Open EAS codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/eas/) |
-| `UNCL1001` | Invoice type / document name codes | [Open invoice type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1001-inv/) |
-| `AE-TransType` | UAE transaction type flags | [Open transaction type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/transactiontype/) |
-| `AE-FreqBill` | Billing frequency codes | [Open frequency codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/FreqBilling/) |
-| `AETaxCat` | AE VAT category codes | [Open VAT category codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxCategoryCodes/) |
-| `AE-Exempt` | VAT exemption reason codes | [Open exemption reason codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxExemptionCodes/) |
-| `AE-GoodsType` | Type of goods/services subject to RCM | [Open goods type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/GoodsType/) |
-| `AE-ItemType` | Item type | [Open item type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ItemType/) |
-| `UNCL7143` | Item type identification code | [Open item ID codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7143/) |
-| `UNCL5189` | Allowance reason code | [Open allowance codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL5189/) |
-| `UNCL7161` | Charge reason code | [Open charge codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7161/) |
-| `UNCL4461` | Payment means codes | [Open payment means codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL4461/) |
-| `UNCL1153` | Invoiced object identifier scheme | [Open object identifier codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1153/) |
-| `UNECERec20` | Unit of measure codes | [Open unit codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNECERec20/) |
-| `ISO4217` | Currency codes | [Open currency codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO4217/) |
-| `ISO3166-1:Alpha2` | Country codes | [Open country codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO3166/) |
-| `IANAMT` | Media / MIME type codes | [Open media type codelist](https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/MimeCode/) |
+<table>
+  <thead>
+    <tr>
+      <th>Identifier</th>
+      <th>Codelist</th>
+      <th>Used in Emteja key / field</th>
+      <th>Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>ICD</code></td>
+      <td>ISO 6523 ICD list</td>
+      <td><code>legalSchemeAgencyID</code>, <code>itemStandardSchemeCode</code>, <code>locationSchemeID</code>, party identifier <code>schemeID</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ICD/" target="_blank" rel="noopener noreferrer">Open ICD codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>EAS</code></td>
+      <td>Electronic Address Scheme</td>
+      <td><code>customer.endpointSchemeID</code>, <code>supplier.endpointSchemeID</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/eas/" target="_blank" rel="noopener noreferrer">Open EAS codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL1001</code></td>
+      <td>Invoice type / document name codes</td>
+      <td><code>invoiceTypeCode</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1001-inv/" target="_blank" rel="noopener noreferrer">Open invoice type codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AE-TransType</code></td>
+      <td>UAE transaction type flags</td>
+      <td><code>profileExecutionID</code>, API <code>invoiceTransactionTypeCode</code>, Excel <code>transaction_type</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/transactiontype/" target="_blank" rel="noopener noreferrer">Open transaction type codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AE-FreqBill</code></td>
+      <td>Billing frequency codes</td>
+      <td><code>frequencyOfBilling</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/FreqBilling/" target="_blank" rel="noopener noreferrer">Open frequency codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AETaxCat</code></td>
+      <td>AE VAT category codes</td>
+      <td><code>taxCategory.id</code>, line VAT category, document allowance/charge VAT category</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxCategoryCodes/" target="_blank" rel="noopener noreferrer">Open VAT category codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AE-Exempt</code></td>
+      <td>VAT exemption reason codes</td>
+      <td><code>taxExemptionReasonCode</code>, line/document exemption reason</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/Aligned-TaxExemptionCodes/" target="_blank" rel="noopener noreferrer">Open exemption reason codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AE-GoodsType</code></td>
+      <td>Type of goods/services subject to RCM</td>
+      <td><code>natureCode</code>, goods/service nature for reverse-charge lines</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/GoodsType/" target="_blank" rel="noopener noreferrer">Open goods type codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>AE-ItemType</code></td>
+      <td>Item type</td>
+      <td><code>item.commodityCode</code>, Excel item type / goods-services-both selection</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ItemType/" target="_blank" rel="noopener noreferrer">Open item type codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL7143</code></td>
+      <td>Item type identification code</td>
+      <td><code>item.itemStandardSchemeCode</code>, <code>itemStandardIdentifier</code> scheme</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7143/" target="_blank" rel="noopener noreferrer">Open item ID codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL5189</code></td>
+      <td>Allowance reason code</td>
+      <td><code>allowanceCharges[].reasonCode</code> when <code>chargeIndicator=false</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL5189/" target="_blank" rel="noopener noreferrer">Open allowance codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL7161</code></td>
+      <td>Charge reason code</td>
+      <td><code>allowanceCharges[].reasonCode</code> when <code>chargeIndicator=true</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL7161/" target="_blank" rel="noopener noreferrer">Open charge codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL4461</code></td>
+      <td>Payment means codes</td>
+      <td><code>paymentMeans.paymentMeansCode</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL4461/" target="_blank" rel="noopener noreferrer">Open payment means codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNCL1153</code></td>
+      <td>Invoiced object identifier scheme</td>
+      <td><code>invoicedObjectIdentifierScheme</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNCL1153/" target="_blank" rel="noopener noreferrer">Open object identifier codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>UNECERec20</code></td>
+      <td>Unit of measure codes</td>
+      <td><code>invoiceLines[].unitCode</code>, API <code>invoicedQuantityUnitOfMeasureCode</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/UNECERec20/" target="_blank" rel="noopener noreferrer">Open unit codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>ISO4217</code></td>
+      <td>Currency codes</td>
+      <td><code>documentCurrencyCode</code>, <code>taxCurrencyCode</code>, <code>currencyID</code></td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO4217/" target="_blank" rel="noopener noreferrer">Open currency codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>ISO3166-1:Alpha2</code></td>
+      <td>Country codes</td>
+      <td><code>customer.countryCode</code>, <code>supplier.countryCode</code>, delivery/tax representative country</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/ISO3166/" target="_blank" rel="noopener noreferrer">Open country codelist</a></td>
+    </tr>
+    <tr>
+      <td><code>IANAMT</code></td>
+      <td>Media / MIME type codes</td>
+      <td>Additional supporting document MIME type / attachment media type</td>
+      <td><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/codelist/MimeCode/" target="_blank" rel="noopener noreferrer">Open media type codelist</a></td>
+    </tr>
+  </tbody>
+</table>
 
 ### ICD usage notes
 
