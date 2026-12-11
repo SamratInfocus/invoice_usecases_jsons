@@ -1,0 +1,133 @@
+{
+  "customizationID": "urn:peppol:pint:billing-1@ae-1",
+  "profileID": "urn:peppol:bis:billing",
+  "profileExecutionID": "00000000",
+  "id": "INV-COMM-001",
+  "uuid": "11111111-1111-4111-8111-000000000005",
+  "issueDate": "2026-12-03",
+  "issueTime": "10:15:00",
+  "invoiceTypeCode": "380",
+  "documentCurrencyCode": "AED",
+  "dueDate": "2027-01-02",
+  "paymentTerms": "Net 15 days",
+  "customer": {
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
+    "streetName": "Khalifa Street",
+    "cityName": "Abu Dhabi",
+    "countrySubentity": "AUH",
+    "countryCode": "AE",
+    "registrationName": "Infocus Technologies LLC FZ",
+    "legalCompanyID": "112345679000001",
+    "tradeName": "Infocus Technologies LLC FZ",
+    "postalZone": "10001",
+    "taxCompanyID": "134567890123003",
+    "taxSchemeID": "VAT",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
+    "contact": {
+      "email": "ap@alnoor.ae",
+      "phone": "+971502345678"
+    }
+  },
+  "paymentMeans": {
+    "paymentMeansCode": "10",
+    "paymentMeansName": "In cash"
+  },
+  "taxTotals": [
+    {
+      "taxAmount": 50,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 150000,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "O",
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 1000,
+          "taxAmount": 50,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "S",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 151000,
+    "taxExclusiveAmount": 151000,
+    "taxInclusiveAmount": 151050,
+    "payableAmount": 151050,
+    "currencyID": "AED"
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 1,
+      "unitCode": "E48",
+      "lineExtensionAmount": 150000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Commercial transaction not subject to VAT",
+        "name": "Out of Scope Commercial Supply",
+        "classifiedTaxCategory": {
+          "id": "O",
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "999799"
+      },
+      "price": {
+        "priceAmount": 150000,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "E48",
+        "baseAmount": 150000
+      },
+      "itemPriceExtension": {
+        "amount": 150000,
+        "currencyID": "AED",
+        "taxAmount": 0
+      }
+    },
+    {
+      "id": "2",
+      "invoicedQuantity": 1,
+      "unitCode": "E48",
+      "lineExtensionAmount": 1000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Standard-rated commercial fee",
+        "name": "Standard Commercial Fee",
+        "classifiedTaxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "998315"
+      },
+      "price": {
+        "priceAmount": 1000,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "E48",
+        "baseAmount": 1000
+      },
+      "itemPriceExtension": {
+        "amount": 1050,
+        "currencyID": "AED",
+        "taxAmount": 50
+      }
+    }
+  ]
+}

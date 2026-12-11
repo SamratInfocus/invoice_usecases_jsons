@@ -1,0 +1,140 @@
+{
+  "customizationID": "urn:peppol:pint:billing-1@ae-1",
+  "profileID": "urn:peppol:bis:billing",
+  "profileExecutionID": "00000000",
+  "id": "DOC_LEVEL_ALLOWANCE_O_CATEGORY-114209-08",
+  "uuid": "1c9940de-6f3d-4c56-b511-edb9bf07f5ae",
+  "issueDate": "2026-12-11",
+  "issueTime": "10:15:00",
+  "dueDate": "2027-01-10",
+  "invoiceTypeCode": "380",
+  "documentCurrencyCode": "AED",
+  "paymentTerms": "Net 30 days",
+  "customer": {
+    "registrationName": "Infocus Technologies LLC FZ",
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
+    "streetName": "Sheikh Zayed Road",
+    "cityName": "Dubai",
+    "countrySubentity": "DXB",
+    "postalZone": "00000",
+    "countryCode": "AE",
+    "taxCompanyID": "104217797000003",
+    "taxSchemeID": "VAT",
+    "legalCompanyID": "123456",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Dubai Department of Economy and Tourism",
+    "contact": {
+      "email": "ap@buyer.ae",
+      "phone": "+971500000000"
+    }
+  },
+  "paymentMeans": {
+    "paymentMeansCode": "30",
+    "paymentMeansName": "Credit transfer",
+    "payeeAccountID": "AE070331234567890123456",
+    "payeeAccountScheme": "IBAN",
+    "payeeAccountName": "Acme Trading LLC",
+    "payeeBranchID": "EBILAEAD"
+  },
+  "taxTotals": [
+    {
+      "taxAmount": 45,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 900,
+          "taxAmount": 45,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "S",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": -50,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "O",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 900,
+    "taxExclusiveAmount": 850,
+    "taxInclusiveAmount": 895,
+    "payableAmount": 895,
+    "currencyID": "AED",
+    "allowanceTotalAmount": 50
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 10,
+      "unitCode": "H87",
+      "lineExtensionAmount": 900,
+      "currencyID": "AED",
+      "allowanceCharges": [
+        {
+          "chargeIndicator": false,
+          "reasonCode": "95",
+          "reason": "Discount",
+          "amount": 100,
+          "currencyID": "AED"
+        }
+      ],
+      "item": {
+        "description": "Laptop 14-inch, 16 GB RAM",
+        "name": "Laptop 14",
+        "itemStandardIdentifier": "06291001234567",
+        "itemStandardSchemeCode": "0160",
+        "commodityCode": "G",
+        "itemClassificationCode": "847130",
+        "classificationListID": "HS",
+        "classifiedTaxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        }
+      },
+      "price": {
+        "priceAmount": 100,
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 100
+      },
+      "itemPriceExtension": {
+        "amount": 945,
+        "taxAmount": 45
+      }
+    }
+  ],
+  "buyerReference": "BR-008",
+  "orderReference": "PO-008",
+  "contractReference": "CON-008",
+  "projectReference": "PRJ-008",
+  "buyerAccountingReference": "ACCT-4025",
+  "allowanceCharges": [
+    {
+      "chargeIndicator": false,
+      "reasonCode": "95",
+      "reason": "Document discount",
+      "amount": 50,
+      "baseAmount": 900,
+      "multiplierFactor": 5.5556,
+      "currencyID": "AED",
+      "taxCategory": {
+        "id": "O",
+        "percent": 0,
+        "taxSchemeID": "VAT"
+      }
+    }
+  ]
+}

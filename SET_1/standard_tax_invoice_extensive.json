@@ -1,0 +1,328 @@
+{
+  "customizationID": "urn:peppol:pint:billing-1@ae-1",
+  "profileID": "urn:peppol:bis:billing",
+  "profileExecutionID": "00001010",
+  "id": "INV-EXT-001",
+  "uuid": "11111111-1111-4111-8111-000000000001",
+  "issueDate": "2026-12-03",
+  "issueTime": "10:15:00",
+  "invoiceTypeCode": "380",
+  "documentCurrencyCode": "AED",
+  "dueDate": "2027-01-02",
+  "buyerReference": "BR-001/26",
+  "orderReference": "PO-001/26",
+  "contractReference": "CT-001/26",
+  "projectReference": "PRJ-001/26",
+  "buyerAccountingReference": "4025:123:4343",
+  "paymentTerms": "Net 15 days",
+  "customer": {
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
+    "streetName": "Khalifa Street",
+    "cityName": "Abu Dhabi",
+    "countrySubentity": "AUH",
+    "countryCode": "AE",
+    "registrationName": "Infocus Technologies LLC FZ",
+    "legalCompanyID": "112345679000001",
+    "tradeName": "Infocus Technologies LLC FZ",
+    "postalZone": "10001",
+    "taxCompanyID": "134567890123003",
+    "taxSchemeID": "VAT",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
+    "contact": {
+      "email": "ap@alnoor.ae",
+      "phone": "+971502345678"
+    }
+  },
+  "taxRepresentative": {
+    "name": "Gulf Tax Advisors LLC",
+    "streetName": "Sheikh Zayed Road",
+    "additionalStreetName": "Tower B, Floor 12",
+    "cityName": "Dubai",
+    "postalZone": "20001",
+    "countrySubentity": "DXB",
+    "addressLine": "Office 1204",
+    "countryCode": "AE",
+    "taxCompanyID": "199887766501003",
+    "taxSchemeID": "VAT"
+  },
+  "delivery": {
+    "actualDeliveryDate": "2026-12-02",
+    "locationID": "LOC-DXB-01",
+    "locationSchemeID": "0088",
+    "streetName": "Jebel Ali Industrial 1",
+    "additionalStreetName": "Gate 4",
+    "cityName": "Dubai",
+    "postalZone": "30001",
+    "countrySubentity": "DXB",
+    "addressLine": "Warehouse 8",
+    "countryCode": "AE",
+    "partyName": "Al Noor Central Warehouse"
+  },
+  "paymentMeans": {
+    "paymentMeansCode": "55",
+    "paymentMeansName": "Debit card",
+    "primaryAccountNumberID": "411111******1111",
+    "networkID": "VISA",
+    "holderName": "Acme Trading LLC"
+  },
+  "allowanceCharges": [
+    {
+      "chargeIndicator": false,
+      "reasonCode": "95",
+      "reason": "Discount",
+      "multiplierFactor": 2,
+      "amount": 100,
+      "baseAmount": 5000,
+      "currencyID": "AED",
+      "taxCategory": {
+        "id": "S",
+        "percent": 5,
+        "taxSchemeID": "VAT"
+      }
+    },
+    {
+      "chargeIndicator": true,
+      "reasonCode": "FC",
+      "reason": "Freight service",
+      "multiplierFactor": 1,
+      "amount": 50,
+      "baseAmount": 5000,
+      "currencyID": "AED",
+      "taxCategory": {
+        "id": "S",
+        "percent": 5,
+        "taxSchemeID": "VAT"
+      }
+    }
+  ],
+  "taxTotals": [
+    {
+      "taxAmount": 247.5,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 4950,
+          "taxAmount": 247.5,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "S",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 1000,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "E",
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 500,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "O",
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 2000,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "AE",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 1500,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "Z",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 10000,
+    "taxExclusiveAmount": 9950,
+    "taxInclusiveAmount": 10197.5,
+    "payableAmount": 10197.5,
+    "currencyID": "AED",
+    "allowanceTotalAmount": 100,
+    "chargeTotalAmount": 50
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 5,
+      "unitCode": "H87",
+      "lineExtensionAmount": 5000,
+      "currencyID": "AED",
+      "item": {
+        "description": "42U Server Rack",
+        "name": "Server Rack",
+        "classifiedTaxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "G",
+        "itemClassificationCode": "851762",
+        "classificationListID": "HS",
+        "classificationListVersionID": "1.0",
+        "itemStandardIdentifier": "04012345123456",
+        "itemStandardSchemeCode": "0160"
+      },
+      "price": {
+        "priceAmount": 1000,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 1000
+      },
+      "itemPriceExtension": {
+        "amount": 5250,
+        "currencyID": "AED",
+        "taxAmount": 250
+      }
+    },
+    {
+      "id": "2",
+      "invoicedQuantity": 1,
+      "unitCode": "E48",
+      "lineExtensionAmount": 1000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Staff shuttle service",
+        "name": "Local Passenger Transport",
+        "classifiedTaxCategory": {
+          "id": "E",
+          "taxSchemeID": "VAT",
+          "taxExemptionReasonCode": "DL8.46.4",
+          "taxExemptionReason": "Local passenger transport"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "996411"
+      },
+      "price": {
+        "priceAmount": 1000,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "E48",
+        "baseAmount": 1000
+      },
+      "itemPriceExtension": {
+        "amount": 1000,
+        "currencyID": "AED"
+      }
+    },
+    {
+      "id": "3",
+      "invoicedQuantity": 1,
+      "unitCode": "E48",
+      "lineExtensionAmount": 500,
+      "currencyID": "AED",
+      "item": {
+        "description": "Statutory reimbursement",
+        "name": "Out of Scope Fee",
+        "classifiedTaxCategory": {
+          "id": "O",
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "999799"
+      },
+      "price": {
+        "priceAmount": 500,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "E48",
+        "baseAmount": 500
+      },
+      "itemPriceExtension": {
+        "amount": 500,
+        "currencyID": "AED",
+        "taxAmount": 0
+      }
+    },
+    {
+      "id": "4",
+      "invoicedQuantity": 10,
+      "unitCode": "H87",
+      "lineExtensionAmount": 2000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Refined industrial oil",
+        "name": "Crude Oil Drums",
+        "classifiedTaxCategory": {
+          "id": "AE",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "G",
+        "itemClassificationCode": "270900",
+        "classificationListID": "HS",
+        "classificationListVersionID": "1.0",
+        "itemStandardIdentifier": "06291001234567",
+        "itemStandardSchemeCode": "0160",
+        "natureCode": "DL8.48.3.1"
+      },
+      "price": {
+        "priceAmount": 200,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 200
+      },
+      "itemPriceExtension": {
+        "amount": 2000,
+        "currencyID": "AED",
+        "taxAmount": 0
+      }
+    },
+    {
+      "id": "5",
+      "invoicedQuantity": 15,
+      "unitCode": "H87",
+      "lineExtensionAmount": 1500,
+      "currencyID": "AED",
+      "item": {
+        "description": "Zero-rated healthcare consumables",
+        "name": "Medical Supplies",
+        "classifiedTaxCategory": {
+          "id": "Z",
+          "percent": 0,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "G",
+        "itemClassificationCode": "300590",
+        "classificationListID": "HS",
+        "classificationListVersionID": "1.0"
+      },
+      "price": {
+        "priceAmount": 100,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 100
+      },
+      "itemPriceExtension": {
+        "amount": 1500,
+        "currencyID": "AED",
+        "taxAmount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "customizationID": "urn:peppol:pint:selfbilling-1@ae-1",
+  "profileID": "urn:peppol:bis:selfbilling",
+  "profileExecutionID": "00000000",
+  "id": "SBCN-001",
+  "uuid": "11111111-1111-4111-8111-000000000033",
+  "issueDate": "2026-12-03",
+  "issueTime": "10:15:00",
+  "invoiceTypeCode": "261",
+  "documentCurrencyCode": "AED",
+  "dueDate": "2027-01-02",
+  "buyerReference": "PO-SBCN-2026",
+  "orderReference": "PO-SBCN-2026",
+  "contractReference": "CT-SBCN-2026",
+  "buyerAccountingReference": "ACC:COST:2142",
+  "paymentTerms": "Self-billed credit adjustment",
+  "creditNoteReasonCode": "DL8.61.1.E",
+  "precedingInvoiceReferences": [
+    {
+      "id": "SBI-001",
+      "issueDate": "2026-12-01"
+    }
+  ],
+  "supplier": {
+    "endpointID": "1987654321",
+    "endpointSchemeID": "0235",
+    "tradeName": "Emirates Supply",
+    "streetName": "Al Maktoum Road",
+    "cityName": "Dubai",
+    "postalZone": "20001",
+    "countrySubentity": "DXB",
+    "countryCode": "AE",
+    "taxCompanyID": "198765432102003",
+    "taxSchemeID": "VAT",
+    "registrationName": "Emirates Supply Co LLC",
+    "legalCompanyID": "112345678900003",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Dubai Department of Economy and Tourism",
+    "contact": {
+      "email": "billing@emiratessupply.ae",
+      "phone": "+971501234567"
+    }
+  },
+  "paymentMeans": {
+    "paymentMeansID": "PM-CT-001",
+    "paymentMeansCode": "30",
+    "paymentMeansName": "Credit transfer",
+    "payeeAccountID": "AE070331234567890123456",
+    "payeeAccountScheme": "IBAN",
+    "payeeAccountName": "Acme Trading LLC",
+    "payeeBranchID": "EBILAEAD"
+  },
+  "allowanceCharges": [
+    {
+      "chargeIndicator": false,
+      "reasonCode": "95",
+      "reason": "Discount",
+      "multiplierFactor": 5,
+      "amount": 50,
+      "baseAmount": 1000,
+      "currencyID": "AED",
+      "taxCategory": {
+        "id": "S",
+        "percent": 5,
+        "taxSchemeID": "VAT"
+      }
+    }
+  ],
+  "taxTotals": [
+    {
+      "taxAmount": 47.5,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 950,
+          "taxAmount": 47.5,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "S",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 1000,
+    "taxExclusiveAmount": 950,
+    "taxInclusiveAmount": 997.5,
+    "payableAmount": 997.5,
+    "currencyID": "AED",
+    "allowanceTotalAmount": 50
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 10,
+      "unitCode": "H87",
+      "lineExtensionAmount": 1000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Laptop 14-inch, 16 GB RAM",
+        "name": "Laptop 14",
+        "classifiedTaxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "G",
+        "itemClassificationCode": "847130",
+        "classificationListID": "HS",
+        "classificationListVersionID": "1.0"
+      },
+      "price": {
+        "priceAmount": 100,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 100
+      },
+      "itemPriceExtension": {
+        "amount": 1050,
+        "currencyID": "AED",
+        "taxAmount": 50
+      }
+    }
+  ]
+}

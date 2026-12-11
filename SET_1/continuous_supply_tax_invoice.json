@@ -1,0 +1,157 @@
+{
+  "customizationID": "urn:peppol:pint:billing-1@ae-1",
+  "profileID": "urn:peppol:bis:billing",
+  "profileExecutionID": "00001000",
+  "id": "INV-CONT-001",
+  "uuid": "11111111-1111-4111-8111-000000000006",
+  "issueDate": "2026-12-03",
+  "issueTime": "10:15:00",
+  "invoiceTypeCode": "380",
+  "documentCurrencyCode": "AED",
+  "dueDate": "2027-01-02",
+  "contractReference": "CT-CONT-2026-01",
+  "paymentTerms": "Monthly recurring billing",
+  "customer": {
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
+    "streetName": "Khalifa Street",
+    "cityName": "Abu Dhabi",
+    "countrySubentity": "AUH",
+    "countryCode": "AE",
+    "registrationName": "Infocus Technologies LLC FZ",
+    "legalCompanyID": "112345679000001",
+    "tradeName": "Infocus Technologies LLC FZ",
+    "postalZone": "10001",
+    "taxCompanyID": "134567890123003",
+    "taxSchemeID": "VAT",
+    "legalSchemeAgencyID": "TL",
+    "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
+    "contact": {
+      "email": "ap@alnoor.ae",
+      "phone": "+971502345678"
+    }
+  },
+  "paymentMeans": {
+    "paymentMeansID": "PM-CT-001",
+    "paymentMeansCode": "30",
+    "paymentMeansName": "Credit transfer",
+    "payeeAccountID": "AE070331234567890123456",
+    "payeeAccountScheme": "IBAN",
+    "payeeAccountName": "Acme Trading LLC",
+    "payeeBranchID": "EBILAEAD"
+  },
+  "allowanceCharges": [
+    {
+      "chargeIndicator": true,
+      "reasonCode": "ADR",
+      "reason": "Monthly maintenance fee",
+      "multiplierFactor": 1.5,
+      "amount": 75,
+      "baseAmount": 5000,
+      "currencyID": "AED",
+      "taxCategory": {
+        "id": "S",
+        "percent": 5,
+        "taxSchemeID": "VAT"
+      }
+    }
+  ],
+  "taxTotals": [
+    {
+      "taxAmount": 253.75,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 5075,
+          "taxAmount": 253.75,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "S",
+            "percent": 5,
+            "taxSchemeID": "VAT"
+          }
+        },
+        {
+          "taxableAmount": 727.5,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "E",
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 5727.5,
+    "taxExclusiveAmount": 5802.5,
+    "taxInclusiveAmount": 6056.25,
+    "payableAmount": 6056.25,
+    "currencyID": "AED",
+    "chargeTotalAmount": 75
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 10,
+      "unitCode": "HUR",
+      "lineExtensionAmount": 5000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Monthly cloud infrastructure",
+        "name": "Managed Cloud Hosting",
+        "classifiedTaxCategory": {
+          "id": "S",
+          "percent": 5,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "998315"
+      },
+      "price": {
+        "priceAmount": 500,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "HUR",
+        "baseAmount": 500
+      },
+      "itemPriceExtension": {
+        "amount": 5250,
+        "currencyID": "AED",
+        "taxAmount": 250
+      }
+    },
+    {
+      "id": "2",
+      "invoicedQuantity": 1455,
+      "unitCode": "HUR",
+      "lineExtensionAmount": 727.5,
+      "currencyID": "AED",
+      "item": {
+        "description": "Exempt local passenger transport",
+        "name": "Local Shuttle Service",
+        "classifiedTaxCategory": {
+          "id": "E",
+          "taxSchemeID": "VAT",
+          "taxExemptionReasonCode": "DL8.46.4",
+          "taxExemptionReason": "Local passenger transport"
+        },
+        "commodityCode": "S",
+        "serviceAccountingCode": "996411"
+      },
+      "price": {
+        "priceAmount": 0.5,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "HUR",
+        "baseAmount": 0.5
+      },
+      "itemPriceExtension": {
+        "amount": 727.5,
+        "currencyID": "AED"
+      }
+    }
+  ]
+}

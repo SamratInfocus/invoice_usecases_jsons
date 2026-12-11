@@ -1,0 +1,103 @@
+{
+  "customizationID": "urn:peppol:pint:billing-1@ae-1",
+  "profileID": "urn:peppol:bis:billing",
+  "profileExecutionID": "00000001",
+  "id": "INV-EXP-001",
+  "uuid": "11111111-1111-4111-8111-000000000012",
+  "issueDate": "2026-12-03",
+  "issueTime": "10:15:00",
+  "invoiceTypeCode": "380",
+  "documentCurrencyCode": "AED",
+  "dueDate": "2027-01-02",
+  "orderReference": "EXP-09",
+  "paymentTerms": "Net 30 days",
+  "customer": {
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
+    "streetName": "100 St Georges Terrace",
+    "cityName": "Perth",
+    "countrySubentity": "WA",
+    "countryCode": "AU",
+    "registrationName": "Infocus Technologies LLC FZ",
+    "legalCompanyID": "CN0102000001123",
+    "tradeName": "Infocus Technologies LLC FZ",
+    "postalZone": "6000",
+    "contact": {
+      "email": "ap@alnoor.ae",
+      "phone": "+971502345678"
+    }
+  },
+  "delivery": {
+    "actualDeliveryDate": "2026-12-05",
+    "streetName": "Port of Los Angeles Berth 100",
+    "cityName": "Los Angeles",
+    "postalZone": "90731",
+    "countrySubentity": "CA",
+    "countryCode": "US",
+    "partyName": "Pacific US Distribution"
+  },
+  "paymentMeans": {
+    "paymentMeansCode": "1",
+    "paymentMeansName": "Instrument not defined"
+  },
+  "taxTotals": [
+    {
+      "taxAmount": 0,
+      "currencyID": "AED",
+      "taxIncludedIndicator": false,
+      "taxSubtotals": [
+        {
+          "taxableAmount": 25000,
+          "taxAmount": 0,
+          "currencyID": "AED",
+          "taxCategory": {
+            "id": "Z",
+            "percent": 0,
+            "taxSchemeID": "VAT"
+          }
+        }
+      ]
+    }
+  ],
+  "legalMonetaryTotal": {
+    "lineExtensionAmount": 25000,
+    "taxExclusiveAmount": 25000,
+    "taxInclusiveAmount": 25000,
+    "payableAmount": 25000,
+    "currencyID": "AED"
+  },
+  "invoiceLines": [
+    {
+      "id": "1",
+      "invoicedQuantity": 100,
+      "unitCode": "H87",
+      "lineExtensionAmount": 25000,
+      "currencyID": "AED",
+      "item": {
+        "description": "Industrial compressor for export",
+        "name": "Export Machinery Unit",
+        "classifiedTaxCategory": {
+          "id": "Z",
+          "percent": 0,
+          "taxSchemeID": "VAT"
+        },
+        "commodityCode": "G",
+        "itemClassificationCode": "841480",
+        "classificationListID": "HS",
+        "classificationListVersionID": "1.0"
+      },
+      "price": {
+        "priceAmount": 250,
+        "currencyID": "AED",
+        "baseQuantity": 1,
+        "baseQuantityUnitCode": "H87",
+        "baseAmount": 250
+      },
+      "itemPriceExtension": {
+        "amount": 25000,
+        "currencyID": "AED",
+        "taxAmount": 0
+      }
+    }
+  ]
+}
