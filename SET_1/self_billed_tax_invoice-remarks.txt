@@ -1,0 +1,32 @@
+FILE:           self_billed_tax_invoice.json
+SCENARIO:       Self-Billed Tax Invoice
+RULE TESTED:    Self-billing invoice processing and transmission
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Supplier endpoint 1987654321 (scheme 0235), supplier legal profile TL
+
+SENT AS:        invoice no. SBI-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00020
+                  Processing batch no.: BATCH-EES-00016
+  5 Receiver:      Self-billing invoice received; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Self-billed invoice successfully processed and transmitted. Receiver-side Schematron validation passed, C2 accepted the invoice, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00020 / BATCH-EES-00016; 1/1 successful;
+                status Sent to FTA; MLS status Sent; receiver document type INVOICE_SELF_BILLING; C2 AP accepted; C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Monetary data observation: header VAT is AED 52.50, whereas line itemPriceExtension.taxAmount is AED 50. Document-level and line-level discount/freight adjustments are both present; verify that these are not being applied twice. Header totals reconcile.

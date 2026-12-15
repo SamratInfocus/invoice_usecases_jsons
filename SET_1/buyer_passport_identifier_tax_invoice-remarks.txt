@@ -1,0 +1,34 @@
+FILE:           buyer_passport_identifier_tax_invoice.json
+SCENARIO:       Buyer Passport Identifier Tax Invoice
+RULE TESTED:    Buyer legal identification using Passport (PAS)
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), buyer legal identification PAS
+
+SENT AS:        invoice no. INV-BPAS-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00026
+                  Processing batch no.: BATCH-EES-00021
+  5 Receiver:      Invoice received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Invoice successfully processed and transmitted using buyer passport-based legal identification. Receiver-side Schematron validation passed, C2 accepted the invoice, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00026 / BATCH-EES-00021; 1/1 successful;
+                status Sent to FTA; MLS status Sent; C2 AP accepted;
+                C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Buyer passport identification fields are explicitly supplied: legalSchemeAgencyID PAS, legalCompanyID P1234567890, legalSchemeAgencyName IN. Header monetary totals reconcile.
+This is a successful buyer PAS identification test at the payload-processing and transmission level. The receiver accepted the invoice, and the supplied payload explicitly contains the passport identification fields.

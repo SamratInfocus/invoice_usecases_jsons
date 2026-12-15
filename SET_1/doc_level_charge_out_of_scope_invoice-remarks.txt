@@ -1,0 +1,44 @@
+FILE:           doc_level_charge_out_of_scope_invoice.json
+SCENARIO:       Document-level charge – Out of Scope (O)
+RULE TESTED:    Document-level charge classified under tax category O
+                alongside a standard-rated (S) invoice line.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970, scheme 0235;
+                seller profile not specified in the supplied evidence.
+
+SENT AS:        invoice no. INV-DCH-O-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 of 1 record completed successfully.
+  2 Rules:         Validation passed; Schematron validation passed.
+  3 XML:           Invoice successfully processed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00039
+                  Processing batch no.: BATCH-EES-00033
+  5 Receiver:      INVOICE RECEIVED from 0235:1050631629.
+                  C2 MLS: AP (accepted), delivered to C2.
+                  C5 tax data: accepted by C5 access point.
+                  MLS from C5: AP (accepted).
+                  Inbound document status: PROCESSED.
+
+VERDICT:        PASS
+REMARKS:        The invoice was successfully processed and transmitted.
+                The receiver reported INVOICE_STANDARD, Schematron
+                validation passed, and the C2 and C5 acceptance
+                responses were received. Header totals reconcile.
+
+EVIDENCE:       BATCH-EEI-00039 / BATCH-EES-00033;
+                1/1 successful, 0 failed; Sent to FTA.
+                MLS: INVOICE RECEIVED, SCHEMATRON VALIDATION,
+                MLS SENT, TAX DATA RESPONSE RECEIVED and
+                MLS RECEIVED FROM C5. Inbound document PROCESSED.
+
+DEFECT / NOTE:  None.

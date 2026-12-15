@@ -1,0 +1,33 @@
+FILE:           commercial_credit_note.json
+SCENARIO:       Commercial Credit Note
+RULE TESTED:    Commercial credit note processing with multiple VAT categories and preceding invoice reference
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), seller profile TL
+
+SENT AS:        invoice no. CN-COMM-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Credit note successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00027
+                  Processing batch no.: BATCH-EES-00022
+  5 Receiver:      Credit note received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Commercial credit note successfully processed and transmitted. Receiver-side Schematron validation passed, C2 accepted the credit note, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00027 / BATCH-EES-00022; 1/1 successful;
+                status Sent to FTA; MLS status Sent; document type CreditNote;
+                C2 AP accepted; C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Header monetary totals and tax subtotals reconcile: AED 5,000 under category O, AED 1,000 under category S, VAT AED 50, payable AED 6,050. Batch reference discrepancy: supplied reference BATCH-EEI-0002 differs from processing reference BATCH-EEI-00027.

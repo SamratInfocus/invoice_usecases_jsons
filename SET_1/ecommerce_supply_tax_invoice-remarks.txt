@@ -1,0 +1,47 @@
+FILE:           ecommerce_supply_tax_invoice.json
+SCENARIO:       E-Commerce Supply Tax Invoice
+RULE TESTED:    E-commerce invoice processing with delivery details,
+                online debit-card payment information and standard-rated
+                supply.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970, scheme 0235;
+                seller profile not specified in the supplied evidence.
+
+SENT AS:        invoice no. INV-ECOM-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 of 1 record completed successfully.
+  2 Rules:         Validation passed; Schematron validation passed.
+  3 XML:           Invoice successfully processed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00041
+                  Processing batch no.: BATCH-EES-00035
+  5 Receiver:      INVOICE RECEIVED from 0235:1050631629.
+                  C2 MLS: AP (accepted), delivered to C2.
+                  C5 tax data: accepted by C5 access point.
+                  MLS from C5: AP (accepted).
+                  Inbound document status: PROCESSED.
+
+VERDICT:        PASS
+REMARKS:        The e-commerce invoice was successfully processed
+                and transmitted. Delivery details and debit-card
+                payment information were included in the payload.
+                The receiver reported INVOICE_STANDARD, Schematron
+                validation passed, and the C2 and C5 acceptance
+                responses were received. Header totals reconcile.
+
+EVIDENCE:       BATCH-EEI-00041 / BATCH-EES-00035;
+                1/1 successful, 0 failed; Sent to FTA.
+                MLS: INVOICE RECEIVED, SCHEMATRON VALIDATION,
+                MLS SENT, TAX DATA RESPONSE RECEIVED and
+                MLS RECEIVED FROM C5. Inbound document PROCESSED.
+
+DEFECT / NOTE:  None.

@@ -1,0 +1,33 @@
+FILE:           margin_scheme_tax_invoice.json
+SCENARIO:       Margin Scheme Tax Invoice
+RULE TESTED:    UAE margin-scheme tax invoice processing and transmission
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), seller profile TL
+
+SENT AS:        invoice no. INV-MARG-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00022 (processing evidence)
+                  Processing batch no.: BATCH-EES-00018
+  5 Receiver:      Invoice received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Invoice successfully processed and transmitted. Receiver-side Schematron validation passed, C2 accepted the invoice, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00022 / BATCH-EES-00018; 1/1 successful;
+                status Sent to FTA; MLS status Sent; C2 AP accepted;
+                C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Tax-category observation: category N is supplied with a 5% rate but zero tax amount. The payload does not demonstrate consistent margin-scheme tax treatment. Batch-reference discrepancy: supplied submission reference is BATCH-EEI-00023, while the processing result identifies BATCH-EEI-00022. Verify the correct submission batch association.

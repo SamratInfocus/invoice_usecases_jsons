@@ -1,0 +1,46 @@
+FILE:           summary_tax_invoice.json
+SCENARIO:       Summary Tax Invoice with Standard VAT and Reverse
+                Charge (AE)
+
+RULE TESTED:    Summary invoice submission with billing period,
+                multiple invoice lines, mixed tax categories and
+                document-level allowance
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer: Infocus Technologies LLC FZ
+                Endpoint: 1042177970
+                Seller profile: TL
+
+SENT AS:        invoice no. INV-SUM-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed successfully; 1 of 1
+                   records processed.
+  2 Rules:         No processing errors reported.
+  3 XML:           Submission successfully processed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failed.
+                  Submission batch no.: BATCH-EEI-00014
+                  Processing batch no.: BATCH-EES-00010
+  5 Receiver:      Invoice status displayed as Sent to FTA.
+
+VERDICT:        PASS
+REMARKS:        INV-SUM-001 was successfully processed as a summary
+                tax invoice. Batch processing completed with 1
+                successful record, 0 failed records, and status
+                Sent to FTA.
+
+EVIDENCE:       BATCH-EEI-00014, BATCH-EES-00010;
+                batch status: Completed;
+                record-level status: Sent to FTA.
+
+DEFECT / NOTE:  No fatal issue observed. Header monetary totals and
+                tax calculations reconcile, including the AED 100
+                document-level allowance and the AE reverse-charge
+                line.

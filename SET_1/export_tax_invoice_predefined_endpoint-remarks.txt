@@ -1,0 +1,55 @@
+FILE:           export_tax_invoice_predefined_endpoint.json
+SCENARIO:       Export Tax Invoice – Predefined Buyer Endpoint
+RULE TESTED:    Export invoice processing with a predefined overseas
+                buyer endpoint and zero-rated export supply.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 9900000099, scheme 0235;
+                buyer registration details supplied in the payload.
+
+SENT AS:        invoice no. INV-EXP-PRE-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Submission batch processing failed; 0 of 1
+                   records completed successfully.
+  2 Rules:         Initial validation passed.
+  3 XML:           Invoice passed initial validation; no XML
+                   generation details separately displayed.
+  4 Transmission:  Delivery failed; 0 success, 1 failed.
+                  Submission batch no.: BATCH-EEI-00042
+                  Processing batch no.: BATCH-EES-00039
+                  HTTP 422 Unprocessable Entity returned by the
+                  outbound submission request.
+  5 Receiver:      No receiver-side receipt or MLS acceptance
+                  recorded. Transmission status: Send Failed.
+                  Total attempts: 4.
+                  Reported reason: Receiver is not registered
+                  in the Peppol Network.
+
+VERDICT:        FAIL
+REMARKS:        The export invoice passed initial validation but
+                failed during Peppol transmission. The receiving
+                endpoint 0235:9900000099 is reported as not
+                registered in the Peppol Network. All four
+                transmission attempts failed with the outbound
+                request returning HTTP 422 Unprocessable Entity.
+                No receiver-side receipt or acceptance was recorded.
+
+EVIDENCE:       BATCH-EEI-00042 / BATCH-EES-00039;
+                0/1 successful, 1 failed; Delivery failed.
+                MLS status: Send Failed, 4 attempts.
+                Error: Receiver is not registered in the Peppol
+                Network. Outbound request returned HTTP 422.
+
+DEFECT / NOTE:  Buyer endpoint registration is the blocking issue.
+                Verify that participant 0235:9900000099 is
+                registered in the Peppol Network and that its
+                SMP endpoint and required document capabilities
+                are published before retrying.

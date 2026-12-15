@@ -1,0 +1,46 @@
+FILE:           standard_tax_credit_note.json
+SCENARIO:       Standard Tax Credit Note with 5% Standard VAT,
+                document-level and line-level allowance/charge
+
+RULE TESTED:    Credit note submission with preceding invoice reference,
+                standard-rated VAT and allowance/charge adjustments
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer: Infocus Technologies LLC FZ
+                Endpoint: 1042177970
+                Seller profile: TL
+
+SENT AS:        invoice no. CN-STD-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed successfully; 1 of 1
+                   records processed.
+  2 Rules:         No processing errors reported.
+  3 XML:           Submission successfully processed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failed.
+                  Submission batch no.: BATCH-EEI-00011
+                  Processing batch no.: BATCH-EES-00007
+  5 Receiver:      Invoice status displayed as Sent to FTA.
+
+VERDICT:        PASS
+REMARKS:        Credit note CN-STD-001 was successfully processed.
+                Batch processing completed with 1 successful record,
+                0 failed records, and status Sent to FTA.
+
+EVIDENCE:       BATCH-EEI-00011, BATCH-EES-00007;
+                record-level status: Sent to FTA.
+
+DEFECT / NOTE:  1. Preceding invoice reference date is 2026-12-01,
+                   whereas the original INV-STD-001 issue date is
+                   2026-12-03.
+                2. Line-level itemPriceExtension.taxAmount is 50,
+                   whereas the header tax subtotal is 52.5.
+                Both are data inconsistencies for review; no
+                processing failure was reported.
