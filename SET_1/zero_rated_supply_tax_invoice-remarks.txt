@@ -1,0 +1,52 @@
+FILE:           zero_rated_supply_tax_invoice.json
+SCENARIO:       Zero-Rated Supply Tax Invoice (Z — 0% VAT)
+
+RULE TESTED:    Zero-rated supply invoice submission with zero VAT,
+                quantity-based pricing and unit-level allowance
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer: Infocus Technologies LLC FZ
+                Endpoint: 1042177970
+                Seller profile: TL
+
+SENT AS:        invoice no. INV-ZERO-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed successfully; 1 of 1
+                   records processed.
+  2 Rules:         Validation passed; no processing errors reported.
+  3 XML:           Invoice successfully processed; receiver-side
+                   Schematron validation passed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failed. One transmission
+                   attempt; delivered to receiving access point.
+                  Submission batch no.: BATCH-EEI-00016
+                  Processing batch no.: BATCH-EES-00012
+  5 Receiver:      Invoice received; C2 MLS: AP (accepted).
+                   C5 tax data response: Accepted.
+                   MLS received from C5: AP (accepted).
+
+VERDICT:        PASS
+REMARKS:        INV-ZERO-001 was successfully processed and
+                transmitted as a zero-rated supply invoice.
+                Receiver-side Schematron validation passed, C2 MLS
+                was accepted, and the C5 tax data response was
+                accepted. Batch processing completed with 1 success
+                and 0 failures.
+
+EVIDENCE:       BATCH-EEI-00016, BATCH-EES-00012;
+                MLS/Document Flow: Sent, 1 attempt;
+                receiver-side Schematron validation: Passed;
+                C2 MLS: AP (accepted);
+                C5 tax data response: Accepted;
+                MLS from C5: AP (accepted).
+
+DEFECT / NOTE:  No fatal issue observed. Line extension, taxable
+                amount and payable amount reconcile at AED 248,750,
+                with VAT of AED 0.

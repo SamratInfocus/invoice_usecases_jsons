@@ -1,0 +1,45 @@
+FILE:           commercial_invoice.json
+SCENARIO:       Commercial Invoice
+RULE TESTED:    Commercial invoice processing with mixed out-of-scope (O) and standard-rated (S) VAT categories.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 / scheme 0235; seller profile not specified in payload.
+
+SENT AS:        invoice no. INV-COMM-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 of 1 record completed successfully.
+  2 Rules:         Processing completed successfully; no record-level errors reported.
+  3 XML:           Invoice successfully processed; receiver-side Schematron validation passed.
+  4 Transmission:  Sent to FTA; 1 successful, 0 failed.
+                  Submission batch no.: BATCH-EEI-00028
+                  Processing batch no.: BATCH-EES-00023
+  5 Receiver:      INVOICE RECEIVED from 0235:1050631629; C2 AP accepted;
+                  C5 tax data accepted; MLS from C5 AP accepted;
+                  inbound document status PROCESSED.
+
+VERDICT:        PASS
+REMARKS:        Commercial invoice successfully processed and transmitted.
+                Receiver-side invoice receipt, Schematron validation,
+                C2 AP acceptance, C5 tax data acceptance and C5 MLS
+                acceptance were recorded. Header and line monetary totals
+                reconcile. Payment terms state Net 15 days, while the due
+                date is 30 days after the issue date; this discrepancy
+                should be reviewed.
+
+EVIDENCE:       BATCH-EEI-00028 / BATCH-EES-00023; 1/1 successful,
+                0 failed; Sent to FTA; one transmission attempt;
+                INVOICE RECEIVED; Schematron validation passed;
+                C2 AP accepted; C5 tax data accepted; MLS from C5 AP
+                accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Payment-term and due-date inconsistency: Net 15 days
+                versus a due date of 2027-01-02. No monetary discrepancy
+                identified.

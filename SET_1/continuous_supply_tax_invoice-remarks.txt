@@ -1,0 +1,45 @@
+FILE:           continuous_supply_tax_invoice.json
+SCENARIO:       Continuous Supply Tax Invoice
+RULE TESTED:    Continuous supply billing with billing period, monthly frequency, contract reference, standard-rated and exempt supplies, and a taxable document-level charge.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 / scheme 0235; seller profile not specified in payload.
+
+SENT AS:        invoice no. INV-CONT-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 of 1 record completed successfully.
+  2 Rules:         Processing completed successfully; no record-level errors reported.
+  3 XML:           Invoice successfully processed; receiver-side Schematron validation passed.
+  4 Transmission:  Sent to FTA; 1 successful, 0 failed.
+                  Submission batch no.: BATCH-EEI-00029
+                  Processing batch no.: BATCH-EES-00024
+  5 Receiver:      INVOICE RECEIVED from 0235:1050631629; C2 AP accepted;
+                  C5 tax data accepted; MLS from C5 AP accepted;
+                  inbound document status PROCESSED.
+
+VERDICT:        PASS
+REMARKS:        Continuous supply invoice successfully processed and
+                transmitted. Receiver-side invoice receipt, Schematron
+                validation, C2 AP acceptance, C5 tax data acceptance and
+                C5 MLS acceptance were recorded. Billing period, monthly
+                frequency and contract reference are present. Header
+                monetary totals and tax subtotals reconcile.
+
+EVIDENCE:       BATCH-EEI-00029 / BATCH-EES-00024; 1/1 successful,
+                0 failed; Sent to FTA; one transmission attempt;
+                INVOICE RECEIVED; Schematron validation passed;
+                C2 AP accepted; C5 tax data accepted; MLS from C5 AP
+                accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Line 1 itemPriceExtension.amount is AED 5,250 with
+                taxAmount AED 250, while lineExtensionAmount is
+                AED 5,000. Review the intended field semantics.
+                No header-level monetary discrepancy identified.

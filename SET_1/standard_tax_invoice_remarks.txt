@@ -1,0 +1,38 @@
+FILE:           standard_tax_invoice.json
+SCENARIO:       Standard tax invoice with document-level and line-level
+                allowances and charges, S 5%
+RULE TESTED:    PINT AE standard invoice validation; document-level and
+                line-level allowance/charge handling; standard VAT 5%
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 exists; seller profile TL
+
+SENT AS:        invoice no. INV-STD-001, issue date 2026-12-03
+                changes made to the original file: None
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        successfully processed; 1 of 1 records completed
+  2 Rules:         no processing failure reported
+  3 XML:           submission successfully processed
+  4 Transmission:  Sent to FTA; 1 success record, 0 failed records
+                  Submission batch no.: BATCH-EEI-00010
+                  Processing batch no.: BATCH-EES-00006
+  5 Receiver:      invoice successfully marked Sent to FTA
+
+VERDICT:        PASS
+REMARKS:        Invoice INV-STD-001 was successfully processed through
+                the external ERP submission flow. The record-level
+                status shows Sent to FTA. Batch processing completed
+                successfully with 1 of 1 records processed, 1 success
+                record and 0 failed records.
+
+EVIDENCE:       External ERP Submission result; BATCH-EEI-00010;
+                BATCH-EES-00006; record-level processing status.
+
+DEFECT / NOTE:  No fatal processing issue observed.

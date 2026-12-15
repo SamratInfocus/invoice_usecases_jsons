@@ -1,0 +1,54 @@
+FILE:           volume_discount_tax_credit_note.json
+SCENARIO:       Volume Discount Tax Credit Note with Standard VAT (5%)
+
+RULE TESTED:    Credit note submission with volume discount allowance,
+                standard-rated VAT and credit note reason code VD
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer: Infocus Technologies LLC FZ
+                Endpoint: 1042177970
+                Seller profile: TL
+
+SENT AS:        invoice no. CN-VD-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed successfully; 1 of 1
+                   records processed.
+  2 Rules:         Validation passed; no processing errors reported.
+  3 XML:           Credit note successfully processed; receiver-side
+                   Schematron validation passed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failed. One transmission
+                   attempt; delivered to receiving access point.
+                  Submission batch no.: BATCH-EEI-00015
+                  Processing batch no.: BATCH-EES-00011
+  5 Receiver:      Credit note received; C2 MLS: AP (accepted).
+                   C5 tax data response: Accepted.
+                   MLS received from C5: AP (accepted).
+
+VERDICT:        PASS
+REMARKS:        CN-VD-001 was successfully processed and transmitted.
+                Receiver-side Schematron validation passed, C2 MLS
+                was accepted, and the C5 tax data response was
+                accepted. Batch processing completed with 1 success
+                and 0 failures.
+
+EVIDENCE:       BATCH-EEI-00015, BATCH-EES-00011;
+                MLS/Document Flow: Sent, 1 attempt;
+                receiver-side Schematron validation: Passed;
+                C2 MLS: AP (accepted);
+                C5 tax data response: Accepted;
+                MLS from C5: AP (accepted).
+
+DEFECT / NOTE:  Line-level itemPriceExtension contains amount AED 1,050
+                and taxAmount AED 50, whereas the document-level
+                totals reflect taxable amount AED 900 and VAT AED 45
+                after the AED 100 volume discount. This is a
+                monetary-data inconsistency for review; no
+                processing failure was reported.

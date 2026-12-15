@@ -1,0 +1,33 @@
+FILE:           prepayment_invoice.json
+SCENARIO:       Prepayment Invoice
+RULE TESTED:    Prepayment invoice processing and transmission
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), seller profile TL
+
+SENT AS:        invoice no. INV-PREP-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00021
+                  Processing batch no.: BATCH-EES-00017
+  5 Receiver:      Invoice received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Invoice successfully processed and transmitted. Receiver-side Schematron validation passed, C2 accepted the invoice, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00021 / BATCH-EES-00017; 1/1 successful;
+                status Sent to FTA; MLS status Sent; C2 AP accepted;
+                C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Scenario coverage observation: invoiceTypeCode is 380 (standard invoice). Prepayment is indicated through paymentTerms and the invoice-line description; the supplied payload does not independently demonstrate a dedicated prepayment-specific identifier or reference. Header monetary totals reconcile.

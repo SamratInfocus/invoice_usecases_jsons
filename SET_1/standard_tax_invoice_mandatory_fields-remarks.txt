@@ -1,0 +1,35 @@
+FILE:           standard_tax_invoice_mandatory_fields.json
+SCENARIO:       Standard tax invoice, minimum mandatory fields, S 5%
+RULE TESTED:    PINT AE mandatory fields only; no conditional fields
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 exists; seller profile TL
+
+SENT AS:        invoice no. INV-MAND-001, issue date 2026-12-03
+                changes made to the original file: None
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        batch processing completed; 1 of 1 completed
+  2 Rules:         successfully processed; no failure reported
+  3 XML:           processed successfully as part of the completed submission
+  4 Transmission:  MLS status: Sent; 1 transmission attempt
+                  Batch no.: BATCH-EES-00002
+                  Submission no.: BATCH-EEI-00005
+  5 Receiver:      invoice status displayed as Sent
+
+VERDICT:        PASS
+REMARKS:        Invoice INV-MAND-001 was successfully processed through
+                the external ERP submission flow. MLS document flow
+                displays the status as Sent. Batch processing completed
+                successfully, with 1 of 1 records processed.
+
+EVIDENCE:       MLS / Document Flow; BATCH-EES-00002;
+                BATCH-EEI-00005
+
+DEFECT / NOTE:  No fatal issue observed.

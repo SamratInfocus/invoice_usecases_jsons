@@ -1,0 +1,33 @@
+FILE:           free_trade_zone_supply_tax_invoice.json
+SCENARIO:       Free Trade Zone (FTZ) Supply Tax Invoice
+RULE TESTED:    FTZ supply invoice processing and transmission
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), seller profile TL
+
+SENT AS:        invoice no. INV-FTZ-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00024
+                  Processing batch no.: BATCH-EES-00019
+  5 Receiver:      Invoice received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted; inbound document status PROCESSED
+
+VERDICT:        PASS
+REMARKS:        Invoice successfully processed and transmitted. Receiver-side Schematron validation passed, C2 accepted the invoice, C5 accepted the tax data, and the inbound document reached PROCESSED status.
+
+EVIDENCE:       BATCH-EEI-00024 / BATCH-EES-00019; 1/1 successful;
+                status Sent to FTA; MLS status Sent; C2 AP accepted;
+                C5 tax data accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  FTZ tax-treatment coverage is not independently demonstrated: the payload uses category S at 5%, despite the FTZ scenario description. Monetary discrepancy: header taxable amount AED 9,500 and VAT AED 475, whereas line itemPriceExtension contains AED 10,500 and VAT AED 500. Verify line-level calculation and FTZ tax treatment.

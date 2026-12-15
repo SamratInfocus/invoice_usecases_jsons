@@ -1,0 +1,54 @@
+FILE:           standard_tax_invoice_extensive.json
+SCENARIO:       Extensive Standard Tax Invoice with multiple tax
+                categories, tax representative, delivery details,
+                and allowance/charge adjustments
+
+RULE TESTED:    Processing of an extensive standard tax invoice with
+                multiple tax categories (S, E, O, AE, Z), billing
+                period, tax representative, delivery and payment data
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer: Infocus Technologies LLC FZ
+                Endpoint: 1042177970
+                Seller profile: TL
+
+SENT AS:        invoice no. INV-EXT-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed successfully; 1 of 1
+                   records processed.
+  2 Rules:         Validation passed; no processing errors reported.
+  3 XML:           Invoice successfully processed; receiver-side
+                   Schematron validation passed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failed. One transmission
+                   attempt; delivered to receiving access point.
+                  Submission batch no.: BATCH-EEI-00012
+                  Processing batch no.: BATCH-EES-00008
+  5 Receiver:      Invoice received and processed. C2 MLS: AP
+                   (accepted). C5 tax data response: Accepted.
+                   MLS received from C5: AP (accepted).
+
+VERDICT:        PASS
+REMARKS:        INV-EXT-001 was successfully processed and transmitted.
+                Receiver-side invoice processing, Schematron validation,
+                C2 MLS acceptance and C5 tax data acceptance were
+                recorded successfully. Batch processing completed
+                with 1 successful record and 0 failures.
+
+EVIDENCE:       BATCH-EEI-00012, BATCH-EES-00008;
+                MLS/Document Flow: Sent, 1 attempt;
+                receiver inbound document: PROCESSED;
+                C2 MLS: AP (accepted);
+                C5 tax data response: Accepted;
+                MLS from C5: AP (accepted).
+
+DEFECT / NOTE:  No fatal issue observed. Header monetary totals
+                reconcile with the line extension total, allowance,
+                charge and VAT amounts.

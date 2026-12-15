@@ -1,0 +1,33 @@
+FILE:           seller_passport_identifier_tax_invoice.json
+SCENARIO:       Seller Passport Identifier Tax Invoice
+RULE TESTED:    Seller legal identification using Passport (PAS)
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), seller profile TL
+
+SENT AS:        invoice no. INV-SPAS-001, issue date 2026-12-03
+                changes made to the original file: none
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Batch processing completed, 1 of 1 records processed successfully
+  2 Rules:         Validation passed; no processing failure reported
+  3 XML:           Invoice successfully processed; receiver Schematron validation passed
+  4 Transmission:  Sent to FTA, 1 success, 0 failures
+                  Submission batch no.: BATCH-EEI-00019
+                  Processing batch no.: BATCH-EES-00015
+  5 Receiver:      Invoice received by receiver; C2 AP accepted; C5 tax data accepted; MLS from C5 AP accepted
+
+VERDICT:        PASS
+REMARKS:        Invoice successfully processed and transmitted. Receiver-side validation passed, C2 accepted the invoice, and C5 accepted the tax data. However, the supplied payload uses legalSchemeAgencyID TL (Trade Licence), not PAS (Passport). Therefore, passport-based seller identification was not demonstrated by this test.
+
+EVIDENCE:       BATCH-EEI-00019 / BATCH-EES-00015; 1/1 successful;
+                status Sent to FTA; MLS status Sent; C2 AP accepted;
+                C5 tax data accepted; MLS from C5 AP accepted.
+
+DEFECT / NOTE:  Scenario coverage mismatch: payload contains TL legal identification rather than PAS. Passport number and passport-issuing country are not demonstrated.
