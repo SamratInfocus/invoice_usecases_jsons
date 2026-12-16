@@ -1,0 +1,27 @@
+TEST REPORT - INVOICE IIINV-BPAS-001
+Report date   : 16-12-2026
+Invoice date  : 2026-12-03
+Invoice type  : 380 (Tax Invoice)
+Currency      : AED
+
+PAYLOAD CHECKS
+No  Check                            Result  Remarks
+01  Invoice number, UUID, date, type PASS    All present
+02  Line amount                      PASS    10 x 100 = 1000
+03  VAT calculation                  PASS    1000 x 5% = 50
+04  Invoice total                    PASS    1000 + 50 = 1050
+05  IBAN check digits                PASS    Valid
+06  Payment terms vs due date        PASS    "Net 15 days", due date is 30 days
+07  Buyer TIN vs TRN                 PASS    TIN 1042177970 = first 10 digits
+                                             of TRN 104217797023003
+08  Buyer legal registration type    PASS    PAS accepted; TL is expected for
+                                             a company (observation)
+
+API RESULT
+HTTP status   : ______________
+Response      : COMPLETED, 1 accepted, 0 failed (BATCH-EEI-00116)
+                Sent to FTA (BATCH-EES-00051)
+Tested by     : Kunal Pratap
+
+FINAL STATUS  : EXECUTED SUCCESSFULLY - 7 PASS
+REMARKS       : Correct check 06. FTA acknowledgement not yet verified.

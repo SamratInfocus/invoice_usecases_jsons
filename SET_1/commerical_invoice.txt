@@ -1,0 +1,14 @@
+### TEST REPORT SUMMARY – COMMERCIAL INVOICE
+
+**Invoice Number:** INV-CM-001  
+**Invoice Type:** 380 – Commercial Invoice  
+**Report Date:** 16-Dec-2026  
+**Batch Reference:** BATCH-EEI-00125  
+
+The Commercial Invoice was successfully submitted and processed through the UAE E-Invoicing system. A total of 1 record was received, with 1 accepted record and 0 rejected records. VAT calculations for Out-of-Scope (O) and Standard-Rated (S) categories were verified, with a total VAT amount of AED 50 and a payable amount of AED 151,050.
+
+Batch processing was completed successfully, and the invoice status was updated to **Sent to FTA**. Three observations were identified regarding payment terms, invoice line amount mapping, and document classification.
+
+**Overall Result: PASS WITH OBSERVATIONS**
+
+Final FTA acceptance is pending confirmation.

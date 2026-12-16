@@ -1,0 +1,61 @@
+# TEST SCENARIO REPORT – COMMERCIAL INVOICE INV-COMM-001
+
+**Report Date:** 16-12-2026  
+**Invoice Date:** 2026-12-03  
+**Invoice Number:** INV-COMM-001  
+**Invoice Type:** 380 – Commercial Invoice
+**Currency:** AED  
+**Tested By:** Kunal Pratap
+
+## 1. Payload Validation Results
+
+| No. | Validation Check | Result | Remarks |
+|---|---|---|---|
+| 01 | Invoice number, UUID and issue date | OBSERVATION | UUID is also used by INV-COMIM-001. |
+| 02 | Line amounts | PASS | 150,000 + 1,000 = 151,000 AED. |
+| 03 | VAT calculation | PASS | 1,000 × 5% = 50 AED. |
+| 04 | Invoice total | PASS | 151,000 + 50 = 151,050 AED. |
+| 05 | Invoice type code | PASS | Code 380 as per the Excel sheet. |
+| 06 | Line tax category | FAIL | Line 2 uses tax category S; only E or O are allowed as per the specified test requirement. |
+| 07 | Payment terms vs. due date | FAIL | Payment terms specify "Net 15 days", but the due date is 30 days from the invoice date. |
+| 08 | Buyer TIN vs. TRN | FAIL | Buyer TIN is 1042177970, whereas the TRN starts with 1345678901. |
+| 09 | Buyer legal registration | OBSERVATION | The TL registration number appears to be a TRN rather than a legal registration number. |
+
+## 2. API Execution Results
+
+| Parameter | Result |
+| HTTP Status Code | Not Recorded |
+| API Response | Not Available |
+| API Execution Status | Pending Verification |
+| Batch Reference | Not Recorded |
+| FTA Submission Status | Not Confirmed |
+
+**Note:** The previously successful batch response belongs to a different credit note submission. It cannot be considered the API result for INV-COMM-001.
+
+## 3. Test Summary
+
+| Result | Count |
+|---|---:|
+| PASS | 4 |
+| FAIL | 3 |
+| OBSERVATIONS | 2 |
+| Total Checks | 9 |
+
+## 4. Final Test Status
+
+**FINAL STATUS: FAILED**
+
+**Reason:** Three payload validation checks failed, and two observations require verification. The API execution result has not yet been recorded for invoice INV-COMM-001.
+
+## 5. Required Actions
+
+1. Resolve the duplicate UUID issue.
+2. Correct the line 2 tax category according to the specified test requirement.
+3. Align payment terms with the due date.
+4. Verify and correct the buyer TIN/TRN details.
+5. Verify the buyer's legal registration number.
+6. Execute the API again and record the HTTP status and response.
+7. Verify the FTA acknowledgement separately.
+
+**Tested By:** Kunal Pratap  
+**Report Date:** 16-12-2026

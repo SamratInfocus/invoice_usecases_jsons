@@ -8,7 +8,7 @@
   "issueTime": "10:15:00",
   "invoiceTypeCode": "380",
   "documentCurrencyCode": "AED",
-  "dueDate": "2027-01-02",
+  "dueDate": "2026-12-18",
   "paymentTerms": "Net 15 days",
   "customer": {
     "endpointID": "1042177970",
@@ -26,7 +26,7 @@
     "legalSchemeAgencyID": "TL",
     "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
     "contact": {
-      "email": "ap@alnoor.ae",
+      "email": "ap@infocus.example",
       "phone": "+971502345678"
     }
   },
@@ -46,11 +46,7 @@
       "reason": "Discount",
       "amount": 100,
       "currencyID": "AED",
-      "taxCategory": {
-        "id": "AE",
-        "percent": 5,
-        "taxSchemeID": "VAT"
-      }
+      "taxCategory": { "id": "AE", "percent": 5, "taxSchemeID": "VAT" }
     }
   ],
   "taxTotals": [
@@ -63,11 +59,7 @@
           "taxableAmount": 900,
           "taxAmount": 0,
           "currencyID": "AED",
-          "taxCategory": {
-            "id": "AE",
-            "percent": 5,
-            "taxSchemeID": "VAT"
-          }
+          "taxCategory": { "id": "AE", "percent": 5, "taxSchemeID": "VAT" }
         }
       ]
     }
@@ -90,16 +82,12 @@
       "item": {
         "description": "Item in VAT category AE",
         "name": "Supply Item (AE)",
-        "classifiedTaxCategory": {
-          "id": "AE",
-          "percent": 5,
-          "taxSchemeID": "VAT"
-        },
+        "classifiedTaxCategory": { "id": "AE", "percent": 5, "taxSchemeID": "VAT" },
         "commodityCode": "G",
         "itemClassificationCode": "270900",
         "classificationListID": "HS",
         "classificationListVersionID": "1.0",
-        "itemStandardIdentifier": "9876543210",
+        "itemStandardIdentifier": "6291000848820",
         "itemStandardSchemeCode": "0160",
         "natureCode": "DL8.48.3.1"
       },
@@ -110,11 +98,7 @@
         "baseQuantityUnitCode": "H87",
         "baseAmount": 100
       },
-      "itemPriceExtension": {
-        "amount": 1000,
-        "currencyID": "AED",
-        "taxAmount": 0
-      }
+      "itemPriceExtension": { "amount": 1000, "currencyID": "AED", "taxAmount": 0 }
     }
   ]
 }

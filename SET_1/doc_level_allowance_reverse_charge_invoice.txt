@@ -1,0 +1,23 @@
+TEST REPORT
+
+Test case : doc_level_allowance_reverse_charge_invoice
+Invoice   : INV-DAC-AE-001 (type 380)
+Date      : 16 Dec 2026
+Result    : PASS
+
+SCENARIO
+Reverse charge (AE) invoice with a document-level discount.
+
+AMOUNTS (AED)
+Line amount      : 1000
+Discount         : 100
+Taxable amount   : 900
+VAT              : 0
+Payable          : 900
+
+RESULT
+Batch ID         : BATCH-EEI-00138
+Records          : 1 received, 1 accepted, 0 rejected
+Batch status     : COMPLETED
+Submission job   : BATCH-EES-00066, 1 success, 0 failed
+Invoice status   : Sent to FTA (12:00:39)

@@ -1,0 +1,35 @@
+# Test Report – Disclosed Agent Billing Tax Invoice
+
+**Batch Processing Successful – Sent to FTA**
+
+**Report Date:** 16-12-2026  
+**Invoice Number:** INV-DAB-001  
+**Batch Reference:** BATCH-EEI-00133  
+**Invoice Date:** 03-12-2026  
+**Invoice Type Code:** 380 – Commercial Invoice  
+**Transaction Type Code:** 00000100  
+**Currency:** AED  
+**Scenario:** Disclosed Agent Billing Tax Invoice
+
+### Test Results
+
+- Batch processing completed successfully.
+- Total Records: 1
+- Accepted Records: 1
+- Rejected Records: 0
+- Success Count: 1
+- Failure Count: 0
+- Invoice validation and capture successful.
+- Invoice successfully submitted to FTA.
+
+### Financial Summary
+
+| Description | Amount (AED) |
+|---|---:|
+| Invoice Line Amount | 1,000.00 |
+| Allowance | 50.00 |
+| Taxable Amount | 950.00 |
+| VAT (5%) | 47.50 |
+| Total Invoice Amount | 997.50 |
+
+**Final Status:** SUCCESS – Invoice accepted, processed and sent to FTA. FTA response confirmation is pending.

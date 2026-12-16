@@ -1,0 +1,44 @@
+Test Report – Disclosed Agent Billing Tax Credit Note
+Batch Processing Successful
+ Sent to FTA
+
+Report Date: 16-12-2026
+Credit Note Number: CNN-DAB-001
+Batch Reference: BATCH-EEI-00132
+Original Invoice Reference: INV-DAB-001
+Credit Note Date: 03-12-2026
+Invoice Type Code: 381 – Credit Note
+Currency: AED
+Scenario: Disclosed Agent Billing Tax Credit Note
+Test Results
+No.	Validation Check	Result
+01	Credit Note Number and UUID	PASS
+02	Invoice Type Code (381)	PASS
+03	Principal ID	PASS
+04	Credit Note Reason Code and Text	PASS
+05	Original Invoice Reference and Date	PASS
+06	Buyer Details	PASS
+07	Payment Details	PASS
+08	VAT Category and Rate (5%)	PASS
+09	Allowance / Discount Details	PASS
+10	Document Total Calculation	PASS
+11	Batch Processing	PASS
+12	FTA Submission	PASS
+Financial Summary
+Description	Amount (AED)
+Invoice Line Net Amount	1,000.00
+Discount	50.00
+Taxable Amount	950.00
+VAT (5%)	47.50
+Total Including VAT	997.50
+Payable Amount	997.50
+Batch Processing Result
+Description	Result
+Total Records	1
+Accepted Records	1
+Rejected Records	0
+Success Count	1
+Failure Count	0
+Batch Status	COMPLETED
+Summary
+The Disclosed Agent Billing Tax Credit Note (CNN-DAB-001) was successfully validated and processed. The required buyer details, Principal ID, credit note reason, original invoice reference, and VAT information were provided. The batch completed successfully with 1 record accepted and 0 rejected. The document was successfully submitted to the FTA.

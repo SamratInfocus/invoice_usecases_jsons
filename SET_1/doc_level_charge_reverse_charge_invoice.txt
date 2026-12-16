@@ -1,0 +1,23 @@
+Test Report – Document-Level Charge Reverse Charge Invoice
+
+Test Case: doc_level_charge_reverse_charge_invoice
+
+Invoice Number: INV-DCH-AE-001
+
+Batch Reference: BATCH-EEI-00142
+
+Test Result: PASS
+
+
+Test Summary:
+- Submitted an invoice with Reverse Charge VAT category (AE).
+- Added a document-level freight charge of AED 200.
+- Charge reason code: FC (Freight Service).
+- VAT category: AE (Reverse Charge).
+- VAT rate: 5%.
+- Total VAT amount: AED 0.
+- Invoice successfully validated and captured.
+- Batch Status: COMPLETED.
+- Total Records: 1 | Success: 1 | Failed: 0.
+- Invoice successfully submitted to FTA in the background.
+Final Status: Successfully tested. No errors reported.

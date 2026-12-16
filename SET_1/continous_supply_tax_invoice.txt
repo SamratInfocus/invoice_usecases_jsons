@@ -1,0 +1,42 @@
+# Test Report – Continuous Supply Tax Invoice
+
+**Test Date:** 16-12-2026  
+**Test Scenario:** Continuous Supply Tax Invoice  
+**JSON File:** `continuous-supply-tax-invoice.json`  
+**Invoice Number:** INV-CONT-001  
+**Batch Reference:** BATCH-EEI-00126  
+**Invoice Type Code:** 380 – Commercial Invoice  
+**Currency:** AED  
+
+### Test Summary
+
+The Continuous Supply Tax Invoice was successfully tested using the batch upload process. The invoice payload included the required billing period, monthly billing frequency, contract reference, customer details, payment information, and invoice line items. Both standard-rated VAT (5%) and exempt VAT categories were included in the invoice.
+
+The invoice financial calculations, including line extension amounts, additional charges, taxable amounts, VAT totals, and final payable amount, were verified. The batch processing completed successfully, with 1 record received, 1 accepted, and 0 rejected. No validation errors were reported.
+
+### Batch Processing Result
+
+- Total Records Received: 1
+- Accepted Records: 1
+- Rejected Records: 0
+- Success Count: 1
+- Failure Count: 0
+- Batch Status: COMPLETED
+- Validation Errors: None
+
+### Financial Summary
+
+- Line Extension Amount: AED 5,727.50
+- Additional Charge: AED 75.00
+- Tax Exclusive Amount: AED 5,802.50
+- VAT Amount (5%): AED 253.75
+- Tax Inclusive Amount: AED 6,056.25
+- Final Payable Amount: AED 6,056.25
+
+### Final Result
+
+**TEST STATUS: PASS**
+
+The Continuous Supply Tax Invoice (INV-CONT-001) was successfully validated and captured through the batch processing system. All records were accepted without errors, and the invoice was successfully submitted to the FTA in the background. The batch processing status was confirmed as COMPLETED.
+
+**Observation:** Successful batch processing and submission to FTA were confirmed. Final FTA clearance or acceptance was not verified in this test.

@@ -1,0 +1,12 @@
+**Test Scenario – Debit Adjustment (DN-001)**
+
+**Report Date:** 16-12-2026  
+**Document ID:** DN-001  
+**Invoice Type Code:** 380  
+**Currency:** AED  
+
+**Test Result: PASS**
+
+The debit adjustment payload was successfully validated and processed through the External ERP Submission batch. One record was received and accepted, with zero rejected records. The document was successfully submitted to the FTA in the background.
+
+**Observation:** Although the document reference and line description indicate a debit adjustment, the payload uses Invoice Type Code 380 (Commercial Invoice). Therefore, this test confirms successful processing of a commercial invoice containing a debit adjustment description, not independent validation of a separate Debit Note document type.

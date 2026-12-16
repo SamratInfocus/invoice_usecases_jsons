@@ -1,0 +1,27 @@
+TEST REPORT
+
+Test Case   : doc_level_allowance_zero_rated_invoice
+Invoice No  : INV-DAC-Z-001 (Type 380, AED)
+Test Date   : 16 Dec 2026, 12:10
+Upload Batch: BATCH-EEI-00139
+Submit Batch: BATCH-EES-00067
+Result      : PASS
+
+OBJECTIVE
+Verify that a zero-rated invoice with a document-level
+allowance is accepted and sent to FTA.
+
+AMOUNT CHECK (AED)
+Line amount (10 x 100)       1000   OK
+Document allowance (Disc.)    100   OK
+Total without tax             900   OK
+VAT (Category Z, 0%)            0   OK
+Total with tax                900   OK
+Payable amount                900   OK
+
+EXECUTION RESULT
+Total records   : 1
+Accepted        : 1
+Rejected/Failed : 0
+Errors          : None
+Status          : Completed, Sent to FTA
