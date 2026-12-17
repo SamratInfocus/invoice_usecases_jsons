@@ -1,0 +1,41 @@
+FILE:           all_invoice_variations_bulk_request
+SCENARIO:       Bulk submission of 31 invoice variations
+RULE TESTED:    Bulk invoice intake and record-level validation through SAP external ERP integration
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/sap/external-erp-invoice)
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Bulk invoice variation payload submitted through SAP
+                external ERP integration.
+
+SENT AS:        31 invoice records
+                changes made to the original file: None
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        31 records received and accepted; 0 rejected.
+  2 Rules:         All 31 records validated and captured successfully.
+  3 XML:           XML generation status not independently confirmed.
+  4 Transmission:  Submitted to FTA in the background; final delivery
+                  status not independently confirmed.
+                  Submission batch no.: Not available
+                  Processing batch no.: BATCH-EEI-00180
+  5 Receiver:      Receiver-side status not available.
+
+VERDICT:        PASS
+REMARKS:        All 31 invoice records were successfully validated and
+                captured. The API reported COMPLETED with 31 successes
+                and no failures. FTA transmission and receiver-side
+                delivery remain unconfirmed.
+
+EVIDENCE:       Response batch reference BATCH-EEI-00180;
+                totalRecordsReceived: 31; acceptedRecords: 31;
+                rejectedRecords: 0; successCount: 31; failureCount: 0.
+
+DEFECT / NOTE:  None for the 31-record capture result. A separate
+                subsequent request, BATCH-EEI-00057, failed because
+                the batch response object was submitted as an invoice
+                payload. This does not change the original result.

@@ -1,0 +1,86 @@
+FILE:           doc_level_charge_o_category
+SCENARIO:       Document Level Charge - O Category
+RULE TESTED:    Document-level charge with O-category tax treatment,
+                tax breakdown, financial totals and transmission.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970; buyer TRN and
+                legal registration details supplied in payload.
+                Seller profile details not independently supplied.
+
+SENT AS:        invoice no. DOC_LEVEL_CHARGE_O_CATEGORY-114209-12-01,
+                issue date 2026-12-11
+                changes made to the original file: original invoice ID
+                was already captured in BATCH-EEI-00046. Updated
+                invoice number is shown in the API response.
+
+PAYLOAD ANALYSIS:
+                The payload contains one S-category invoice line and
+                one O-category document-level freight charge.
+
+                Financial calculation:
+                Gross line amount: AED 1,000
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Add O-category charge: AED 50
+                Tax-exclusive amount: AED 950
+                S-category VAT: AED 45
+                O-category tax: AED 0
+                Payable amount: AED 995
+                All supplied financial totals reconcile.
+
+                PINT-AE ALIGNED-IBRP-O-07 requires the VAT rate to
+                be omitted from an O-category document-level charge.
+                The supplied charge contains percent: 0.
+
+                PINT-AE ALIGNED-IBRP-O-11-AE requires the VAT rate
+                to be omitted from the O-category tax breakdown.
+                The supplied breakdown also contains percent: 0.
+
+                O-category taxable amount of AED 50 and tax amount
+                of AED 0 are consistent with the supplied charge
+                allocation and O-category calculation rule.
+
+                Business tax-treatment observation: the charge is
+                described as Freight charge and relates to a laptop
+                transaction, but is classified as O (Not subject to
+                VAT). The payload alone does not establish the legal
+                basis for this outside-scope treatment.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice ID rejected because it was already
+                   captured in BATCH-EEI-00046. Updated invoice accepted
+                   under BATCH-EEI-00080.
+  2 Rules:         Platform processing completed; outbound validation
+                   and inbound Schematron validation passed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00080
+                   Processing batch no.: BATCH-EES-00061
+  5 Receiver:      C2 MLS: AP (accepted).
+                   C5 TDD accepted by C5 access point.
+                   MLS from C5: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+
+REMARKS:        Updated invoice was successfully processed and
+                transmitted. Receiving-access-point events and
+                inbound document processing are confirmed.
+                However, the O-category document-level charge and
+                tax breakdown both contain a VAT rate field that
+                PINT-AE requires to be omitted.
+
+DEFECT / NOTE:  O-category document-level charge contains
+                percent: 0; must be omitted.
+                O-category tax breakdown contains percent: 0;
+                must be omitted.
+                Outside-scope tax treatment of the freight charge
+                is not independently substantiated by the payload.

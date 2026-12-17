@@ -1,0 +1,83 @@
+FILE:           doc_level_allowance_z_category
+SCENARIO:       Document Level Allowance – Z Category
+RULE TESTED:    Document-level allowance with zero-rated VAT category, VAT rate handling, tax breakdown and invoice total calculations.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and buyer details supplied in payload.
+                Seller profile assumed to be configured.
+
+SENT AS:        invoice no. DOC_LEVEL_ALLOWANCE_Z_CATEGORY-114209-09, issue date 2026-12-11
+                changes made to the original file: None stated.
+
+PAYLOAD ANALYSIS:
+                Z-category VAT rate is correctly provided as 0 in all three applicable
+                locations:
+                - Invoice line classified tax category Z.
+                - Document-level allowance tax category Z.
+                - Z-category tax breakdown.
+
+                PINT-AE requires a zero VAT rate for Z-category invoice lines and
+                document-level allowances. The Z-category tax breakdown must also
+                carry a zero rate, with a zero tax amount.
+
+                Financial calculations reconcile:
+                - Line gross: 10 × AED 100 = AED 1,000.
+                - Line discount: AED 100.
+                - Line net amount: AED 900.
+                - Document-level allowance: AED 50.
+                - Z-category taxable amount: AED 850.
+                - Z-category tax amount: AED 0.
+                - Tax-exclusive amount: AED 850.
+                - Tax-inclusive amount: AED 850.
+                - Payable amount: AED 850.
+
+                The document allowance is allocated to the same Z category as the
+                invoice line. The taxable amount and tax calculation are consistent.
+
+                Business-level qualification:
+                The item is described as a laptop and classified under Z (zero-rated).
+                The payload does not establish the qualifying UAE VAT circumstances
+                supporting zero-rated treatment for this supply. Therefore, the
+                commercial and legal eligibility of the Z-category treatment cannot
+                be independently confirmed from the supplied payload.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 record received, 1 accepted, 0 rejected.
+                  API status: COMPLETED.
+  2 Rules:         Invoice validated and captured according to the API response.
+                  Outbound validation and inbound Schematron validation passed.
+  3 XML:           XML generation not independently inspected.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00074
+                  Processing batch no.: BATCH-EES-00058
+  5 Receiver:      C2 AP: accepted; MLS delivered to C2.
+                  C5 TDD: accepted by C5 access point.
+                  C5 MLS: AP (accepted).
+                  Inbound document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+REMARKS:        Payload was accepted and captured successfully. Platform processing
+                completed with 1 successful record and no failures. Transmission
+                succeeded, with C2 AP and C5 access-point acceptance events recorded.
+                Z-category rate fields and financial calculations are consistent
+                with the PINT-AE rules reviewed. Underlying legal eligibility for
+                zero-rated treatment remains unverified.
+
+EVIDENCE:       API response: BATCH-EEI-00074; 1 accepted, 0 rejected.
+                Platform processing: BATCH-EES-00058; 1/1 completed, 1 success,
+                0 failures; record status Sent to FTA.
+                SBDH: 21aee645-1790-4ecb-82c1-b4f6e105d546.
+                MLS timeline: Schematron validation passed; C2 AP accepted;
+                TDD accepted by C5; C5 MLS AP accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  No payload-structure or arithmetic defect identified in the supplied
+                data. Verify the legal basis for applying zero-rated VAT to the
+                laptop supply; processing success alone does not establish tax
+                eligibility.

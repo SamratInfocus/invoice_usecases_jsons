@@ -1,0 +1,92 @@
+FILE:           standard_tax_invoice
+SCENARIO:       Standard Tax Invoice
+RULE TESTED:    Standard Tax Invoice — Standard Rate (5%) with registered UAE buyer endpoint
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:1042177970.
+                Buyer: Infocus Technologies LLC FZ.
+                Buyer TRN and legal registration details supplied.
+                Seller profile configured in the platform.
+
+SENT AS:        invoice no. STANDARD_TAX_INVOICE-114209-21-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed from
+                STANDARD_TAX_INVOICE-114209-21 to
+                STANDARD_TAX_INVOICE-114209-21-01.
+                UUID and all other payload fields remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 is consistent with a standard invoice.
+                Buyer endpoint scheme 0235 and endpoint identifier
+                1042177970 are populated. Buyer TRN, legal registration
+                identifier, legal registration type TL, and authority name
+                are supplied.
+
+                Payment means code 30 represents Credit Transfer.
+
+                Tax category S with a 5% rate is supplied. The line amount,
+                allowance, tax breakdown, and document totals reconcile:
+                AED 1,000.00 gross line amount less AED 100.00 discount
+                gives AED 900.00 taxable amount. VAT at 5% is AED 45.00,
+                resulting in AED 945.00 payable.
+
+                Item standard identifier and scheme 0160 are supplied.
+                Commodity code G and HS classification 847130 are supplied.
+
+                Seller master/profile information is not present in the
+                invoice JSON and cannot be independently verified.
+
+                Invoice ID was changed after the original was already
+                captured, but the UUID remained unchanged. This is a
+                duplicate-identity control observation, not a confirmed
+                PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        API accepted 1 record; 0 rejected.
+                  Batch status: COMPLETED.
+                  Invoice validated and captured.
+
+  2 Rules:         API validation/capture succeeded.
+                  No API validation errors reported.
+
+  3 XML:           Outbound validation passed.
+                  XML generation not independently confirmed by
+                  inspecting the XML file.
+
+  4 Transmission:  Sent successfully to receiving access point.
+                  Submission batch no.: BATCH-EEI-00105
+                  Processing batch no.: BATCH-EES-00075
+                  Success: 1, Failure: 0
+                  SBDH: 34e1938b-a8a9-439e-aad6-3b1c07bd11c0
+
+  5 Receiver:      C2 AP accepted.
+                  TDD accepted by C5 access point.
+                  MLS from C5: AP (accepted).
+                  Inbound document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The updated standard tax invoice was successfully validated
+                and captured through the Unified Integration API. Platform
+                processing completed successfully, and outbound delivery
+                to the receiving access point succeeded. C2 AP acceptance,
+                C5 TDD acceptance, C5 MLS AP acceptance, and receiver-side
+                PROCESSED status were recorded.
+
+EVIDENCE:       API batch: BATCH-EEI-00105
+                Processing batch: BATCH-EES-00075
+                SBDH: 34e1938b-a8a9-439e-aad6-3b1c07bd11c0
+                API: 1 accepted, 0 rejected.
+                Platform: 1 success, 0 failures.
+                Receiver document: PROCESSED.
+
+DEFECT / NOTE:  None confirmed.
+                UUID remained unchanged after invoice ID modification;
+                retain as a duplicate-identity control observation.

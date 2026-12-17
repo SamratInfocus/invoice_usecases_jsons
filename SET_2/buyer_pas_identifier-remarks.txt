@@ -1,0 +1,29 @@
+**Scenario: Buyer PAS Identifier**
+
+**Invoice Reference**
+- Invoice ID: `BUYER_PAS_IDENTIFIER-114209-01`
+- UUID: `0928cdb6-6590-4596-9fe0-16f81f759d0d`
+- Invoice Type: `380`
+- Buyer Legal Identifier: `P1234567890`
+- Legal Identifier Scheme: `PAS`
+- Issuing Country: `IN`
+
+**Payload Assessment**
+The buyer's passport-based legal identifier is populated in the payload using `legalCompanyID`, `legalSchemeAgencyID`, and `legalSchemeAgencyName`. The buyer endpoint and VAT identification details are also present.
+
+The invoice arithmetic is consistent: gross line amount AED 1,000, less allowance AED 100, results in a taxable amount of AED 900. VAT at 5% is AED 45, resulting in a payable amount of AED 945. The line-level and document-level totals reconcile.
+
+**Processing Evidence**
+- External ERP Submission Batch: `BATCH-EES-00083`
+- Source Submission: `BATCH-EEI-00051`
+- Batch Status: Completed
+- Total Records: 4
+- Successful Records: 4
+- Failed Records: 0
+- Record Status: All four records reported as Sent to FTA.
+
+**Evidence Limitation**
+The available batch report does not expose invoice-level identifiers, so the submission of this specific invoice cannot be conclusively correlated with the four successful records. No receiver-side acceptance, C5 acceptance, C5 MLS acceptance, or final `PROCESSED` status is established by the supplied evidence.
+
+**Conclusion**
+The buyer PAS identifier is populated in the payload, and the invoice calculations reconcile. The external ERP batch completed successfully with all four records reported as Sent to FTA; however, invoice-specific transmission remains unconfirmed pending record-level correlation.

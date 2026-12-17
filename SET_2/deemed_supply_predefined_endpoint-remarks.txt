@@ -1,0 +1,81 @@
+FILE:           deemed_supply_predefined_endpoint.json
+SCENARIO:       Deemed Supply — Predefined Endpoint
+RULE TESTED:    Deemed supply invoice processing, predefined buyer endpoint, VAT calculation, discount handling and Peppol delivery.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 9900000097, scheme: 0235.
+                Buyer legal registration ID: 123456, type: TL.
+                Seller profile as configured in the platform.
+
+SENT AS:        invoice no. DEEMED_SUPPLY_PREDEFINED_ENDPOINT-114209-04,
+                issue date 2026-12-11
+                changes made to the original file: None.
+
+PAYLOAD ANALYSIS:
+                The payload uses invoice type code 380 and includes the
+                buyer endpoint identifier 9900000097 with scheme 0235.
+
+                The financial calculation is internally consistent:
+                10 units × AED 100 = AED 1,000; less the AED 100 discount
+                gives a line extension amount of AED 900. VAT at 5% is
+                AED 45, resulting in a payable amount of AED 945.
+                The tax subtotal and legal monetary totals reconcile.
+
+                The API accepted and captured the payload without reporting
+                intake validation errors. However, the subsequent Peppol
+                delivery attempt returned HTTP 422 Unprocessable Entity.
+
+                The supplied delivery error is truncated and does not
+                expose the complete C2 response or its specific validation
+                reason. Therefore, the precise cause of the delivery
+                rejection cannot be established from the available evidence.
+
+                No arithmetic inconsistency is identified. The delivery
+                failure alone does not establish that the submitted
+                payload violates PINT-AE requirements.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 record received, 1 accepted, 0 rejected.
+                  Batch status: COMPLETED.
+  2 Rules:         Invoice validated and captured, as stated in the API
+                  response. No intake validation errors reported.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Peppol delivery to C2 failed.
+                  HTTP response: 422 Unprocessable Entity.
+                  Platform batch status: Failed.
+                  Success records: 0; failed records: 1.
+                  Submission batch no.: BATCH-EEI-00066
+                  Processing batch no.: BATCH-EES-00051
+  5 Receiver:      No successful receiver delivery or acceptance confirmed.
+                  The record-level status is Delivery failed.
+
+VERDICT:        FAIL
+
+REMARKS:        The invoice was successfully accepted and captured by the
+                integration API under BATCH-EEI-00066. However, the
+                subsequent external ERP submission process failed during
+                Peppol delivery to C2. The platform reported HTTP 422
+                Unprocessable Entity for the outbound submission.
+                The financial calculations in the payload are consistent.
+                The precise reason for the C2 rejection cannot be
+                determined because the detailed error response is truncated.
+                The invoice was not successfully delivered to the receiver.
+
+EVIDENCE:       API response: HTTP 200; batchRefId BATCH-EEI-00066;
+                1 accepted, 0 rejected; status COMPLETED.
+                Platform processing: BATCH-EES-00051; 0 of 1 completed;
+                1 failed.
+                Record-level status: Delivery failed.
+                Error: Peppol delivery failed for invoice
+                DEEMED_SUPPLY_PREDEFINED_ENDPOINT-114209-04;
+                C2 returned HTTP 422 Unprocessable Entity.
+
+DEFECT / NOTE:  Peppol delivery failure at C2. The complete C2 validation
+                response is unavailable, so the specific cause remains
+                undetermined. No payload arithmetic inconsistency identified.

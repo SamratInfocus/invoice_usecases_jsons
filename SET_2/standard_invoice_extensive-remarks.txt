@@ -1,0 +1,153 @@
+FILE:           standard_invoice_extensive
+SCENARIO:       Standard Invoice Extensive
+RULE TESTED:    Extensive standard invoice containing multiple VAT
+                categories (S, E, O, AE, Z), document-level allowance
+                and charge, billing period, tax representative,
+                and delivery information.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint and buyer profile configured.
+                Seller profile configured with applicable tax and
+                legal registration details.
+
+SENT AS:        invoice no. STANDARD_INVOICE_EXTENSIVE-114209-22-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                from STANDARD_INVOICE_EXTENSIVE-114209-22 to
+                STANDARD_INVOICE_EXTENSIVE-114209-22-01 after the
+                original invoice was already captured in
+                BATCH-EEI-00046.
+                UUID remained unchanged:
+                3f9af266-6b0e-4e4c-a8ed-4d6a90402b02.
+
+PAYLOAD ANALYSIS:
+                Invoice contains five lines covering S, E, O, AE,
+                and Z VAT categories, together with one document-level
+                allowance and one document-level charge.
+
+                Financial calculation:
+                Sum of invoice line net amounts: AED 10,000.00
+                Less document-level allowance: AED 100.00
+                Add document-level charge: AED 50.00
+                Tax-exclusive amount: AED 9,950.00
+
+                S category:
+                Taxable amount = 5,000 - 100 + 50 = AED 4,950.00
+                VAT at 5% = AED 247.50.
+
+                E category: AED 1,000.00; tax AED 0.00.
+                O category: AED 500.00; tax AED 0.00.
+                AE category: AED 2,000.00; tax AED 0.00.
+                Z category: AED 1,500.00; tax AED 0.00.
+
+                Total tax: AED 247.50.
+                Tax-inclusive/payable amount: AED 10,197.50.
+                The category taxable amounts total AED 9,950.00.
+                Document totals and tax calculations reconcile.
+
+                PINT-AE CATEGORY RATE OBSERVATIONS:
+                The E-category invoice line contains percent 0.
+                The E-category tax breakdown also contains percent 0.
+                PINT-AE IBR-121-AE requires the E-category tax
+                breakdown rate to be omitted; the E-category line
+                must also omit its VAT rate under the aligned
+                E-category rule.
+
+                The O-category invoice line contains percent 0.
+                The O-category tax breakdown also contains percent 0.
+                ALIGNED-IBRP-O-05-AE and ALIGNED-IBRP-O-11-AE require
+                the O-category line and tax breakdown rates to be
+                omitted.
+
+                These are payload-level PINT-AE conformance concerns
+                if the supplied JSON values are carried into the
+                generated document. The platform reports successful
+                Schematron validation, but the generated XML was not
+                supplied for inspection. Therefore, it cannot be
+                established whether the integration layer removes
+                or transforms these fields before validation.
+
+                AE / REVERSE CHARGE:
+                The line uses nature code DL8.48.3.1, corresponding
+                to crude or refined oil. However, its description
+                says "Refined industrial oil", its item name says
+                "Crude Oil Drums", and HS code 270900 identifies
+                crude petroleum. This is a product-description and
+                classification consistency observation.
+                The actual RCM eligibility conditions are not
+                independently established.
+
+                Z / ZERO-RATED SUPPLIES:
+                The line uses category Z and rate 0, with zero tax.
+                Structural treatment is consistent. However, the
+                eligibility of the described healthcare consumables
+                for UAE zero-rating is not established by the
+                supplied payload alone.
+
+                DELIVERY:
+                Delivery location ID LOC-001 is paired with scheme
+                0088. Scheme 0088 denotes a GLN identifier; the
+                supplied value does not resemble a standard
+                13-digit numeric GLN. This requires verification
+                against the intended delivery-location identifier.
+
+                Tax representative details are supplied, including
+                UAE address and VAT identifier. Actual registration
+                ownership and validity are not independently verified.
+
+                Invoice ID was changed for resubmission, but UUID
+                remained unchanged. This is a duplicate-identity
+                control observation, not confirmation of a
+                PINT-AE Schematron violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00096; 1 record accepted, 0 rejected;
+                   status COMPLETED; validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed by
+                   inspection of the XML file.
+  4 Transmission:  Sent to FTA; BATCH-EES-00070 completed;
+                   1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00096
+                   Processing batch no.: BATCH-EES-00070
+  5 Receiver:      C2 AP accepted; TDD accepted by C5 access point;
+                   MLS from C5 AP: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+REMARKS:        Platform processing and transmission completed
+                successfully, with outbound and inbound Schematron
+                validation passed. However, the supplied JSON
+                contains E/O VAT rate fields that are prohibited
+                by PINT-AE when mapped to the corresponding
+                invoice line and tax breakdown fields. Additional
+                product classification and delivery identifier
+                observations remain open. Generated XML inspection
+                is required to reconcile the payload-level findings
+                with the successful Schematron result.
+
+EVIDENCE:       API BATCH-EEI-00096: 1 accepted, 0 rejected.
+                Platform BATCH-EES-00070: 1 of 1 completed,
+                status Sent to FTA.
+                SBDH: dfb0d82c-9283-486d-98ea-9169912f9543.
+                Inbound ID: 03b088a0-d095-4c9f-899c-3ae93ff88aac.
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  E/O VAT rate fields are present in the supplied
+                JSON despite PINT-AE omission requirements.
+                Product description, item name, and HS classification
+                for the AE line are inconsistent.
+                Delivery location identifier LOC-001 is paired with
+                GLN scheme 0088 and requires verification.
+                RCM and zero-rating legal eligibility not independently
+                established.
+                UUID remained unchanged after invoice ID change.

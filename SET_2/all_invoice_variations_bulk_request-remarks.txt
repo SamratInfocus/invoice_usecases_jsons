@@ -1,0 +1,38 @@
+FILE:           all_invoice_variations_bulk_request
+SCENARIO:       Bulk submission of invoice variations
+RULE TESTED:    Bulk invoice intake through SAP external ERP integration
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/sap/external-erp-invoice)
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Bulk invoice variation payload submitted through SAP
+                external ERP integration.
+
+SENT AS:        Batch reference BATCH-EEI-00046
+                changes made to the original file: None
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Gateway returned HTTP 504 Gateway Time-out.
+  2 Rules:         Backend validation outcome not confirmed.
+  3 XML:           XML generation status not confirmed.
+  4 Transmission:  Not confirmed; batch processing outcome unavailable.
+                  Submission batch no.: BATCH-EEI-00046
+                  Processing batch no.: Not available
+  5 Receiver:      Receiver-side status not available.
+
+VERDICT:        BLOCKED
+REMARKS:        The bulk submission request returned HTTP 504 Gateway
+                Time-out from Microsoft Azure Application Gateway v2.
+                The final backend processing and transmission outcome
+                could not be confirmed from the API response.
+
+EVIDENCE:       API response: 504 Gateway Time-out.
+                Server: Microsoft-Azure-Application-Gateway/v2.
+                Response content type: text/html.
+
+DEFECT / NOTE:  Backend processing status remains unconfirmed. A gateway
+                timeout alone does not establish invoice processing failure.

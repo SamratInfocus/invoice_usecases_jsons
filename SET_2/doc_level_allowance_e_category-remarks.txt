@@ -1,0 +1,87 @@
+FILE:           doc_level_allowance_e_category
+SCENARIO:       Document Level Allowance – E Category
+RULE TESTED:    Document-level allowance with exempt VAT category, exemption reason, tax breakdown and invoice totals
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:1042177970.
+                Seller profile required for submission; seller profile
+                details were not supplied for independent verification.
+
+SENT AS:        invoice no. DOC_LEVEL_ALLOWANCE_E_CATEGORY-114209-07,
+                issue date 2026-12-11
+                changes made to the original file: None reported.
+
+PAYLOAD ANALYSIS:
+                Line gross amount: 10 × AED 100 = AED 1,000.
+                Less line-level allowance AED 100 = line net AED 900.
+                Document-level allowance AED 50 gives a final
+                taxable amount of AED 850.
+
+                Tax calculation: S category taxable amount AED 900
+                × 5% = AED 45. E category allowance taxable amount
+                is -AED 50 with zero tax. Total VAT is AED 45 and
+                payable amount is AED 895. The supplied document
+                totals reconcile correctly.
+
+                The E-category document-level allowance contains
+                exemption reason code DL8.46.4 and reason
+                "Local passenger transport". However, the invoice
+                line describes a laptop (Laptop 14), classified as
+                goods (G), HS 847130. The exemption reason does not
+                correspond to the described transaction.
+
+                Additionally, the E-category tax breakdown contains
+                percent: 0. PINT-AE requires the E-category tax
+                breakdown to omit the VAT rate. This is distinct
+                from the document-level allowance itself, where
+                the E-category rate must be zero.
+
+                The E-category taxable amount of -AED 50 is
+                consistent with the document-level allowance being
+                allocated to category E. The arithmetic is not the
+                source of the identified defects.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        HTTP 200; 1 record received, 1 accepted,
+                  0 rejected; status COMPLETED.
+  2 Rules:         API reported invoice validated and captured.
+                  Outbound validation and inbound Schematron
+                  validation passed. The identified semantic
+                  and tax-breakdown concerns were not rejected.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00071
+                  Processing batch no.: BATCH-EES-00056
+  5 Receiver:      Inbound INVOICE RECEIVED; C2 AP accepted;
+                  TDD accepted by C5 access point; MLS from C5
+                  reported AP (accepted). Inbound document status:
+                  PROCESSED. Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+REMARKS:        Platform processing and Peppol transmission
+                completed successfully. However, the payload
+                contains an exemption-reason mismatch and an
+                E-category tax breakdown rate that is not
+                permitted by PINT-AE.
+
+EVIDENCE:       Swagger response: BATCH-EEI-00071 — 1 accepted,
+                0 rejected, status COMPLETED.
+                Platform processing: BATCH-EES-00056 — 1 success,
+                0 failures; record status Sent to FTA.
+                MLS / Document Flow: SBDH
+                b028562c-94e8-46bb-a140-6642c3c22739;
+                outbound validation passed, delivery succeeded,
+                C2 AP accepted, C5 TDD accepted and inbound
+                document status PROCESSED.
+
+DEFECT / NOTE:  1. Exemption reason DL8.46.4 (Local passenger
+                transport) does not match the laptop goods item.
+                2. E-category tax breakdown contains percent: 0;
+                PINT-AE requires the rate to be omitted there.
+                Platform acceptance did not identify these issues.

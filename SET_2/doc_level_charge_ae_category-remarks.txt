@@ -1,0 +1,109 @@
+FILE:           doc_level_charge_ae_category
+SCENARIO:       Document Level Charge – AE Category
+RULE TESTED:    Document-level charge under VAT reverse charge category, charge calculation, AE tax breakdown and invoice totals.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and buyer details supplied in payload.
+                Seller profile assumed to be configured.
+
+SENT AS:        invoice no. DOC_LEVEL_CHARGE_AE_CATEGORY-114209-10-01, issue date 2026-12-11
+                changes made to the original file: Invoice ID changed from
+                DOC_LEVEL_CHARGE_AE_CATEGORY-114209-10 to
+                DOC_LEVEL_CHARGE_AE_CATEGORY-114209-10-01 because the original
+                invoice ID was already captured in BATCH-EEI-00046.
+                UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Document-level charge:
+                - Charge indicator: true.
+                - Reason code: FC (Freight charge).
+                - Charge amount: AED 50.
+                - Base amount: AED 900.
+                - Percentage: 5.5556%.
+                - VAT category: AE, rate 5%.
+
+                Charge calculation:
+                AED 900 × 5.5556% = AED 50.0004, rounded to AED 50.00.
+
+                Financial calculations reconcile:
+                - Gross line amount: AED 1,000.
+                - Line discount: AED 100.
+                - Line net amount: AED 900.
+                - Document-level freight charge: AED 50.
+                - AE-category taxable amount: AED 950.
+                - AE-category tax amount: AED 0.
+                - Tax-exclusive amount: AED 950.
+                - Tax-inclusive amount: AED 950.
+                - Payable amount: AED 950.
+
+                PINT-AE checks:
+                - AE document-level charge rate must be greater than zero.
+                - AE VAT breakdown taxable amount must include the relevant
+                  invoice line amounts and document-level charges.
+                - AE VAT breakdown tax amount must equal zero.
+                The supplied values are consistent with these requirements.
+
+                Semantic issue:
+                The invoice item is described as Laptop 14-inch, but its natureCode
+                is DL8.48.3.1, which identifies crude or refined oil.
+                The PINT-AE goods-type code for electronic devices is DL8.48.8.2.
+                The supplied nature code therefore does not match the item.
+
+                UAE VAT qualification:
+                Domestic reverse charge for electronic devices is conditional.
+                The recipient must satisfy the applicable resale or production/
+                manufacturing intention requirements, with the required written
+                statements and VAT-registration checks completed before supply.
+                These conditions cannot be established from the supplied payload.
+
+                Identity observation:
+                The updated invoice ID differs from the original ID, but the UUID
+                remains unchanged. Since the original ID was already captured,
+                the duplicate-document identity implications should be reviewed.
+                This is recorded as a control observation, not a confirmed
+                PINT-AE validation failure.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original request: 0 accepted, 1 rejected because invoice ID
+                  was already captured in BATCH-EEI-00046.
+                  Updated request: 1 accepted, 0 rejected; status COMPLETED.
+  2 Rules:         Updated invoice validated and captured according to API response.
+                  Outbound validation and inbound Schematron validation passed.
+  3 XML:           XML generation not independently inspected.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00076
+                  Processing batch no.: BATCH-EES-00059
+  5 Receiver:      C2 AP: accepted; MLS delivered to C2.
+                  C5 TDD: accepted by C5 access point.
+                  C5 MLS: AP (accepted).
+                  Inbound document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+REMARKS:        Updated submission was accepted and successfully transmitted.
+                Financial calculations and AE document-level charge treatment
+                are consistent with PINT-AE. However, the item's RCM nature code
+                identifies crude/refined oil instead of electronic devices.
+                The legal eligibility of the domestic reverse-charge treatment
+                also remains unverified.
+
+EVIDENCE:       Original API response: BATCH-EEI-00075; 1 rejected because the
+                original invoice ID was already captured in BATCH-EEI-00046.
+                Updated API response: BATCH-EEI-00076; 1 accepted, 0 rejected.
+                Platform processing: BATCH-EES-00059; 1/1 completed, 1 success,
+                0 failures; record status Sent to FTA.
+                SBDH: ecbbfe63-da11-45a2-99eb-0d5fc82a12ff.
+                MLS timeline: Schematron validation passed; C2 AP accepted;
+                TDD accepted by C5; C5 MLS AP accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  natureCode DL8.48.3.1 does not match the laptop item; the
+                electronic-device RCM goods-type code is DL8.48.8.2.
+                Reverse-charge eligibility requires supporting transaction
+                conditions not demonstrated in the payload.
+                Updated invoice ID differs from the original, but UUID is reused.

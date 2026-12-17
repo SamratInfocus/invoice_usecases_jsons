@@ -1,0 +1,116 @@
+FILE:           supply_involving_free_trade_zone.json
+SCENARIO:       Supply Involving Free Trade Zone (FTZ)
+RULE TESTED:    Free Trade Zone transaction flag (10000000) and mandatory
+                Beneficiary ID (BTUAE-01), with standard tax invoice processing.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:1042177970.
+                Buyer profile contains UAE tax and legal registration details.
+                Seller profile values require separate verification.
+
+SENT AS:        invoice no. SUPPLY_INVOLVING_FREE_TRADE_ZONE-114209-25-01,
+                issue date 2026-12-11
+                changes made to the original file: Invoice ID changed from
+                SUPPLY_INVOLVING_FREE_TRADE_ZONE-114209-25 to
+                SUPPLY_INVOLVING_FREE_TRADE_ZONE-114209-25-01.
+                UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 and transaction type code 10000000
+                are consistent with the FTZ tax invoice scenario.
+
+                Beneficiary ID 189098765401003 is populated, satisfying the
+                mandatory-field requirement associated with the FTZ flag.
+                The value is 15 digits and has the UAE TRN format pattern.
+                However, the supplied evidence does not establish which
+                legal entity owns this identifier or whether it belongs to
+                the entity that ultimately benefits from the supply.
+
+                The buyer is Infocus Technologies LLC FZ, with buyer TRN
+                104217797000003. The beneficiary ID differs from the buyer
+                TRN. This is not automatically an error because the
+                beneficiary may be a separate entity; its identity and
+                relationship to the transaction require confirmation.
+
+                Financial calculation:
+                Gross line amount: AED 1,000.00
+                Line discount: AED 100.00
+                Line net amount: AED 900.00
+                Standard VAT at 5%: AED 45.00
+                Tax-inclusive and payable amount: AED 945.00
+
+                The supplied taxable amount, VAT amount and document totals
+                reconcile. Payment means code 30 represents Credit Transfer.
+                Item identifier scheme 0160, goods classification G and
+                HS classification 847130 are supplied.
+
+                The FTZ transaction flag does not by itself require a
+                zero-rated VAT category. The 5% standard-rate treatment
+                must be assessed against the actual nature and location
+                of the supply and the applicable UAE VAT conditions.
+
+                The original invoice was already captured in
+                BATCH-EEI-00046. The updated invoice ID was accepted.
+                The UUID was retained from the original payload; this is
+                recorded as a duplicate-identity control observation,
+                not a confirmed PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00109 accepted 1 record; rejected 0.
+                  Status COMPLETED; validated and captured.
+
+  2 Rules:         Outbound validation passed. Inbound Schematron validation
+                  passed. No validation failure is shown in the supplied
+                  processing timeline.
+
+  3 XML:           Outbound validation passed. XML contents were not
+                  independently inspected.
+
+  4 Transmission:  Sent to FTA at platform level. BATCH-EES-00077 completed
+                  with 1 success record and 0 failed records.
+                  MLS outbound status: Sent.
+                  AS4 transmission succeeded and was delivered to the
+                  receiving access point.
+                  Submission batch no.: BATCH-EEI-00109
+                  Processing batch no.: BATCH-EES-00077
+
+  5 Receiver:      C2 MLS: AP (accepted).
+                  TDD sent to C5 and accepted by the C5 access point.
+                  C5 MLS: AP (accepted).
+                  Receiver inbound document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The updated FTZ invoice passed outbound validation and
+                platform processing and was successfully transmitted to
+                the receiving access point. C2 AP acceptance, C5 TDD
+                acceptance and C5 MLS AP acceptance are recorded.
+                The receiver-side inbound document reached PROCESSED status.
+                The FTZ transaction flag and mandatory Beneficiary ID are
+                populated, and the financial calculations reconcile.
+                The beneficiary's legal identity and eligibility for the
+                stated FTZ transaction remain subject to business-level
+                verification.
+
+EVIDENCE:       BATCH-EEI-00109 — 1 accepted, 0 rejected.
+                BATCH-EES-00077 — Completed, 1 success, 0 failures;
+                record status Sent to FTA.
+                SBDH: 95972732-e905-4367-bc18-1106353d5114.
+                Outbound validation passed; Schematron validation passed;
+                C2 AP accepted; TDD accepted by C5; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  No confirmed processing or transmission defect.
+                Verify that Beneficiary ID 189098765401003 belongs to the
+                entity that ultimately benefits from the supply.
+                Confirm the factual basis for the FTZ transaction and the
+                applicable 5% VAT treatment.
+                Invoice ID changed while UUID remained unchanged; retain
+                this as a duplicate-identity control observation.

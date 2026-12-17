@@ -1,0 +1,100 @@
+
+FILE:           seller_pas_identifier
+SCENARIO:       Seller PAS Identifier
+RULE TESTED:    Seller legal registration identifier type PAS and
+                conditional passport issuing country requirement
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Seller profile configured with legal registration
+                type PAS. Buyer endpoint 0235:1042177970;
+                buyer profile Infocus Technologies LLC FZ.
+
+SENT AS:        invoice no. SELLER_PAS_IDENTIFIER-114209-17-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original invoice ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice transaction flag 00000000 represents a
+                standard invoice transaction.
+
+                Invoice type code 380 and standard VAT category S
+                with rate 5% are consistent with a standard Tax Invoice.
+
+                Seller PAS-specific information is maintained in the
+                seller profile and is not exposed in the supplied
+                invoice JSON. PINT-AE requires the seller legal
+                registration identifier, registration type PAS, and
+                passport issuing country code when PAS is selected.
+                The passport issuing country must follow ISO 3166-1.
+
+                The actual seller passport identifier and issuing
+                country could not be independently inspected from
+                the supplied payload. However, outbound validation
+                and inbound Schematron validation passed.
+
+                Buyer endpoint scheme 0235, buyer TRN, buyer legal
+                registration type TL and authority name are supplied.
+
+                Financial calculation:
+                Gross line amount: AED 1,000 (10 × AED 100)
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Taxable amount: AED 900
+                VAT at 5%: AED 45
+                Tax-inclusive and payable amount: AED 945
+
+                The invoice line, tax breakdown and document totals
+                reconcile.
+
+                The original invoice was already captured in
+                BATCH-EEI-00046. The updated invoice ID differs,
+                but the UUID remains unchanged. This is recorded
+                as a duplicate document-identity/control observation,
+                not a confirmed PINT-AE validation violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        HTTP 200; 1 record received, 1 accepted, 0 rejected.
+                   Status COMPLETED. Validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00090
+                   Processing batch no.: BATCH-EES-00067
+  5 Receiver:      Inbound invoice received from 0235:1050631629.
+                   Receiving access point returned AP (accepted).
+                   TDD accepted by C5 access point; MLS from C5
+                   returned AP (accepted). Inbound document status:
+                   PROCESSED. Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The updated invoice was successfully validated,
+                captured, transmitted and processed by the receiving
+                access point. The PAS-specific validation path passed
+                Schematron validation. Actual seller passport details
+                were not independently visible in the supplied
+                invoice payload.
+
+EVIDENCE:       API batch BATCH-EEI-00090: 1 accepted, 0 rejected.
+                Processing batch BATCH-EES-00067: 1 success,
+                0 failures; record status Sent to FTA.
+                SBDH: d6461442-9fd9-4f10-a7ce-e3465c9fb81a.
+                Schematron validation passed; C2 AP accepted;
+                C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  No processing defect observed. Seller passport
+                identifier and issuing country could not be
+                independently inspected because they are seller-profile
+                fields. Original invoice ID was already captured in
+                BATCH-EEI-00046; updated ID differs but UUID remains
+                unchanged.

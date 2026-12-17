@@ -1,0 +1,117 @@
+FILE:           exports
+SCENARIO:       Exports - Registered Foreign Buyer
+RULE TESTED:    Export transaction flag, registered foreign buyer
+                endpoint, buyer and delivery information, zero-rated
+                VAT treatment and Peppol delivery.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Foreign buyer Pacific Export Imports Pty Ltd,
+                Australia. Buyer endpoint supplied with scheme 0151.
+                Seller profile details not independently supplied.
+
+SENT AS:        invoice no. EXPORTS-114209-15-01, issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Export transaction flag 00000001 is consistent with
+                PINT-AE export transaction requirements.
+                Invoice type code 380 is consistent with a UAE
+                Tax Invoice.
+
+                Buyer endpoint 0151:51824753556 uses the Australian
+                ABN participant identifier scheme. The actual
+                participant registration and association with
+                Pacific Export Imports Pty Ltd require verification.
+                The same participant identifier is used by the
+                Australian Taxation Office as its published example.
+
+                The predefined export endpoint 0235:9900000099 is
+                intended for foreign buyers not registered in Peppol.
+                Using the supplied 0151 endpoint for a registered
+                foreign buyer is consistent with the registered-buyer
+                export flow.
+
+                Buyer country is AU, with Perth address details.
+                Delivery country is SA, with Riyadh address details.
+                This may represent a separate consignee, but the
+                relationship between the buyer and delivery party
+                is not independently established.
+
+                Delivery location ID RUH-EXPORT is supplied with
+                scheme 0088. Scheme 0088 identifies a GS1 GLN;
+                RUH-EXPORT is not a 13-digit numeric GLN.
+                This is an identifier/scheme mismatch.
+
+                Buyer legal registration identifier and type are
+                supplied. Their suitability for the Australian
+                buyer's legal registration details requires
+                verification.
+
+                Financial calculation:
+                Gross line amount: AED 1,000
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Z-category taxable amount: AED 900
+                Z-category VAT: AED 0
+                Tax-exclusive amount: AED 900
+                Tax-inclusive amount: AED 900
+                Payable amount: AED 900
+                All supplied financial totals reconcile.
+
+                Z-category rate and tax amount are structurally
+                consistent with PINT-AE. Actual eligibility for
+                UAE export zero-rating is not established solely
+                by the supplied invoice payload.
+
+                Updated invoice ID differs from the original,
+                but UUID remains unchanged. This is recorded as
+                an invoice identity/duplicate-control observation,
+                not a confirmed PINT-AE validation violation.
+
+EXPECTED:       accepted, XML generated, delivered to the registered
+                foreign buyer through Peppol, and reported to FTA.
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice ID rejected because it was already
+                   captured in BATCH-EEI-00046. Updated invoice accepted
+                   under BATCH-EEI-00086; 1 accepted, 0 rejected.
+  2 Rules:         API validation and capture completed. Subsequent
+                   outbound delivery processing failed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Delivery failed; 0 success, 1 failure.
+                   Submission batch no.: BATCH-EEI-00086
+                   Processing batch no.: BATCH-EES-00065
+                   C2 delivery returned HTTP 422 Unprocessable Entity.
+                   Detailed rejection response is truncated.
+  5 Receiver:      No successful delivery or receiver processing
+                   confirmation supplied. C5 reporting acceptance
+                   not confirmed.
+
+VERDICT:        FAIL
+
+REMARKS:        Updated invoice passed API intake and capture but
+                failed during Peppol delivery to the Australian
+                buyer endpoint with HTTP 422. The registered-buyer
+                export routing approach is consistent with the
+                PINT-AE export flow. However, the actual association
+                of the supplied endpoint with the named buyer must
+                be verified. The delivery location identifier also
+                has a scheme-format mismatch. The exact C2 rejection
+                reason cannot be established from the truncated
+                error response.
+
+DEFECT / NOTE:  Delivery location ID RUH-EXPORT is inconsistent
+                with scheme 0088 (GLN).
+                Buyer name and Australian participant identifier
+                association requires verification.
+                Buyer country AU and delivery country SA require
+                confirmation of the actual consignee arrangement.
+                UUID retained after invoice ID change.
+                C2 delivery failed with HTTP 422; exact rejection
+                reason remains unconfirmed.

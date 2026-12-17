@@ -1,0 +1,95 @@
+FILE:           volume_discount_credit_note.json
+SCENARIO:       Volume Discount Credit Note
+RULE TESTED:    Credit note type 381 and volume discount reason code VD;
+                preceding invoice reference handling for volume discounts;
+                credit-note tax and monetary total consistency.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and seller profile configured.
+
+SENT AS:        invoice no. VOLUME_DISCOUNT_CREDIT_NOTE-114209-31-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed from
+                VOLUME_DISCOUNT_CREDIT_NOTE-114209-31 to
+                VOLUME_DISCOUNT_CREDIT_NOTE-114209-31-01.
+                UUID and all other payload fields remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 381 is used for the tax credit note.
+                Credit note reason code VD correctly identifies a volume
+                discount. A preceding invoice reference is not required
+                for this reason code and is absent from the payload.
+
+                The line-level allowance uses reason code 95 (Discount),
+                with an allowance amount of AED 100. This is distinct from
+                the document-level credit note reason VD.
+
+                Financial calculation:
+                Gross line value: AED 1,000
+                Less line allowance: AED 100
+                Line extension / taxable amount: AED 900
+                VAT category: S at 5%
+                VAT amount: AED 45
+                Tax-inclusive and payable amount: AED 945
+
+                The tax subtotal and legal monetary totals reconcile.
+                Buyer endpoint scheme 0235, UAE buyer TRN, and DXB
+                subdivision are populated. Payment means code 30 represents
+                Credit Transfer.
+
+                Seller master/profile identifiers are not included in the
+                supplied invoice JSON and cannot be independently verified.
+
+                The updated invoice ID differs from the original, but the
+                UUID remains 6e1e9445-f240-42ba-8bfb-0ad3b236deb9.
+                This is a duplicate-identity control observation, not a
+                confirmed PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00117; 1 record accepted, 0 rejected.
+                  Status COMPLETED; validated and captured.
+
+  2 Rules:         No intake rejection reported. Outbound validation
+                  and inbound Schematron validation passed.
+
+  3 XML:           Outbound validation passed. XML content was not
+                  independently inspected.
+
+  4 Transmission:  Platform batch BATCH-EES-00081 completed.
+                  1 success, 0 failures. Record status: Sent to FTA.
+                  Submission batch no.: BATCH-EEI-00117
+                  Processing batch no.: BATCH-EES-00081
+
+  5 Receiver:      C2 AP accepted; transmission delivered to receiving
+                  access point. TDD sent to C5 and accepted by C5 AP.
+                  MLS from C5: AP (accepted).
+                  Receiver-side document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The updated volume discount credit note was successfully
+                validated, captured, submitted and processed through the
+                displayed receiver-side flow. The credit note type, VD
+                reason code, absence of a preceding invoice reference,
+                and financial calculations are consistent with the
+                applicable PINT-AE requirements. No confirmed payload
+                defect was identified from the supplied evidence.
+
+EVIDENCE:       API batch BATCH-EEI-00117 — 1 accepted, 0 rejected.
+                Platform batch BATCH-EES-00081 — 1 completed, 0 failed.
+                SBDH: 67f6f95a-3775-4829-bf9b-773d4ffdfa27
+                Inbound ID: 834150d5-542a-424e-9725-a6aad4b25ed0
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  None. Original invoice ID was already captured in
+                BATCH-EEI-00046. The retry used a changed invoice ID
+                while retaining the original UUID; retain this as a
+                duplicate-identity control observation.

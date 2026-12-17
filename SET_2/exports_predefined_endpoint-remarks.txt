@@ -1,0 +1,106 @@
+FILE:           exports_predefined_endpoint
+SCENARIO:       Exports - Predefined Endpoint
+RULE TESTED:    Export transaction flag, predefined foreign buyer
+                endpoint, delivery information, zero-rated VAT
+                treatment and export transmission.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Foreign buyer Al Riyadh Trading Co., Saudi Arabia.
+                Predefined export endpoint 0235:9900000099 supplied.
+                Seller profile details not independently supplied.
+
+SENT AS:        invoice no. EXPORTS_PREDEFINED_ENDPOINT-114209-14-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Export transaction flag 00000001 is consistent with
+                PINT-AE export transaction requirements.
+                Invoice type code 380 is consistent with a UAE
+                Tax Invoice.
+
+                Buyer endpoint 0235:9900000099 is the prescribed
+                predefined endpoint for an export transaction where
+                the foreign buyer is not registered on Peppol.
+                Buyer country and delivery destination are SA.
+
+                Export delivery address, city and subdivision are
+                supplied, consistent with IBR-152-AE.
+                Delivery country code is SA.
+
+                Identifier observation: delivery location ID
+                RUH-EXPORT is supplied with scheme 0088.
+                Scheme 0088 identifies a GS1 GLN, which requires
+                a 13-digit numeric identifier. RUH-EXPORT does
+                not conform to that identifier format.
+
+                Financial calculation:
+                Gross line amount: AED 1,000
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Z-category taxable amount: AED 900
+                Z-category VAT: AED 0
+                Tax-exclusive amount: AED 900
+                Tax-inclusive amount: AED 900
+                Payable amount: AED 900
+                All supplied financial totals reconcile.
+
+                Z-category zero-rate structure is consistent with
+                PINT-AE. However, the payload does not independently
+                establish the legal eligibility for zero-rating
+                under UAE VAT export rules. Physical export and
+                prescribed supporting evidence must be verified
+                separately.
+
+                The updated invoice ID differs from the original,
+                but the UUID remains unchanged. This is recorded
+                as an invoice identity/duplicate-control observation,
+                not as a confirmed PINT-AE validation violation.
+
+EXPECTED:       accepted, XML generated, reported to FTA, and
+                processed according to the predefined export
+                endpoint flow.
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice ID rejected because it was already
+                   captured in BATCH-EEI-00046. Updated invoice accepted
+                   under BATCH-EEI-00084; 1 accepted, 0 rejected.
+  2 Rules:         API validation and capture completed. Subsequent
+                   outbound delivery processing failed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Delivery failed; 0 success, 1 failure.
+                   Submission batch no.: BATCH-EEI-00084
+                   Processing batch no.: BATCH-EES-00064
+                   C2 delivery returned HTTP 422 Unprocessable Entity.
+                   Detailed rejection response is truncated.
+  5 Receiver:      No successful C2 delivery or receiver processing
+                   confirmation supplied. No C5 acceptance evidence
+                   supplied.
+
+VERDICT:        FAIL
+
+REMARKS:        Updated invoice passed API intake and capture but
+                failed during Peppol delivery to C2 with HTTP 422.
+                The payload uses the prescribed predefined export
+                endpoint. PINT-AE specifies that this export
+                predefined-endpoint scenario is reported to C5
+                rather than exchanged with the buyer through C3.
+                The observed C2 delivery attempt therefore indicates
+                a possible platform routing/implementation issue.
+                The exact 422 rejection reason is not available.
+                The delivery location identifier also has a
+                scheme-format mismatch.
+
+DEFECT / NOTE:  Delivery location ID RUH-EXPORT is inconsistent
+                with scheme 0088 (GLN, 13-digit numeric identifier).
+                C2 delivery failed with HTTP 422.
+                Exact rejection reason remains unconfirmed.
+                UUID retained after invoice ID change.
+                Export zero-rating eligibility is not independently
+                established by the supplied payload.

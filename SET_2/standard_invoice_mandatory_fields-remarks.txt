@@ -1,0 +1,121 @@
+FILE:           standard_invoice_mandatory_fields
+SCENARIO:       Standard Invoice Mandatory Fields
+RULE TESTED:    Mandatory field validation for a standard UAE tax
+                invoice (invoice type 380, transaction type 00000000).
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint and buyer profile configured.
+                Seller profile configured with mandatory seller
+                legal, tax, electronic address and address details.
+
+SENT AS:        invoice no. STANDARD_INVOICE_MANDATORY_FIELDS-114209-20-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                from STANDARD_INVOICE_MANDATORY_FIELDS-114209-20 to
+                STANDARD_INVOICE_MANDATORY_FIELDS-114209-20-01 after
+                the original invoice was already captured in
+                BATCH-EEI-00046.
+                UUID remained unchanged:
+                962af551-d590-46f0-9a59-f92abf134a1e.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 and transaction type code
+                00000000 are consistent with a standard invoice.
+
+                Mandatory invoice header fields are populated:
+                invoice number, issue date, invoice type, currency,
+                due date, business process identifier,
+                specification identifier and payment means code.
+
+                Payment means code 1 represents "Instrument not
+                defined" in the supplied workbook and is a valid
+                mapped value.
+
+                Buyer mandatory details are populated, including
+                buyer name, electronic address and scheme, VAT
+                identifier and scheme, address, city, subdivision
+                and country code. Buyer legal registration details
+                are also supplied.
+
+                Invoice line details include line identifier,
+                quantity, unit code, line net amount, item name,
+                description, price and tax category.
+
+                Financial calculation:
+                Quantity: 10
+                Unit price: AED 100.00
+                Line net amount: AED 1,000.00
+                VAT category: S
+                VAT rate: 5%
+                VAT amount: AED 50.00
+                Tax-exclusive amount: AED 1,000.00
+                Tax-inclusive amount: AED 1,050.00
+                Payable amount: AED 1,050.00
+
+                Financial values reconcile.
+
+                WORKBOOK MAPPING OBSERVATION:
+                The supplied workbook marks Item Gross Price
+                (IBT-148) as mandatory for a standard invoice.
+                The JSON contains price.baseAmount = 100.
+                Its mapping to IBT-148 cannot be conclusively
+                established from the payload alone and should be
+                interpreted according to the actual integration
+                mapping.
+
+                SELLER PROFILE:
+                Mandatory seller master fields are not included
+                in the invoice JSON. Seller name, electronic
+                address, scheme, legal registration identifier,
+                registration type, tax identifier, tax scheme
+                and address therefore cannot be independently
+                verified from this payload.
+
+                The UUID remained unchanged after the invoice ID
+                was changed. This is a duplicate-identity control
+                observation, not a confirmed standards violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00098; 1 record accepted, 0 rejected;
+                   status COMPLETED; validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed by
+                   inspection of the XML file.
+  4 Transmission:  Sent to FTA; BATCH-EES-00071 completed;
+                   1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00098
+                   Processing batch no.: BATCH-EES-00071
+  5 Receiver:      C2 AP accepted; TDD accepted by C5 access point;
+                   MLS from C5 AP: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+REMARKS:        The updated standard invoice passed API validation
+                and capture, platform processing, outbound
+                transmission and receiver-side processing.
+                Financial calculations reconcile and the visible
+                mandatory buyer and invoice fields are populated.
+                Seller master data and the precise gross-price
+                field mapping remain outside the independently
+                verifiable invoice payload.
+
+EVIDENCE:       API BATCH-EEI-00098: 1 accepted, 0 rejected.
+                Platform BATCH-EES-00071: 1 of 1 completed,
+                status Sent to FTA.
+                SBDH: 7d13f83a-de18-4210-b608-fd3bc24356b1.
+                Inbound ID: 6c2efedb-f690-48ca-8ada-be35d84f01a9.
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  None confirmed from the visible invoice payload.
+                Seller profile mandatory fields and gross-price
+                mapping require profile/mapping-level verification.
+                UUID remained unchanged after invoice ID change.
