@@ -1,0 +1,37 @@
+TEST REPORT
+-----------
+Test Case    : Submit tax invoice with buyer identifier type PAS (Passport)
+Test Date    : 17 Dec 2026, 10:07
+Executed By  : First Check Crtr App
+Result       : PASS (up to "Sent to FTA")
+
+INVOICE DETAILS
+Invoice No   : BUYER_PAS_IDENTIFIER-114209-001
+Invoice Type : 380 (Tax Invoice)
+Issue Date   : 11 Dec 2026
+Due Date     : 10 Jan 2027
+Buyer        : Infocus Technologies LLC FZ
+Buyer ID     : P1234567890 (PAS, IN)
+Net Amount   : AED 900.00 (10 x 100.00, less 100.00 discount)
+VAT (5%)     : AED 45.00
+Total        : AED 945.00
+
+BATCH DETAILS
+Input Batch      : BATCH-EEI-00179
+Submission Batch : BATCH-EES-00095
+
+VERIFICATION
+No.  Check                                   Status
+1    Invoice validated and captured          PASS
+2    Records accepted 1, rejected 0          PASS
+3    Submission batch completed (1 of 1)     PASS
+4    Record status shows "Sent to FTA"       PASS
+5    No errors or failed records             PASS
+6    Line, VAT and total calculations        PASS
+7    Due date matches Net 30 days            PASS
+
+REMARKS
+- FTA acceptance/acknowledgement is not shown in the evidence and
+  is still to be verified.
+- Buyer is a company (LLC FZ) but is identified by a passport number.
+  Confirm this is intended test data.

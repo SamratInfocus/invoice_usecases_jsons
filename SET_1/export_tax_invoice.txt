@@ -1,11 +1,11 @@
 Test report: INV-EXP-0011
 
 Date: 17 Dec 2026, 06:25
-Overall result: ✅ Passed (sent to FTA)
+Overall result:  Passed (sent to FTA)
 
 Step	Reference	Result
-Validation and capture	BATCH-EEI-00156	✅ Passed (1 accepted, 0 rejected)
-External ERP submission	BATCH-EES-00076	✅ Sent to FTA (1 success, 0 failed)
+Validation and capture	BATCH-EEI-00156	 Passed (1 accepted, 0 rejected)
+External ERP submission	BATCH-EES-00076	 Sent to FTA (1 success, 0 failed)
 
 Errors: None shown.
 

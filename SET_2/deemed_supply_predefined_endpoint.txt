@@ -1,0 +1,29 @@
+
+Test Report – Deemed Supply Tax Invoice
+
+Report Date: 17-12-2026
+Invoice Number: DEEMED_SUPPLY_PREDEFINED_ENDPOINT-114209-004
+Batch Reference: BATCH-EEI-00184
+Invoice Date: 11-12-2026
+Invoice Type Code: 380 – Commercial Invoice
+Currency: AED
+Scenario: Deemed Supply Tax Invoice – Predefined Endpoint
+
+Test Summary
+Invoice successfully validated and accepted.
+
+Predefined buyer endpoint details provided.
+
+Standard VAT rate of 5% applied successfully.
+
+Discount of AED 100 applied.
+
+Total taxable amount: AED 900.
+
+Total VAT: AED 45.
+
+Total payable amount: AED 945.
+
+Invoice successfully submitted to FTA in the background.
+
+Final Result: Test case passed. Invoice successfully validated, captured, and submitted for FTA processing.
