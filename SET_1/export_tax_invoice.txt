@@ -1,0 +1,17 @@
+Test report: INV-EXP-0011
+
+Date: 17 Dec 2026, 06:25
+Overall result: ✅ Passed (sent to FTA)
+
+Step	Reference	Result
+Validation and capture	BATCH-EEI-00156	✅ Passed (1 accepted, 0 rejected)
+External ERP submission	BATCH-EES-00076	✅ Sent to FTA (1 success, 0 failed)
+
+Errors: None shown.
+
+Observations to review
+
+Endpoint: The payload used 0235:1042177970, not the export placeholder 0235:9900000099. Use the placeholder if the buyer isn't on Peppol.
+Test data: The TRN, trade licence and contact details should be replaced with real buyer details before live use.
+UUID: It's the same as in the earlier INV-EXP-001 payload. Use a new one for each new invoice.
+Buyer delivery: The screen confirms submission to the FTA, not receipt by the buyer.

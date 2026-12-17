@@ -1,0 +1,33 @@
+TEST REPORT: INV-MARG-001 (Profit Margin Scheme)
+
+Test type : Positive
+Date      : 17 Dec 2026, 06:37
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00158) : PASSED
+2. ERP submission (BATCH-EES-00078)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Pre-owned Luxury Watch (Qty 1)
+Scheme flag    : 00100000 (Profit margin)
+Tax category   : N
+Payment        : Debit card (VISA)
+Taxable amount : AED 1,000.00
+VAT shown      : AED     0.00
+Payable amount : AED 1,000.00
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The profit margin scheme invoice was processed
+successfully.
+
+NOTE
+Verify buyer endpoint, registration and contact data
+before live use.

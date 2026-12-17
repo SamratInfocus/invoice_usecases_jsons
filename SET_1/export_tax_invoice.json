@@ -12,21 +12,22 @@
   "orderReference": "EXP-09",
   "paymentTerms": "Net 30 days",
   "customer": {
-    "endpointID": "51824753556",
-    "endpointSchemeID": "0151",
+    "endpointID": "1042177970",
+    "endpointSchemeID": "0235",
     "streetName": "100 St Georges Terrace",
     "cityName": "Perth",
     "countrySubentity": "WA",
     "countryCode": "AU",
     "registrationName": "Pacific Export Imports Pty Ltd",
-    "legalCompanyID": "CN0102000001123",
     "tradeName": "Pacific Export Imports",
     "postalZone": "6000",
-    "taxCompanyID": "51824753556",
+    "taxCompanyID": "123456222000003",
     "taxSchemeID": "VAT",
+    "legalCompanyID": "CN0102000001123",
     "legalSchemeAgencyID": "TL",
-    "legalSchemeAgencyName": "Australian Securities and Investments Commission",
+    "legalSchemeAgencyName": "Abu Dhabi Department of Economic Development",
     "contact": {
+      "name": "Pacific Export Imports Pty Ltd",
       "email": "ap@alnoor.ae",
       "phone": "+971502345678"
     }

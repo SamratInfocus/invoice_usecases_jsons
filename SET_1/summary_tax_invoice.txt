@@ -1,0 +1,43 @@
+TEST REPORT: INV-SUM-001 (Summary Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:35
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00173) : PASSED
+2. ERP submission (BATCH-EES-00092)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Invoice type   : 380
+Transaction    : 00010000 (Summary invoice)
+Billing period : 01 Nov 2026 to 30 Nov 2026
+Payment        : Credit transfer
+
+LINE ITEMS
+No. Item                 Qty   Tax   Amount (AED)
+1   Office Chair         100   S         1,500.00
+2   Standing Desk        100   S         3,500.00
+3   Gold Bullion Bar      20   AE        2,000.00
+
+TOTALS
+Line amount    : AED 7,000.00
+Volume rebate  : AED   100.00
+Taxable amount : AED 6,900.00
+VAT            : AED   245.00
+Payable amount : AED 7,145.00
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The summary invoice was processed successfully.
+
+NOTE
+Verify buyer endpoint, registration and contact data
+before live use. The endpoint TIN does not match the
+first 10 digits of the buyer TRN.

@@ -1,0 +1,49 @@
+TEST REPORT: INV-EXT-001 (Multi-Scenario Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:15
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00167) : PASSED
+2. ERP submission (BATCH-EES-00087)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Invoice type   : 380
+Transaction    : 10001010 (Free trade zone,
+                 continuous supply, e-commerce)
+Billing period : 01 Nov 2026 to 30 Nov 2026 (Monthly)
+Payment        : Debit card (VISA)
+Extra details  : Tax representative and delivery
+
+LINE ITEMS
+No. Item                       Tax   Amount (AED)
+1   Server Rack                S         5,000.00
+2   Local Passenger Transport  E         1,000.00
+3   Out of Scope Fee           O           500.00
+4   Crude Oil Drums            AE        2,000.00
+5   Medical Supplies           Z         1,500.00
+
+TOTALS
+Line amount    : AED 10,000.00
+Discount       : AED    100.00
+Freight        : AED     50.00
+Taxable amount : AED  9,950.00
+VAT            : AED    247.50
+Payable amount : AED 10,197.50
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- All five tax categories accepted
+- Invoice totals match
+
+CONCLUSION
+The multi-scenario invoice was processed successfully.
+
+NOTE
+Verify buyer endpoint, registration and contact data
+before live use. The endpoint TIN does not match the
+first 10 digits of the buyer TRN.

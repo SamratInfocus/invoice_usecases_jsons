@@ -1,0 +1,76 @@
+TEST REPORT
+===========
+Test case    : doc_level_charge_zero_rated_invoice
+Report date  : 17 Dec 2026
+Result       : Submission and delivery PASS; invoice view FAIL (see defects)
+
+OBJECTIVE
+Verify that a zero-rated invoice with a document-level charge is validated,
+captured and submitted to the FTA.
+
+TEST DATA
+Invoice number       : INV-DCH-Z-001
+Issue date / time    : 2026-12-03 10:15:00
+Invoice type         : 380
+Currency             : AED
+Specification ID     : urn:peppol:pint:billing-1@ae-1
+Line 1               : Supply Item (Z), 10 H87 x 100 = 1000
+Document charge      : FC, Freight service, 200, category Z, 0%
+
+EXECUTION DETAILS
+Upload batch         : BATCH-EEI-00146
+Submission batch     : BATCH-EES-00071
+Uploaded by          : First Check Crtr App
+Processed at         : 17 Dec 2026, 05:39:39
+
+RESULTS
+Records received     : 1
+Accepted / rejected  : 1 / 0
+Success / failed     : 1 / 0
+Batch status         : COMPLETED
+Record status        : Sent to FTA
+Errors               : None
+API message          : Invoices validated and captured; they are submitted
+                       to the FTA in the background
+
+CALCULATION CHECKS
+Check                        Expected    Actual    Result
+Line extension amount        1000        1000      PASS
+Charge total amount          200         200       PASS
+Tax exclusive amount         1200        1200      PASS
+Z taxable amount             1200        1200      PASS
+Tax amount                   0           0         PASS
+Tax inclusive amount         1200        1200      PASS
+Payable amount               1200        1200      PASS
+
+OBSERVATIONS (test data)
+1. Payment terms say "Net 15 days", but the due date (2027-01-02) is 30 days
+   after the issue date.
+2. Buyer endpoint ID 1042177970 does not match the first 10 digits of the
+   buyer TRN (1345678901). To be confirmed.
+3. Buyer name is Infocus Technologies, but the contact email is ap@alnoor.ae.
+4. Legal registration ID 112345679000001 looks like a TRN, while its type is
+   TL (trade licence).
+
+NOT VERIFIED
+- Final FTA response. "Sent to FTA" does not confirm acceptance.
+- Negative scenarios (non-zero rate on category Z, incorrect charge total).
+
+DELIVERY CHECK (received invoice screen)
+Status               : Delivered
+Received / validated : 17 Dec 2026, 11:09 AM
+Header amount        : AED 1,200.00 (correct)
+
+DEFECTS (invoice view)
+1. Grand total shows 1,000.00 AED, expected 1,200.00 (freight charge of 200
+   appears to be left out).
+2. Invoice view shows "Draft" although the status is Delivered.
+3. Label reads "Tax Currency (SAR)", but the currency is AED.
+4. UUID shown (b92b7a55-...) differs from the submitted UUID (11111111-...).
+   Confirm whether the system is meant to generate a new one.
+
+TO CONFIRM
+- Seller TRN 105074257400003 and seller ID 0235:1043210226 do not share the
+  same first 10 digits.
+- Charge line was not visible in the screenshot. Check the lower part of the
+  invoice, the PDF and the XML.

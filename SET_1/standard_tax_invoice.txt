@@ -1,0 +1,38 @@
+TEST REPORT: INV-STD-001 (Standard Tax Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:30
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00172) : PASSED
+2. ERP submission (BATCH-EES-00091)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Office Workstation (Qty 10)
+Invoice type   : 380
+Tax category   : S (5%)
+Payment        : Credit transfer
+Line amount    : AED 1,000.00
+Discount       : AED    50.00
+Freight        : AED   100.00
+Taxable amount : AED 1,050.00
+VAT (5%)       : AED    52.50
+Payable amount : AED 1,102.50
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The standard tax invoice was processed successfully.
+
+NOTE
+Credit note CN-STD-001 refers to INV-STD-001 dated
+01 Dec 2026, but this invoice is dated 03 Dec 2026.
+The credit note was also submitted first (07:12).
+Check the reference date, and retest the credit note
+if it should link to this invoice.
