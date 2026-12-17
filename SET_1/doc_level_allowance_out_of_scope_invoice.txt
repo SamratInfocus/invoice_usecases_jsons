@@ -1,0 +1,31 @@
+TEST REPORT
+
+Test case    : doc_level_allowance_out_of_scope_invoice
+Invoice no.  : INV-DAC-O-001 (type 380, AED)
+Test date    : 16 Dec 2026, 11:03
+Upload batch : BATCH-EEI-00136
+FTA job      : BATCH-EES-00065
+
+SCENARIO
+Standard-rated line (5%) with a document-level discount marked Out of Scope (O).
+
+AMOUNTS
+Line amount        : 1000.00
+Allowance (O, 95)  : -100.00
+Tax exclusive      :  900.00
+VAT (5% on 1000)   :   50.00
+Payable            :  950.00
+
+RESULTS
+1. Validation and capture : PASS (1 accepted, 0 rejected, no errors)
+2. Submission to FTA      : PASS (status "Sent to FTA")
+3. Batch job              : PASS (Completed, 1 of 1, 0 failed)
+4. Amount calculation     : PASS
+
+OBSERVATIONS
+1. Due date (02-01-2027) is 30 days after issue date, but payment
+   terms say "Net 15 days".
+2. VAT breakdown has a negative taxable amount (-100) for category O,
+   with no O line. To be confirmed against PINT-AE rules.
+
+OVERALL STATUS : PASS (with observations)

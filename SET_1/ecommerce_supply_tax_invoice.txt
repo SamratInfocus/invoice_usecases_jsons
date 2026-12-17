@@ -1,0 +1,88 @@
+TEST REPORT - SUPPLY THROUGH E-COMMERCE
+============================================================
+Test case ID : TC-ECOM-001
+Invoice No.  : INV-ECOM-001
+Reference    : Error_2.xlsx, sheet "9. Supply - E-commerce"
+Input        : API (JSON)
+Source batch : BATCH-EEI-00147
+ERP batch    : BATCH-EES-00072
+Executed     : 17-Dec-2026, 05:44
+
+OBJECTIVE
+Verify that an e-commerce tax invoice with the required fields
+is validated, captured and submitted to the FTA.
+
+FIELD VALIDATION
+------------------------------------------------------------
+No  Check                        Value                 Result
+1   Invoice number (IBT-001)     INV-ECOM-001          PASS
+2   Issue date (IBT-002)         2026-12-03            PASS
+3   Invoice type (IBT-003)       380                   PASS
+4   Currency (IBT-005)           AED                   PASS
+5   Transaction type (BTAE-02)   00000010              PASS
+6   Payment due date (IBT-009)   2027-01-02            PASS
+7   Process type (IBT-023)       urn:peppol:bis:billing PASS
+8   Specification ID (IBT-024)   pint:billing-1@ae-1   PASS
+9   Payment means (IBT-081)      55 (Debit card)       PASS
+10  Buyer endpoint / scheme      1042177970 / 0235     PASS
+11  Buyer TRN / tax scheme       134567890123003 / VAT PASS*
+12  Buyer legal ID / type        112345679000001 / TL  PASS*
+13  Buyer address                Abu Dhabi, AUH, AE    PASS
+14  Delivery address (IBT-075,   Al Wasl Road, Dubai,  PASS
+    077, 078, 080)               DXB, AE
+15  Delivery date (IBT-072)      2026-12-03            PASS
+16  Quantity / unit              10 / H87              PASS
+17  Item name, description       Laptop 14             PASS
+18  Goods type / HS code         G / 847130            PASS
+19  VAT category / rate          S / 5%                PASS
+20  Seller details               Not in payload        NOT VERIFIED
+
+* See observations.
+
+AMOUNT CHECK
+------------------------------------------------------------
+Check                  Calculation      Expected  Actual  Result
+Line net amount        10 x 100         1000      1000    PASS
+VAT                    1000 x 5%        50        50      PASS
+Total with VAT         1000 + 50        1050      1050    PASS
+Payable amount         1050 - 0 paid    1050      1050    PASS
+Line amount (BTAE-12)  1000 + 50        1050      1050    PASS
+
+API RESPONSE
+------------------------------------------------------------
+Status: COMPLETED | Received: 1 | Accepted: 1 | Rejected: 0
+Errors: none
+Result: PASS
+
+UI CHECK (BATCH-EES-00072)
+------------------------------------------------------------
+Check             Expected            Actual           Result
+Record status     Sent to FTA         Sent to FTA      PASS
+Batch status      Completed           Completed        PASS
+Progress          1 of 1 (100%)       1 of 1 (100%)    PASS
+Success records   1                   1                PASS
+Processing end    Date and time       Populated        PASS
+
+DEFECTS
+------------------------------------------------------------
+No defects found.
+
+OBSERVATIONS (test data)
+------------------------------------------------------------
+1. Buyer TIN 1042177970 does not match the first 10 digits of
+   the TRN (1345678901).
+2. Buyer legal ID is marked as Trade License but looks like a
+   TRN-style number.
+3. Buyer is "Infocus Technologies LLC FZ", but the email is
+   @alnoor.ae, delivery is to Al Noor Residence and the card
+   holder is "Acme Trading LLC".
+4. Excel "Summary Sheet" marks delivery fields under FTZ, not
+   E-Commerce. Sheet 9 marks them mandatory for E-commerce.
+
+SUMMARY
+------------------------------------------------------------
+Invoice validation and capture : PASS
+Submission to FTA              : Sent (FTA acceptance not verified)
+Batch summary display          : PASS
+Overall                        : PASS
+============================================================

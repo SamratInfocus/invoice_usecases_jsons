@@ -1,0 +1,7 @@
+Test Report Summary
+
+The Deemed Supply Tax Invoice INV-DEEMM-001 was successfully submitted through the External ERP Submission batch. The application accepted one record, rejected zero records, and completed invoice validation without errors. The invoice status is displayed as Sent to FTA.
+
+The invoice contains the Deemed Supply transaction code 01000000, standard-rated VAT of 5%, and an AED 279.30 payable amount. However, the item price extension and buyer endpoint require further verification before considering the payload fully compliant.
+
+Final result: Application-level test passed, with payload consistency checks pending. Final FTA acceptance is not yet evidenced by the provided response.

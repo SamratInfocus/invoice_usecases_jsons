@@ -1,0 +1,38 @@
+TEST REPORT: INV-STRNTIN-001 (Standard Tax Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:10
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00165) : PASSED
+2. ERP submission (BATCH-EES-00085)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Laptop 14 (Qty 10)
+Invoice type   : 380
+Transaction    : 00000000 (No special flag)
+Tax category   : S (5%)
+Payment        : Credit transfer
+Buyer endpoint : 0235:1042177970
+Buyer TRN      : 134567890123003
+Taxable amount : AED 1,000.00
+VAT (5%)       : AED    50.00
+Payable amount : AED 1,050.00
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The standard tax invoice was processed successfully.
+
+NOTE
+The endpoint TIN does not match the first 10 digits
+of the buyer TRN. If this test is meant to check
+TRN/TIN matching, review this before marking it passed.
+The business data is also the same as INV-SPAS-001
+and INV-STIN-001.

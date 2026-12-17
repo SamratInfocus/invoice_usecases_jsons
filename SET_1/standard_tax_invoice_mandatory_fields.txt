@@ -1,0 +1,41 @@
+TEST REPORT: INV-MAND-001 (Mandatory Fields Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:18
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00168) : PASSED
+2. ERP submission (BATCH-EES-00088)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Laptop 14 (Qty 10)
+Invoice type   : 380
+Transaction    : 00000000 (No special flag)
+Tax category   : S (5%)
+Payment        : Debit card (VISA)
+Taxable amount : AED 1,000.00
+VAT (5%)       : AED    50.00
+Payable amount : AED 1,050.00
+
+FIELDS LEFT OUT
+- Issue time
+- Payment terms
+- Buyer trading name
+- Buyer contact details
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The invoice was processed successfully without the
+fields listed above.
+
+NOTE
+This positive test does not prove that every remaining
+field is mandatory. Test that by removing one field at
+a time and expecting rejection.

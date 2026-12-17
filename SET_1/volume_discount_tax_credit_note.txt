@@ -1,0 +1,40 @@
+TEST REPORT: CN-VD-001 (Volume Discount Credit Note)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:37
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00174) : PASSED
+2. ERP submission (BATCH-EES-00093)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Laptop 14 (Qty 10)
+Document type  : 381 (Credit note)
+Reason code    : VD (Volume discount)
+Original ref   : Not provided
+Tax category   : S (5%)
+Payment        : Credit transfer
+Line amount    : AED 1,000.00
+Volume rebate  : AED   100.00
+Taxable amount : AED   900.00
+VAT (5%)       : AED    45.00
+Credit total   : AED   945.00
+
+RESULTS
+- Credit note accepted with 0 rejections
+- Accepted without an original invoice reference
+- Submitted to FTA successfully
+- No errors shown
+- Document totals match
+
+CONCLUSION
+The volume discount credit note was processed
+successfully.
+
+NOTE
+This credit note credits AED 945.00, which is the full
+line value less the rebate. If only the AED 100.00
+rebate should be credited, the total should be
+AED 105.00 including VAT. Please confirm.

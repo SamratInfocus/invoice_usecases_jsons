@@ -1,0 +1,38 @@
+TEST REPORT: CN-STD-001 (Standard Credit Note)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:12
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00166) : PASSED
+2. ERP submission (BATCH-EES-00086)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Office Workstation (Qty 10)
+Document type  : 381 (Credit note)
+Original ref   : INV-STD-001 (01 Dec 2026)
+Reason code    : DL8.61.1.E
+Tax category   : S (5%)
+Payment        : Credit transfer
+Line amount    : AED 1,000.00
+Discount       : AED    50.00
+Restocking     : AED   100.00
+Taxable amount : AED 1,050.00
+VAT (5%)       : AED    52.50
+Credit total   : AED 1,102.50
+
+RESULTS
+- Credit note accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Credit note totals match
+
+CONCLUSION
+The standard credit note was processed successfully.
+
+NOTE
+Confirm that INV-STD-001 exists in the system and that
+adding the restocking charge to the credit is intended.
+Verify buyer data before live use.

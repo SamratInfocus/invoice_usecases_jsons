@@ -1,0 +1,74 @@
+TEST REPORT: Export Invoice Submission (External ERP)
+=====================================================
+
+Test Date      : 17 Dec 2026
+Invoice No     : INVV-EXP-PRE-001
+Upload Batch   : BATCH-EEI-00150
+Submission Job : BATCH-EES-00074
+Uploaded By    : First Check Crtr App
+Overall Result : PASS (with observations)
+
+
+1. OBJECTIVE
+------------
+Verify that a zero-rated export invoice sent through the External ERP API
+is accepted and submitted to the FTA.
+
+
+2. TEST DATA
+------------
+Invoice Type   : 380, transaction type 00000001 (Export)
+Issue Date     : 03 Dec 2026
+Due Date       : 02 Jan 2027 (Net 30)
+Customer       : Export Traders Pty (AU)
+Delivery       : Los Angeles, US on 05 Dec 2026
+Item           : Export Machinery Unit, HS 841480
+Quantity/Price : 100 x AED 250.00
+Net Amount     : AED 25,000.00
+VAT            : AED 0.00 (category Z, 0%)
+Payable        : AED 25,000.00
+
+
+3. TEST RESULTS
+---------------
+No  Check                        Expected            Actual              Result
+1   API accepts invoice          1 accepted          1 accepted          PASS
+2   Validation errors            None                None                PASS
+3   API batch status             COMPLETED           COMPLETED           PASS
+4   Submission job status        Completed           Completed           PASS
+5   Job linked to upload batch   BATCH-EEI-00150     BATCH-EEI-00150     PASS
+6   Record counts (T/S/F)        1 / 1 / 0           1 / 1 / 0           PASS
+7   Record status                Sent to FTA         Sent to FTA         PASS
+8   Line and invoice totals      AED 25,000.00       AED 25,000.00       PASS
+9   Due date matches Net 30      02 Jan 2027         02 Jan 2027         PASS
+
+Total: 9   Passed: 9   Failed: 0
+Checks 8 and 9 were verified on the request data.
+
+
+4. OBSERVATIONS (test data to be confirmed)
+-------------------------------------------
+a) Customer is in Australia, but the contact email (ap@alnoor.ae) and
+   phone (+971) appear to belong to a UAE contact.
+b) Legal ID "CN0102000001123" is marked as type PAS (passport). Please
+   confirm the ID and its type.
+c) Tax ID "300000000000003" looks like a placeholder for an AU customer.
+d) Endpoint scheme 0235 is used for a foreign buyer. Please confirm this
+   is the correct value for exports.
+e) Invoice number starts with "INVV". Confirm the double "V" is intended.
+
+These did not block submission.
+
+
+5. NOT COVERED
+--------------
+- Final FTA acceptance ("Sent to FTA" confirms sending only)
+- Error Report and Full Report (Excel) downloads
+- Record detail view
+- Negative test cases
+
+
+6. CONCLUSION
+-------------
+The export invoice was accepted and sent to the FTA with no errors.
+Check the final FTA response and confirm the observations above.

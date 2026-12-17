@@ -1,0 +1,22 @@
+Test Report – Document-Level Charge Out of Scope Invoice
+
+Test Case: doc_level_charge_out_of_scope_invoice
+
+Invoice Number: INV-DCH-O-001
+
+Batch Reference: BATCH-EEI-00141
+
+Test Result: PASS
+
+
+Test Summary:
+- Submitted an invoice with a standard-rated item (5% VAT) and an Out of Scope document-level charge.
+- Charge amount: AED 200.
+- Charge reason code: FC (Freight Service).
+- Charge VAT category: O (Out of Scope).
+- Charge VAT amount: AED 0.
+- Invoice successfully validated and captured.
+- Batch Status: COMPLETED.
+- Total Records: 1 | Success: 1 | Failed: 0.
+- Invoice successfully submitted to FTA in the background.
+Final Status: Successfully tested. No errors reported.

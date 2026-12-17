@@ -1,0 +1,36 @@
+TEST REPORT: INV-STIN-001 (Standard Tax Invoice)
+
+Test type : Positive
+Date      : 17 Dec 2026, 07:00
+Result    : PASSED
+
+TEST STEPS
+1. Validation and capture (BATCH-EEI-00164) : PASSED
+2. ERP submission (BATCH-EES-00084)         : SENT TO FTA
+
+SUMMARY
+Buyer          : Infocus Technologies LLC FZ
+Item           : Laptop 14 (Qty 10)
+Invoice type   : 380
+Transaction    : 00000000 (No special flag)
+Tax category   : S (5%)
+Payment        : Credit transfer
+Unit price     : AED   100.00
+Taxable amount : AED 1,000.00
+VAT (5%)       : AED    50.00
+Payable amount : AED 1,050.00
+
+RESULTS
+- Invoice accepted with 0 rejections
+- Submitted to FTA successfully
+- No errors shown
+- Invoice totals match
+
+CONCLUSION
+The standard tax invoice was processed successfully.
+
+NOTE
+Verify buyer endpoint, registration and contact data
+before live use. The business data matches
+INV-SPAS-001, so confirm this test covers a different
+scenario.

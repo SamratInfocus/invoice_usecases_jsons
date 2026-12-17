@@ -2,7 +2,7 @@
   "customizationID": "urn:peppol:pint:billing-1@ae-1",
   "profileID": "urn:peppol:bis:billing",
   "profileExecutionID": "00000000",
-  "id": "BUYER_PAS_IDENTIFIER-114209-01",
+  "id": "BUYER_PAS_IDENTIFIER-114209-001",
   "uuid": "0928cdb6-6590-4596-9fe0-16f81f759d0d",
   "issueDate": "2026-12-11",
   "issueTime": "10:15:00",

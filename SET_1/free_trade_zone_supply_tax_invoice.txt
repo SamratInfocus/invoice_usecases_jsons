@@ -1,0 +1,38 @@
+TEST REPORT: INV-FTZ-001 (Free Trade Zone Invoice)
+
+Date          : 17 Dec 2026, 06:33
+Overall result: PASSED (Sent to FTA)
+
+EXECUTION
+1. Validation and capture (BATCH-EEI-00157)
+   Passed: 1 accepted, 0 rejected
+2. External ERP submission (BATCH-EES-00077)
+   Sent to FTA: 1 success, 0 failed
+
+INVOICE SUMMARY
+Buyer          : Infocus Technologies LLC FZ, Dubai
+Type           : Free trade zone (10000000)
+Line amount    : AED 10,000.00
+Discount       : AED   500.00
+Taxable amount : AED 9,500.00
+VAT (5%)       : AED   475.00
+Payable amount : AED 9,975.00
+Totals check   : Correct
+
+ERRORS
+None shown.
+
+OBSERVATIONS (please verify)
+1. Endpoint 1042177970 does not match the buyer's TRN.
+   The TIN from this TRN would be 1345678901.
+2. Registration ID 112345679000001 looks like a TRN,
+   not a trade licence number.
+3. Address is in Jebel Ali Free Zone, but the licence
+   authority is Abu Dhabi.
+4. Contact email (ap@alnoor.ae) may belong to
+   another company.
+5. Confirm that payee "Acme Trading LLC" is correct.
+
+NOTE
+"Sent to FTA" does not confirm that the buyer received
+the invoice.

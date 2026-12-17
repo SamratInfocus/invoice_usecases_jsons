@@ -1,0 +1,21 @@
+Test Report – Commercial Invoice (Code 480)
+Report Date: 17-12-2026
+Invoice Number: COMMERCIAL_INVOICE-114209-02
+Batch Reference: BATCH-EEI-00180
+Invoice Date: 11-12-2026
+Invoice Type Code: 480
+Currency: AED
+Scenario: Commercial Invoice with Out-of-Scope and Standard-Rated Supplies
+Test Summary
+- Invoice payload successfully received by the batch API.
+- VAT calculation verified: AED 50 (5%).
+- Total invoice amount: AED 151,050.
+- Buyer and payment details provided.
+- Batch processing rejected the invoice due to unsupported invoice type code 480.
+Validation Error
+Invoice type code '480' is not supported.
+Supported codes: 261, 380, 381, 389.
+
+
+Test Failed
+Final Result: Invoice rejected during validation because invoice type code 480 is not supported by the current application. Further implementation and validation are required before retesting.

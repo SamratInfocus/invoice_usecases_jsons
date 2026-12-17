@@ -1,0 +1,19 @@
+Test Report – Document-Level Charge Exempt Invoice
+
+Test Case: doc_level_charge_exempt_invoice
+
+Invoice Number: INV-DCH-E-001
+
+API: External ERP Invoice Submission
+
+Test Result: PASS
+
+
+Test Summary:
+- Submitted an invoice with a standard-rated item (5% VAT) and an exempt document-level charge (0% VAT).
+- Used exemption reason code DL8.46.4.
+- Invoice was successfully validated and captured.
+- Batch status: COMPLETED.
+- Total Records: 1 | Success: 1 | Failed: 0.
+- Invoice successfully submitted to FTA in the background.
+Final Status: Successfully tested. No errors reported.

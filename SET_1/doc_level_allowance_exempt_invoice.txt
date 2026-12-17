@@ -1,0 +1,26 @@
+TEST REPORT
+
+Test Case    : Standard-rated line (5%) with exempt document-level allowance
+Invoice No.  : INV-DAC-E-001 (Type 380, AED)
+Test Date    : 16 Dec 2026, 10:56
+Tested By    : Kunal Pratap
+Source Batch : BATCH-EEI-00135
+Submission   : BATCH-EES-00064 (External ERP Submission)
+
+INPUT SUMMARY
+Line amount          : 1,000.00
+Allowance (Exempt)   :  -100.00
+Taxable total        :   900.00
+VAT (5% on 1,000)    :    50.00
+Payable amount       :   950.00
+
+EXPECTED RESULT
+Invoice passes validation and is submitted to FTA.
+
+ACTUAL RESULT
+API status           : COMPLETED
+Records              : Total 1, Success 1, Failed 0
+Record status        : Sent to FTA
+Errors               : None
+
+STATUS: PASS
