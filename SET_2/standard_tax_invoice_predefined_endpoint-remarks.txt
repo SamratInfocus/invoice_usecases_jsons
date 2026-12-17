@@ -1,0 +1,92 @@
+FILE:           standard_tax_invoice_predefined_endpoint
+SCENARIO:       Standard Tax Invoice — Predefined Endpoint
+RULE TESTED:    Standard tax invoice submission using a predefined buyer endpoint
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:9900000098 (predefined endpoint).
+                Buyer: Infocus Technologies LLC FZ.
+                Seller profile: Seller master data not supplied for independent verification.
+
+SENT AS:        invoice no. STANDARD_TAX_INVOICE_PREDEFINED_EN-114209-23-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed from
+                STANDARD_TAX_INVOICE_PREDEFINED_EN-114209-23 to
+                STANDARD_TAX_INVOICE_PREDEFINED_EN-114209-23-01.
+                UUID and all other payload fields remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Buyer endpoint is populated as 0235:9900000098, using scheme
+                0235 and the predefined endpoint identifier.
+                Buyer TRN, legal registration identifier and type (TL),
+                address, country code (AE), and subdivision (DXB) are populated.
+                Payment means code 30 (Credit Transfer) is consistent with
+                the supplied payment information.
+
+                Financial calculation:
+                Gross line amount: AED 1,000.00 (10 × 100)
+                Line discount: AED 100.00
+                Line net amount: AED 900.00
+                Standard VAT: AED 45.00 (5% of AED 900.00)
+                Tax-inclusive/payable amount: AED 945.00
+                The supplied tax breakdown and document totals reconcile.
+
+                The updated invoice ID is different, but the UUID remains
+                fb40213c-9f84-4a42-a102-0d83235bdcee. This is a duplicate-
+                identity control observation; no standards violation is
+                established from this fact alone.
+
+                Seller master/profile fields cannot be independently verified
+                from the invoice JSON.
+
+                The C2 delivery response confirms HTTP 422 Unprocessable
+                Entity for the receiving endpoint 0235:9900000098. The
+                detailed response body is truncated, so the specific cause
+                of rejection cannot be identified from the supplied evidence.
+                No particular payload field or endpoint configuration can
+                therefore be confirmed as the cause.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        API accepted 1 record; 0 rejected.
+                  Batch status: COMPLETED.
+                  Invoice validated and captured.
+
+  2 Rules:         API-level validation/capture succeeded.
+                  No API validation errors reported.
+
+  3 XML:           XML generation not independently confirmed.
+
+  4 Transmission:  Delivery failed.
+                  C2 outbound submission returned HTTP 422
+                  Unprocessable Entity.
+                  Submission batch no.: Not supplied
+                  Processing batch no.: Not supplied
+
+  5 Receiver:      No successful receiver-side delivery or processing
+                  evidence supplied.
+
+VERDICT:        FAIL
+
+REMARKS:        The invoice passed API intake and was captured successfully
+                under BATCH-EEI-00103. Subsequent C2 delivery failed with
+                HTTP 422 for the predefined buyer endpoint. The supplied
+                error response is truncated and does not disclose the
+                precise rejection reason. End-to-end delivery was therefore
+                unsuccessful.
+
+EVIDENCE:       API batch BATCH-EEI-00103:
+                total records: 1
+                accepted: 1
+                rejected: 0
+                status: COMPLETED
+                Platform delivery error: code DELIVERY, HTTP 422
+                Receiver endpoint: 0235:9900000098
+
+DEFECT / NOTE:  C2 delivery failure; exact cause remains undetermined
+                because the detailed HTTP 422 response is truncated.
+                UUID remained unchanged after invoice ID modification.

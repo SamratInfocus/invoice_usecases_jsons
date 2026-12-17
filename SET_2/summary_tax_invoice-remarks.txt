@@ -1,0 +1,100 @@
+FILE:           summary_tax_invoice.json
+SCENARIO:       Summary Tax Invoice
+RULE TESTED:    Summary Tax Invoice transaction type (00010000), mandatory invoicing period, and standard tax invoice processing.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:1042177970.
+                Buyer profile contains UAE tax and legal registration details.
+                Seller profile values are not included in the supplied invoice
+                JSON and cannot be independently verified from this evidence.
+
+SENT AS:        invoice no. SUMMARY_TAX_INVOICE-114209-24-01, issue date 2026-12-11
+                changes made to the original file: Invoice ID changed from
+                SUMMARY_TAX_INVOICE-114209-24 to
+                SUMMARY_TAX_INVOICE-114209-24-01. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 and transaction type code 00010000
+                are consistent with the Summary Tax Invoice scenario.
+
+                Both mandatory invoicing-period fields are populated:
+                start date 2026-11-01 and end date 2026-11-30.
+                Payment due date 2027-01-10 and payment means code 30
+                (Credit Transfer) are supplied.
+
+                Buyer endpoint scheme 0235, UAE country code AE, subdivision
+                DXB, buyer TRN, and legal registration details are populated.
+                Seller mandatory master-data fields, including seller
+                electronic address, legal registration details and tax
+                identifier, require separate seller-profile verification.
+
+                Financial calculation:
+                Gross line amount: AED 1,000.00
+                Line discount: AED 100.00
+                Line net amount: AED 900.00
+                Standard VAT at 5%: AED 45.00
+                Tax-inclusive and payable amount: AED 945.00
+
+                Taxable amount, tax amount, line extension amount and document
+                totals reconcile. Item identifier scheme 0160, goods
+                classification G and HS classification 847130 are supplied.
+
+                The original invoice was already captured in BATCH-EEI-00046.
+                The updated invoice ID was accepted. The UUID was retained
+                from the original payload; this is recorded as a duplicate-
+                identity control observation, not a confirmed PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00107 accepted 1 record; rejected 0.
+                  Status COMPLETED; validated and captured.
+
+  2 Rules:         Outbound validation passed. Inbound Schematron validation
+                  passed. No validation failure is shown in the supplied
+                  processing timeline.
+
+  3 XML:           Outbound validation passed. XML contents were not
+                  independently inspected.
+
+  4 Transmission:  Sent to FTA at platform level. BATCH-EES-00076 completed
+                  with 1 success record and 0 failed records.
+                  MLS outbound status: Sent.
+                  AS4 transmission succeeded and was delivered to the
+                  receiving access point.
+                  Submission batch no.: BATCH-EEI-00107
+                  Processing batch no.: BATCH-EES-00076
+
+  5 Receiver:      C2 MLS: AP (accepted).
+                  TDD sent to C5 and accepted by the C5 access point.
+                  C5 MLS: AP (accepted).
+                  Receiver inbound document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The updated Summary Tax Invoice passed platform outbound
+                validation and was successfully transmitted to the receiving
+                access point. C2 AP acceptance, C5 TDD acceptance and C5 MLS
+                AP acceptance are recorded. The receiver-side inbound document
+                reached PROCESSED status. The invoice's financial calculations
+                reconcile, and the Summary Tax Invoice transaction flag and
+                mandatory billing-period dates are populated.
+
+EVIDENCE:       BATCH-EEI-00107 — 1 accepted, 0 rejected.
+                BATCH-EES-00076 — Completed, 1 success, 0 failures;
+                record status Sent to FTA.
+                SBDH: 131669da-21b7-4d72-8b03-9f73b23c69bd.
+                Outbound validation passed; Schematron validation passed;
+                C2 AP accepted; TDD accepted by C5; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  No confirmed processing or transmission defect.
+                Seller master-data values were not supplied for independent
+                verification. The invoice ID was changed while the UUID
+                remained unchanged; retain this as a duplicate-identity
+                control observation.

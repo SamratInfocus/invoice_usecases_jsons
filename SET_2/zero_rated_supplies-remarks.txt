@@ -1,0 +1,101 @@
+FILE:           zero_rated_supplies.json
+SCENARIO:       Zero-Rated Supplies
+RULE TESTED:    Zero-rated VAT category Z, zero tax rate, zero tax amount,
+                and taxable amount reconciliation.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and seller profile configured.
+
+SENT AS:        invoice no. ZERO_RATED_SUPPLIES-114209-28-01,
+                issue date 2026-12-11
+                changes made to the original file: none reported.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 identifies a standard invoice.
+                The invoice line and VAT breakdown use category Z
+                (Zero Rated) with a VAT rate of 0%.
+
+                Line calculation:
+                Gross line value: AED 1,000
+                Less line allowance: AED 100
+                Line extension amount: AED 900
+                VAT category: Z
+                VAT rate: 0%
+                VAT amount: AED 0
+                Payable amount: AED 900
+
+                The VAT breakdown taxable amount of AED 900 matches
+                the invoice line net amount. Tax amount is zero, and
+                the legal monetary totals reconcile.
+
+                The line-level allowance uses reason code 95
+                (Discount). Its amount is included in the calculation
+                of the line extension amount.
+
+                Buyer endpoint scheme 0235, buyer TRN, UAE address,
+                and DXB subdivision are populated. Payment means
+                code 30 represents Credit Transfer. Item standard
+                identifier scheme 0160 is supplied.
+
+                TAX ELIGIBILITY NOTE:
+                The payload identifies a laptop supplied to a UAE
+                buyer, with no export delivery details or other
+                qualifying zero-rating basis stated. UAE zero-rating
+                applies only to legally qualifying supplies. The
+                payload alone does not establish that this domestic
+                laptop supply qualifies for the 0% rate.
+
+                Seller master/profile identifiers are not included
+                in the supplied invoice JSON and cannot be
+                independently verified.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00119; 1 record accepted, 0 rejected.
+                  Status COMPLETED; validated and captured.
+
+  2 Rules:         Outbound validation passed. Inbound Schematron
+                  validation passed.
+
+  3 XML:           Outbound validation passed. XML content was not
+                  independently inspected.
+
+  4 Transmission:  Platform batch BATCH-EES-00082 completed.
+                  1 success, 0 failures. Record status: Sent to FTA.
+                  Submission batch no.: BATCH-EEI-00119
+                  Processing batch no.: BATCH-EES-00082
+
+  5 Receiver:      C2 AP accepted; MLS delivered to C2.
+                  TDD sent to C5 and accepted by C5 AP.
+                  MLS from C5: AP (accepted).
+                  Receiver-side document status: PROCESSED.
+                  Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        The zero-rated invoice payload passed the displayed
+                validation, capture, transmission and receiver-side
+                processing flow. The Z-category rate, zero tax amount,
+                taxable amount and monetary totals are structurally
+                consistent with PINT-AE requirements. However, the
+                actual legal eligibility of the laptop supply for
+                UAE zero-rating is not established by the supplied
+                payload and remains outside this technical PASS.
+
+EVIDENCE:       API batch BATCH-EEI-00119 — 1 accepted, 0 rejected.
+                Platform batch BATCH-EES-00082 — 1 completed, 0 failed.
+                SBDH: 306bf99b-e9b7-40b4-a344-3da06126d6c3
+                Inbound ID: adf4f109-4a7a-4681-87f3-e093c5226af4
+                Outbound validation passed; C2 AP accepted;
+                C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  No confirmed structural or processing defect.
+                Zero-rating eligibility for the stated domestic
+                laptop supply requires separate business/tax
+                evidence.

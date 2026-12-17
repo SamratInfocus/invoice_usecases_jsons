@@ -1,0 +1,110 @@
+FILE:           standard_tax_credit_note
+SCENARIO:       Standard Tax Credit Note
+RULE TESTED:    Standard tax credit note validation, including
+                credit note type, reason code, preceding invoice
+                reference, line-level allowance and VAT calculation.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint and buyer profile configured.
+                Seller profile configured with applicable seller
+                tax, legal registration and address details.
+                Original invoice reference supplied.
+
+SENT AS:        invoice no. STANDARD_TAX_CREDIT_NOTE-114209-30-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                from STANDARD_TAX_CREDIT_NOTE-114209-30 to
+                STANDARD_TAX_CREDIT_NOTE-114209-30-01 after the
+                original invoice was already captured in
+                BATCH-EEI-00046.
+                UUID remained unchanged:
+                71dfa2b4-7dd1-470d-bbb0-9ea074c50d2a.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 381 is appropriate for a UAE
+                standard tax credit note.
+
+                Credit note reason code DL8.61.1.D is valid and
+                represents return of goods or services with
+                consideration returned.
+
+                Preceding invoice reference is populated:
+                Invoice ID: ORIG-INV-2026-001
+                Issue date: 2026-11-30.
+                The reference is present as required for this
+                credit note reason. The volume-discount exception
+                (reason code VD) does not apply.
+
+                Line-level allowance:
+                Gross line amount: AED 1,000.00
+                Discount: AED 100.00
+                Line net amount: AED 900.00
+                The line-level allowance does not require a
+                separate VAT category or rate; the invoice
+                line's S-category VAT treatment applies.
+
+                VAT calculation:
+                Taxable amount: AED 900.00
+                VAT category: S
+                VAT rate: 5%
+                VAT amount: AED 45.00
+                Tax-inclusive/payable amount: AED 945.00.
+
+                The positive credit note amounts are consistent
+                with PINT-AE credit note sign conventions.
+                Credit note quantities and extension/total amounts
+                use the same sign as the invoice being credited.
+
+                No payment due date is supplied, consistent with
+                credit note treatment.
+
+                The payload contains the relevant buyer details,
+                payment means, tax totals, monetary totals,
+                credit note reason and preceding invoice reference.
+
+                UUID remained unchanged after the invoice ID
+                was changed. This is a duplicate-identity control
+                observation, not a confirmed PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00100; 1 record accepted, 0 rejected;
+                   status COMPLETED; validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed by
+                   inspection of the XML file.
+  4 Transmission:  Sent to FTA; BATCH-EES-00072 completed;
+                   1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00100
+                   Processing batch no.: BATCH-EES-00072
+  5 Receiver:      C2 AP accepted; TDD accepted by C5 access point;
+                   MLS from C5 AP: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Document type: CreditNote.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+REMARKS:        The updated standard tax credit note passed API
+                validation and capture, platform processing,
+                outbound transmission and receiver-side processing.
+                The credit note type, reason code, preceding invoice
+                reference, line-level discount and financial
+                calculations are consistent with the intended
+                scenario and visible PINT-AE requirements.
+
+EVIDENCE:       API BATCH-EEI-00100: 1 accepted, 0 rejected.
+                Platform BATCH-EES-00072: 1 of 1 completed,
+                status Sent to FTA.
+                SBDH: bc64e17b-9546-4fe1-84de-a412e7805f66.
+                Inbound ID: aef17f8c-71d2-40cc-895f-8911420186e5.
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  None confirmed from the visible invoice payload.
+                UUID remained unchanged after invoice ID change.

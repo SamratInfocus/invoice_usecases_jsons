@@ -1,0 +1,110 @@
+ FILE:           Filename not supplied
+SCENARIO:       Disclosed Agent Billing
+RULE TESTED:    Disclosed agent billing transaction flag, principal identification, standard-rated VAT, line discount calculation, invoice totals and Peppol transmission.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), buyer legal
+                registration ID 123456 (TL), buyer TRN 104217797000003,
+                and configured seller/agent profile.
+
+SENT AS:        invoice no. DISCLOSED_AGENT_BILLING-114209-05-01,
+                issue date 2026-12-11
+                changes made to the original file: Invoice ID changed
+                from DISCLOSED_AGENT_BILLING-114209-05 because the
+                original invoice ID was already captured in
+                BATCH-EEI-00051. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Invoice type code 380 is consistent with a UAE Tax
+                Invoice. Profile execution ID 00000100 correctly
+                identifies disclosed agent billing.
+
+                Principal ID (100998877600003) is populated, as
+                required by the workbook and PINT-AE rule IBR-137-AE.
+                PINT-AE rule IBR-176-AE additionally requires the
+                principal ID to differ from the seller's VAT identifier.
+                The seller profile TRN was not supplied for independent
+                comparison; this condition cannot be fully confirmed.
+
+                Buyer endpoint scheme 0235, buyer TRN, legal
+                registration identifier and TL registration type are
+                populated. Buyer endpoint and receiver details are
+                consistent with the supplied transmission evidence.
+
+                The invoice line contains 10 units at AED 100 each.
+                Gross amount AED 1,000 less line discount AED 100
+                results in a net line amount of AED 900.
+                Standard VAT at 5% equals AED 45.
+                Tax-inclusive and payable totals equal AED 945.
+                Tax subtotal and document totals reconcile.
+
+                Goods classification is indicated by commodity code G,
+                with classification identifier 847130 and list ID HS
+                populated. Standard item identifier scheme 0160 is
+                supplied.
+
+                IMPORTANT IDENTITY OBSERVATION:
+                The original invoice was already captured in
+                BATCH-EEI-00051. The updated payload changes the invoice
+                ID but retains the same UUID, issue date, buyer,
+                invoice lines and financial values. PINT-AE defines
+                UUID as a globally unique invoice identifier.
+                Reusing it for a separately identified invoice requires
+                review. Changing the invoice ID does not establish that
+                the underlying economic transaction is a new supply.
+                The original batch's downstream transmission status
+                has not been provided, so duplicate invoicing cannot
+                be confirmed or ruled out.
+
+                No arithmetic inconsistency was identified.
+                Successful Schematron validation does not independently
+                establish that the seller/principal identity relationship
+                or duplicate-transaction control is correct.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 record accepted, 0 rejected. API status COMPLETED.
+                   Batch reference: BATCH-EEI-00069.
+  2 Rules:         Invoice validated and captured. Outbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently inspected.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Outbound send succeeded and was delivered to the
+                   receiving access point.
+                   Submission batch no.: BATCH-EEI-00069
+                   Processing batch no.: BATCH-EES-00054
+  5 Receiver:      INVOICE RECEIVED from 0235:1050631629.
+                   Receiver Schematron validation passed.
+                   MLS built and sent to C2; receiver AP status accepted.
+                   TDD accepted by C5 access point.
+                   MLS received from C5 with AP (accepted).
+                   Inbound document status: PROCESSED.
+
+VERDICT:        PASS — processing and transmission completed.
+                Duplicate identity review remains open.
+
+REMARKS:        Updated invoice was successfully accepted, processed,
+                transmitted and received according to the displayed
+                platform and MLS events. Financial calculations reconcile.
+                The original invoice had already been captured, and the
+                updated invoice retains its UUID. The potential duplicate
+                transaction and UUID reuse must be assessed separately
+                from the successful processing result.
+
+EVIDENCE:       API batch BATCH-EEI-00069; processing batch
+                BATCH-EES-00054; SBDH
+                99d3884c-4a0f-44fe-813b-8f1db18d2902;
+                outbound SEND SUCCEEDED; inbound INVOICE RECEIVED;
+                Schematron validation passed; C2 AP accepted;
+                C5 TDD accepted; inbound document PROCESSED.
+
+DEFECT / NOTE:  Original invoice ID already captured in
+                BATCH-EEI-00051. Updated invoice ID differs, but UUID
+                remains unchanged. Seller VAT identifier versus
+                principal ID comparison is pending seller-profile
+                verification. No financial arithmetic defect identified.

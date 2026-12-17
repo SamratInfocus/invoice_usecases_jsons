@@ -1,0 +1,100 @@
+FILE:           seller_tin_identifier
+SCENARIO:       Seller TIN Identifier
+RULE TESTED:    Seller tax registration identifier (IBT-032) for a seller
+                without a VAT TRN; TIN format and seller tax scheme.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint and buyer profile configured.
+                Seller profile must contain the applicable 10-digit TIN
+                as IBT-032, with the corresponding non-VAT tax scheme.
+
+SENT AS:        invoice no. SELLER_TIN_IDENTIFIER-114209-18-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                from SELLER_TIN_IDENTIFIER-114209-18 to
+                SELLER_TIN_IDENTIFIER-114209-18-01 after the original
+                invoice was already captured in BATCH-EEI-00046.
+                UUID remained unchanged:
+                d7cc5512-76f5-4ad8-96a6-b93717aca7ef.
+
+PAYLOAD ANALYSIS:
+                Seller TIN is a seller-profile field and is not present
+                in the supplied invoice JSON. Therefore, the actual
+                IBT-032 value, its 10-digit format, and its associated
+                tax scheme cannot be independently inspected.
+
+                PINT-AE IBR-177-AE requires either IBT-031 (Seller VAT
+                Identifier) or IBT-032 (Seller Tax Registration
+                Identifier) on every document. For the TIN route,
+                IBR-148-AE requires a 10-digit numeric TIN in the
+                format 1XXXXXXXXX. The seller electronic address
+                (IBT-034) is also based on the TIN, with scheme 0235.
+
+                The Ministry of Finance guidance distinguishes a
+                non-VAT-registered seller's TIN from a VAT TRN:
+                the TIN is provided in IBT-032, not as a non-VAT TRN
+                in IBT-031. The tax scheme associated with the TIN
+                must not be VAT.
+
+                The supplied buyer details include endpoint scheme
+                0235, UAE buyer TRN, and legal registration details.
+
+                Financial calculation:
+                Gross line amount: AED 1,000.00
+                Less line discount: AED 100.00
+                Taxable amount: AED 900.00
+                VAT at 5%: AED 45.00
+                Payable amount: AED 945.00
+                The supplied line, tax breakdown, and document totals
+                reconcile arithmetically.
+
+                The invoice ID was changed for resubmission, but the
+                UUID remained the same as the original captured
+                document. This is a duplicate-identity control
+                observation; it is not, by itself, confirmation of a
+                PINT-AE Schematron violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        BATCH-EEI-00092; 1 record accepted, 0 rejected;
+                   status COMPLETED; validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed by
+                   inspection of the XML file.
+  4 Transmission:  Sent to FTA; BATCH-EES-00068 completed;
+                   1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00092
+                   Processing batch no.: BATCH-EES-00068
+  5 Receiver:      C2 AP accepted; TDD accepted by C5 access point;
+                   MLS from C5 AP: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+REMARKS:        The updated invoice was successfully captured,
+                processed, transmitted, and received through the
+                displayed access-point and C5 acknowledgement flow.
+                Outbound and inbound Schematron validations passed.
+                The actual seller TIN and its tax scheme remain
+                unverified because the seller profile values were
+                not supplied for independent inspection.
+
+EVIDENCE:       API BATCH-EEI-00092: 1 accepted, 0 rejected.
+                Platform BATCH-EES-00068: 1 of 1 completed,
+                status Sent to FTA.
+                SBDH: 5c3d10b0-b183-4b76-94db-3556581ae245.
+                Inbound ID: 2a91c152-7fdc-401a-8993-5776a1d18946.
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  No processing or transmission failure observed.
+                Seller TIN value and tax scheme were not independently
+                verified from the available seller-profile evidence.
+                UUID remained unchanged after the invoice ID change;
+                duplicate-identity control observation.

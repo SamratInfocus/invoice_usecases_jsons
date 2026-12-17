@@ -1,0 +1,96 @@
+FILE:           doc_level_charge_z_category
+SCENARIO:       Document Level Charge - Z Category
+RULE TESTED:    Document-level charge with zero-rated VAT category,
+                tax breakdown, financial totals and transmission.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970; buyer TRN and
+                legal registration details supplied in payload.
+                Seller profile details not independently supplied.
+
+SENT AS:        invoice no. DOC_LEVEL_CHARGE_Z_CATEGORY-114209-13-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                The payload contains one Z-category invoice line and
+                one Z-category document-level freight charge.
+
+                Financial calculation:
+                Gross line amount: AED 1,000
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Add Z-category charge: AED 50
+                Tax-exclusive amount: AED 950
+                Z-category VAT: AED 0
+                Payable amount: AED 950
+                All supplied financial totals reconcile.
+
+                PINT-AE ALIGNED-IBRP-Z-05 requires the Z-category
+                invoice-line VAT rate to be 0.
+                ALIGNED-IBRP-Z-07 requires the Z-category
+                document-level charge rate to be 0.
+                ALIGNED-IBRP-Z-08 requires the Z-category
+                taxable amount to include the applicable line
+                amounts and document-level charges, less allowances.
+                ALIGNED-IBRP-Z-09 requires the Z-category tax amount
+                to be 0.
+
+                The supplied line rate, charge rate, tax-breakdown
+                rate and tax amount are consistent with these rules.
+                The Z-category taxable amount of AED 950 also
+                reconciles with the AED 900 line net amount plus
+                the AED 50 document-level charge.
+
+                Business-level qualification: the payload classifies
+                a laptop and its freight charge as zero-rated.
+                The payload alone does not establish the legal basis
+                for applying zero-rated treatment to this supply.
+                This is a tax-treatment qualification, not a
+                confirmed PINT-AE structural defect.
+
+                The updated invoice ID differs from the original,
+                but the UUID remains unchanged. This is recorded as
+                an invoice identity/duplicate-control observation,
+                not as a confirmed Schematron violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice ID rejected because it was already
+                   captured in BATCH-EEI-00046. Updated invoice accepted
+                   under BATCH-EEI-00082.
+  2 Rules:         Platform processing completed; outbound validation
+                   and inbound Schematron validation passed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00082
+                   Processing batch no.: BATCH-EES-00062
+  5 Receiver:      C2 MLS: AP (accepted).
+                   C5 TDD accepted by C5 access point.
+                   MLS from C5: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        PASS
+
+REMARKS:        Updated invoice was successfully accepted, processed
+                and transmitted. Outbound validation, inbound
+                Schematron validation, C2 MLS acceptance, C5 TDD
+                acceptance and receiver document processing are
+                confirmed. The supplied Z-category rates, tax amount
+                and financial calculations are consistent with
+                PINT-AE requirements.
+
+DEFECT / NOTE:  No confirmed PINT-AE structural or arithmetic defect
+                identified. Legal eligibility for zero-rated
+                treatment of the laptop and freight charge is not
+                established by the payload. Original invoice ID was
+                already captured in BATCH-EEI-00046; updated invoice
+                ID differs but UUID remains unchanged.

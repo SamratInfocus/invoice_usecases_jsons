@@ -1,0 +1,69 @@
+FILE:           doc_level_allowance_o_category
+SCENARIO:       Document Level Allowance – O Category
+RULE TESTED:    Document-level allowance with O VAT category, O-category tax breakdown, and invoice total calculations.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and buyer details supplied in payload.
+                Seller profile assumed to be configured.
+
+SENT AS:        invoice no. DOC_LEVEL_ALLOWANCE_O_CATEGORY-114209-08, issue date 2026-12-11
+                changes made to the original file: None stated.
+
+PAYLOAD ANALYSIS:
+                Financial calculations reconcile:
+                - Line gross: AED 1,000
+                - Line discount: AED 100
+                - Line net amount: AED 900
+                - Document-level allowance: AED 50
+                - Tax-exclusive amount: AED 850
+                - S-category taxable amount: AED 900; VAT 5% = AED 45
+                - O-category taxable amount: -AED 50; VAT = AED 0
+                - Tax-inclusive and payable amount: AED 895
+
+                Two PINT-AE O-category rate violations are present:
+                1. Document-level allowance is classified as O but includes percent = 0.
+                   ALIGNED-IBRP-O-06 requires the O-category allowance VAT rate to be omitted.
+                2. O-category tax breakdown includes percent = 0.
+                   ALIGNED-IBRP-O-11-AE requires the O-category VAT breakdown rate to be omitted.
+
+                O-category tax amount of zero and the negative taxable amount of AED 50
+                are consistent with the allowance allocation. The defects concern the
+                presence of the rate fields, not the zero tax calculation.
+
+                The API did not reach these payload-level validations in this attempt
+                because the invoice had already been captured.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        0 accepted, 1 rejected; response status PENDING.
+                  Duplicate-capture rejection reported for this invoice ID.
+  2 Rules:         Duplicate check failed: invoice already captured in
+                  BATCH-EEI-00072 (status CAPTURED).
+                  O-category semantic validation is not confirmed by this response.
+  3 XML:           XML generation not confirmed.
+  4 Transmission:  Not reached / not confirmed for this submission.
+                  Submission batch no.: Not generated / not provided
+                  Processing batch no.: Not generated / not provided
+  5 Receiver:      No receiver event evidence supplied for this invoice.
+
+VERDICT:        FAIL
+REMARKS:        The submission was rejected because the invoice ID had already been
+                captured in BATCH-EEI-00072. Independent payload analysis identifies
+                two PINT-AE O-category rate-field violations. The supplied BATCH-EES-00056
+                report and MLS timeline belong to the preceding E-category invoice
+                DOC_LEVEL_ALLOWANCE_E_CATEGORY-114209-07 and are not evidence for this case.
+
+EVIDENCE:       API response: BATCH-EEI-00073; 1 record received, 0 accepted,
+                1 rejected. Error: invoice already captured in BATCH-EEI-00072.
+                Previous E-category processing evidence: BATCH-EEI-00071 /
+                BATCH-EES-00056; not applicable to this invoice.
+
+DEFECT / NOTE:  O-category document allowance contains percent = 0, which must be
+                omitted. O-category tax breakdown also contains percent = 0, which
+                must be omitted. The duplicate-capture condition prevented this
+                submission from independently testing the O-category rules.

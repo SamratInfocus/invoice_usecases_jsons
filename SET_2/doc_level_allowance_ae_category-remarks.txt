@@ -1,0 +1,92 @@
+FILE:           doc_level_allowance_ae_category
+SCENARIO:       Document Level Allowance – AE Category
+RULE TESTED:    Document-level allowance with VAT reverse-charge category, allowance calculation, tax breakdown and invoice totals
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 0235:1042177970.
+                Seller profile is required for submission; its actual
+                TRN and registration details were not supplied here
+                and cannot be independently verified.
+
+SENT AS:        invoice no. DOC_LEVEL_ALLOWANCE_AE_CATEGORY-114209-06,
+                issue date 2026-12-11
+                changes made to the original file: None reported.
+
+PAYLOAD ANALYSIS:
+                Document-level allowance amount is AED 50 against a
+                base amount of AED 900. The supplied multiplierFactor
+                of 5.5556% calculates to approximately AED 50.0004,
+                which rounds to AED 50.00.
+
+                Line calculation: 10 × AED 100 = AED 1,000 gross;
+                less line-level allowance of AED 100 = AED 900 net.
+                Less document-level allowance of AED 50 gives an
+                invoice taxable amount of AED 850.
+
+                The document totals reconcile: lineExtensionAmount
+                AED 900, taxExclusiveAmount AED 850,
+                taxInclusiveAmount AED 850 and payableAmount AED 850.
+                The AE VAT breakdown has taxableAmount AED 850,
+                rate 5% and taxAmount AED 0. This zero tax amount is
+                consistent with PINT-AE reverse-charge treatment.
+                The document-level AE allowance rate of 5% is also
+                greater than zero, as required.
+
+                The buyer VAT identifier is supplied. The invoice
+                line also contains a reverse-charge natureCode.
+                However, the supplied code DL8.48.3.1 represents
+                Crude or refined oil, whereas the item is described
+                as Laptop 14 and classified under HS code 847130.
+                The code is therefore semantically inconsistent
+                with the invoiced item. PINT-AE's RCM code list
+                identifies DL8.48.8.2 as Electronic Devices.
+
+                This is a payload classification issue even though
+                the API and outbound Schematron processing accepted
+                the invoice. Seller-profile-dependent requirements
+                cannot be independently verified from this payload.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        HTTP 200; 1 record received, 1 accepted,
+                  0 rejected; status COMPLETED.
+  2 Rules:         API reported invoice validated and captured.
+                  Outbound validation and inbound Schematron
+                  validation passed. The semantic mismatch in the
+                  RCM nature code was not detected by these results.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                  Submission batch no.: BATCH-EEI-00070
+                  Processing batch no.: BATCH-EES-00055
+  5 Receiver:      Inbound INVOICE RECEIVED; C2 AP accepted;
+                  TDD accepted by C5 access point; MLS from C5
+                  reported AP (accepted). Inbound document status:
+                  PROCESSED. Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+REMARKS:        Invoice intake, platform processing and Peppol
+                transmission completed successfully. However, the
+                payload contains an RCM nature-code mismatch:
+                DL8.48.3.1 identifies crude or refined oil, not the
+                described laptop. Successful processing does not
+                establish semantic compliance.
+
+EVIDENCE:       Swagger response: BATCH-EEI-00070 — 1 accepted,
+                0 rejected, status COMPLETED.
+                Platform processing: BATCH-EES-00055 — 1 success,
+                0 failures; record status Sent to FTA.
+                MLS / Document Flow: SBDH
+                ab176892-a322-438e-a63b-05c283b208b1;
+                outbound validation passed, delivery succeeded,
+                C2 AP accepted, C5 TDD accepted and inbound
+                document status PROCESSED.
+
+DEFECT / NOTE:  RCM natureCode DL8.48.3.1 is inconsistent with
+                the laptop item description and HS classification.
+                Transmission succeeded, but the payload has a
+                semantic classification defect.

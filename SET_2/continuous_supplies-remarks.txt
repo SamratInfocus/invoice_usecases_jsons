@@ -1,0 +1,85 @@
+FILE:           continuous_supplies.json
+SCENARIO:       Continuous Supplies
+RULE TESTED:    Continuous supply billing-period details, monthly billing frequency, VAT calculation, discount handling and invoice processing.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint: 1042177970, scheme: 0235.
+                Buyer legal registration ID: 123456, type: TL.
+                Seller profile as configured in the platform.
+
+SENT AS:        invoice no. CONTINUOUS_SUPPLIES-114209-03, issue date 2026-12-11
+                changes made to the original file: Invoice ID was changed
+                because the original invoice ID had already been captured
+                in BATCH-EEI-00051. The updated request was submitted using
+                the changed invoice ID.
+
+PAYLOAD ANALYSIS:
+                The payload includes invoiceStartDate (2026-10-01),
+                invoiceEndDate (2026-10-31) and frequencyOfBilling (MTH),
+                representing a monthly billing period.
+
+                Invoice type code 380 is used. The line calculation is
+                consistent: 10 units × AED 100 = AED 1,000; less the
+                AED 100 discount gives a line extension amount of AED 900.
+                VAT at 5% is AED 45, resulting in a payable amount of AED 945.
+                The tax subtotal and legal monetary totals reconcile with
+                these amounts.
+
+                No arithmetic inconsistency is identified in the supplied
+                updated payload. The API subsequently accepted and captured
+                the updated request.
+
+                The original invoice ID had already been captured in
+                BATCH-EEI-00051. The updated payload was submitted with the
+                changed invoice ID to avoid the duplicate-capture condition.
+
+                The API response's successInvoiceNumbers contains
+                CONTINUOUS_SUPPLIES-114209-089787673, which differs from
+                the invoice ID supplied in the updated payload. The
+                response does not explain this identifier difference.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        1 record received, 1 accepted, 0 rejected.
+                  Batch status: COMPLETED.
+  2 Rules:         Invoice validated and captured, as stated in the API
+                  response. No validation errors reported.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Platform batch processing completed, 1 of 1 successful.
+                  Record-level status: Sent to FTA.
+                  Submission batch no.: BATCH-EEI-00065
+                  Processing batch no.: BATCH-EES-00050
+  5 Receiver:      Receiver acceptance is not independently confirmed for
+                  this invoice. The supplied MLS timeline identifies
+                  INV-E03-N0N01 and events dated 15 December 2026; it
+                  cannot be conclusively correlated with this invoice.
+
+VERDICT:        PASS
+
+REMARKS:        The original invoice ID had already been captured in
+                BATCH-EEI-00051, resulting in a duplicate-capture rejection
+                when it was submitted again. The invoice ID was therefore
+                changed in the updated payload before resubmission.
+                The updated request was successfully accepted and captured
+                under BATCH-EEI-00065. Platform processing reports 1/1
+                successful, with the record-level status Sent to FTA.
+                No payload arithmetic inconsistency was identified.
+                The difference between the submitted invoice ID and the
+                API response's successInvoiceNumbers value is recorded
+                as an evidence observation.
+
+EVIDENCE:       API response: HTTP 200; batchRefId BATCH-EEI-00065;
+                1 accepted, 0 rejected; status COMPLETED.
+                Platform processing: BATCH-EES-00050; 1 of 1 completed;
+                record-level status Sent to FTA.
+                Original attempt: duplicate-capture validation error
+                referencing BATCH-EEI-00051.
+
+DEFECT / NOTE:  API successInvoiceNumbers does not match the invoice ID
+                supplied in the updated payload. The MLS timeline provided
+                does not establish receiver acceptance for this invoice.

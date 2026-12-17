@@ -1,0 +1,89 @@
+FILE:           supply_through_e_commerce.json
+SCENARIO:       Supply Through E-Commerce
+RULE TESTED:    E-Commerce transaction flag and mandatory delivery details, including delivery location identifier and scheme.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and seller profile configured.
+
+SENT AS:        invoice no. SUPPLY_THROUGH_E_COMMERCE-114209-26-01, issue date 2026-12-11
+                changes made to the original file: invoice ID changed from
+                SUPPLY_THROUGH_E_COMMERCE-114209-26 to
+                SUPPLY_THROUGH_E_COMMERCE-114209-26-01; UUID retained.
+
+PAYLOAD ANALYSIS:
+                BTAE-02 is set to 00000010, identifying the E-Commerce
+                transaction scenario. The E-Commerce delivery information
+                is populated: actual delivery date, delivery address, city,
+                subdivision DXB, country AE, and delivery party name.
+
+                The delivery location identifier is ECOM-ADDR-01 with
+                scheme 0088. Scheme 0088 identifies a GLN, but the supplied
+                identifier is not in the 13-digit GLN format. This is a
+                payload-level identifier-format issue.
+
+                Financial calculation reconciles: AED 1,000 gross line
+                amount less AED 100 discount = AED 900 line net/taxable
+                amount. Standard VAT at 5% = AED 45. Tax-inclusive and
+                payable amount = AED 945.
+
+                Payment means code 30 (Credit Transfer) is supplied with
+                payee account details. Buyer endpoint scheme 0235 and UAE
+                subdivision DXB are consistent with the supplied buyer
+                details. Item identifier scheme 0160, commodity code G,
+                and HS classification 847130 are populated.
+
+                Seller master details are not included in the invoice
+                payload and cannot be independently verified here.
+                The original invoice ID was already captured in
+                BATCH-EEI-00046. The updated invoice ID was accepted, but
+                the UUID remained unchanged; this is a duplicate-identity
+                control observation, not by itself a confirmed PINT-AE
+                violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice rejected because it had already been
+                   captured in BATCH-EEI-00046. Updated invoice accepted:
+                   1 accepted, 0 rejected, COMPLETED.
+  2 Rules:          Updated invoice validated and captured by the platform.
+                   Outbound validation passed; inbound Schematron validation
+                   passed.
+  3 XML:            Outbound validation passed. XML was not independently
+                   inspected.
+  4 Transmission:   Sent; receiving access point delivery succeeded.
+                   Submission batch no.: BATCH-EEI-00111
+                   Processing batch no.: BATCH-EES-00078
+                   Success: 1; Failure: 0.
+  5 Receiver:       C2 AP accepted; MLS delivered to C2. TDD accepted by
+                   C5 access point; C5 MLS reported AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+
+REMARKS:        The updated invoice was successfully captured, validated,
+                transmitted, accepted by the C2 and C5 access points, and
+                processed by the receiver. However, the delivery location
+                identifier ECOM-ADDR-01 is inconsistent with scheme 0088,
+                which denotes a GLN. The identifier-format defect remains
+                despite successful platform and network processing.
+
+EVIDENCE:       API response BATCH-EEI-00111: HTTP 200, 1 accepted,
+                0 rejected, COMPLETED.
+                Platform processing BATCH-EES-00078: 1 of 1 completed,
+                Sent to FTA.
+                SBDH: 06cd903a-2c44-41dc-a439-e73f84eaa0d0.
+                Outbound validation passed; Schematron validation passed;
+                C2 AP accepted; TDD accepted by C5; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  Delivery location identifier format does not match scheme
+                0088 (GLN). Seller profile details and the factual basis
+                for the E-Commerce transaction classification were not
+                independently verified. UUID retained after invoice ID
+                change.

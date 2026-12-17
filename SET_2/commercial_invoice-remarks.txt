@@ -1,0 +1,73 @@
+FILE:           commercial_invoice.json
+SCENARIO:       Commercial Invoice — Out-of-Scope / Mixed VAT Categories
+RULE TESTED:    Commercial invoice classification, buyer legal identification, VAT category consistency and document totals.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/sap/external-erp-invoice)
+
+sender:         THE FIRST CHECK ACCOUNTING & BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 1042177970 (scheme 0235), buyer legal
+                registration ID 123456, registration type TL.
+
+SENT AS:        invoice no. COMMERCIAL_INVOICE-114209-02, issue date
+                2026-12-11
+                changes made to the original file: None
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+PAYLOAD ANALYSIS:
+                1. Invoice type code 480 is valid in PINT-AE for
+                   exclusively out-of-scope transactions. However, the
+                   payload contains an S-category standard-rated line
+                   with 5% VAT. This combination is inconsistent with
+                   the PINT-AE requirements for code 480.
+                2. The Commercial Invoice sheet in the supplied Excel
+                   specifies E/O VAT categories and records code 380
+                   with an out-of-scope profile. The supplied payload
+                   does not follow this scenario mapping.
+                3. The O-category VAT rate is populated as 0 in both
+                   the invoice line and tax breakdown. PINT-AE does not
+                   require a VAT rate for category O.
+                4. Financial calculations reconcile:
+                   line amounts AED 150,000 + AED 1,000;
+                   VAT AED 50; payable AED 151,050.
+                5. Buyer legal registration ID and TL type are
+                   provided. No additional JSON property is established
+                   as necessary from the reviewed evidence.
+
+ACTUAL BY LAYER
+  1 Intake:        1 record received; 0 accepted and 1 rejected.
+  2 Rules:         Validation failed because invoiceTypeCode 480 is
+                   not supported by the current EMTEJA integration.
+  3 XML:           XML generation not reached/confirmed.
+  4 Transmission:  Failed at intake validation; no FTA submission.
+                  Submission batch no.: Not created
+                  Processing batch no.: BATCH-EEI-00063
+  5 Receiver:      No receiver-side status available.
+
+VERDICT:        FAIL
+REMARKS:        The invoice was rejected during EMTEJA intake validation.
+                The API reported that invoice type code 480 is not
+                supported and listed 261, 380, 381 and 389 as supported
+                codes. Independent payload analysis also identified
+                an inconsistency between code 480 and the S-category
+                standard-rated line. The O-category rate is populated
+                although PINT-AE does not require it. Document totals
+                reconcile. No FTA transmission or receiver delivery
+                occurred.
+
+EVIDENCE:       API HTTP 200; batch reference BATCH-EEI-00063;
+                totalRecordsReceived: 1; acceptedRecords: 0;
+                rejectedRecords: 1; successCount: 0; failureCount: 1.
+                Error: "invoiceTypeCode '480' is not supported yet;
+                supported: 261, 380, 381, 389".
+                Platform status: Failed; 0 of 1 completed;
+                no submission batch created.
+
+DEFECT / NOTE:  Payload classification inconsistency: invoice type
+                480 is combined with an S-category standard-rated line.
+                EMTEJA integration also does not currently support
+                invoice type 480, although it is defined in PINT-AE.
+                Excel Commercial Invoice mapping and current official
+                UAE guidance require separate review.

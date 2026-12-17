@@ -1,0 +1,97 @@
+FILE:           doc_level_charge_e_category
+SCENARIO:       Document Level Charge - E Category
+RULE TESTED:    Document-level charge with exempt VAT category, exemption reason, tax breakdown, financial totals and transmission.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970; buyer TRN and
+                legal registration details supplied in payload.
+                Seller profile details not independently supplied.
+
+SENT AS:        invoice no. DOC_LEVEL_CHARGE_E_CATEGORY-114209-11-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                The payload contains one S-category invoice line and
+                one E-category document-level freight charge.
+
+                Financial calculation:
+                Line gross amount: AED 1,000
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Add E-category charge: AED 50
+                Tax-exclusive amount: AED 950
+                S-category VAT: AED 45
+                E-category tax: AED 0
+                Payable amount: AED 995
+                All supplied financial totals reconcile.
+
+                PINT-AE E-category document-level charge rate of 0%
+                is consistent with ALIGNED-IBRP-E-07. The E-category
+                tax breakdown, however, contains percent: 0.
+                PINT-AE IBR-121-AE requires the E-category VAT
+                breakdown rate to be omitted.
+
+                Semantic mismatch: the document-level charge is
+                described as Freight charge and relates to a laptop,
+                but its exemption reason is DL8.46.4 - Local passenger
+                transport. The reason does not describe the charge
+                or the underlying transaction. PINT-AE release notes
+                for the E-category charge example also specify a
+                matching item name and description for this exemption
+                treatment.
+
+                The original invoice ID was already captured in
+                BATCH-EEI-00046. The updated invoice uses a different
+                ID but retains the same UUID. This is an invoice
+                identity/duplicate-control observation; it is not
+                recorded as a confirmed Schematron violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice ID rejected because it was already
+                   captured in BATCH-EEI-00046. Updated invoice accepted
+                   under BATCH-EEI-00078.
+  2 Rules:         Platform processing completed; outbound validation
+                   and inbound Schematron validation passed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00078
+                   Processing batch no.: BATCH-EES-00060
+  5 Receiver:      C2 MLS: AP (accepted).
+                   C5 TDD accepted by C5 access point.
+                   MLS from C5: AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+
+REMARKS:        Updated invoice was successfully processed and
+                transmitted. Receiving access-point events and
+                inbound document processing are confirmed. However,
+                the payload contains an E-category tax-breakdown rate
+                field that must be omitted and an exemption reason
+                that does not match the freight/laptop transaction.
+
+EVIDENCE:       Original duplicate-capture rejection:
+                BATCH-EEI-00046
+                Updated submission: BATCH-EEI-00078
+                Processing batch: BATCH-EES-00060
+                SBDH: 0c0a6432-a910-4f1f-9286-f98270c58ec2
+                Outbound validation passed; AS4 send succeeded.
+                C2 AP accepted; C5 TDD accepted; C5 MLS AP accepted.
+                Inbound document status: PROCESSED.
+
+DEFECT / NOTE:  E-category tax breakdown contains percent: 0, which
+                must be omitted. Exemption reason DL8.46.4
+                (Local passenger transport) is semantically
+                inconsistent with the freight charge for a laptop.
+                Updated invoice ID differs from the original, but
+                UUID remains unchanged.

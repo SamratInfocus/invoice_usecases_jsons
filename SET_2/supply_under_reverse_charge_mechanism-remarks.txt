@@ -1,0 +1,106 @@
+FILE:           supply_under_reverse_charge_mechanism.json
+SCENARIO:       Supply Under Reverse Charge Mechanism
+RULE TESTED:    UAE reverse-charge VAT category, applicable goods/services
+                nature code, and zero VAT amount for an eligible RCM supply.
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970 and seller profile configured.
+
+SENT AS:        invoice no. SUPPLY_UNDER_REVERSE_CHARGE_MECHAN-114209-27-01,
+                issue date 2026-12-11
+                changes made to the original file: invoice ID changed from
+                SUPPLY_UNDER_REVERSE_CHARGE_MECHAN-114209-27 to
+                SUPPLY_UNDER_REVERSE_CHARGE_MECHAN-114209-27-01;
+                UUID retained.
+
+PAYLOAD ANALYSIS:
+                BTAE-02 is set to 00000000, consistent with the
+                workbook's Reverse Charge Mechanism scenario mapping.
+
+                The invoice line and tax breakdown use VAT category AE
+                (Reverse charge), with a 5% rate and zero tax amount.
+                This is structurally consistent with the PINT-AE
+                reverse-charge treatment.
+
+                However, the item is described as a Laptop 14-inch,
+                16 GB RAM, while its natureCode is DL8.48.3.1
+                (Crude or refined oil). This does not match the item.
+                For electronic devices, including computers, the
+                applicable PINT-AE goods-type code is DL8.48.8.2
+                (Electronic Devices). This is a confirmed
+                classification mismatch.
+
+                Financial calculation reconciles: AED 1,000 gross
+                line amount less AED 100 discount = AED 900 line
+                net/taxable amount. Reverse-charge VAT amount = AED 0.
+                Tax-inclusive and payable amount = AED 900.
+
+                Buyer VAT identifier 104217797000003 and VAT scheme
+                are supplied. Item standard identifier scheme 0160,
+                commodity code G, and HS classification 847130 are
+                populated.
+
+                The payload does not establish the substantive
+                eligibility conditions for applying RCM to electronic
+                devices. The recipient's intended resale or use in
+                production/manufacturing, written declarations, and
+                supplier verification/retention evidence cannot be
+                confirmed from the supplied payload.
+
+                Seller master details are not included in the invoice
+                JSON and cannot be independently verified.
+                The original invoice ID was already captured in
+                BATCH-EEI-00046. The updated invoice ID was accepted,
+                but the UUID remained unchanged; this is a duplicate-
+                identity control observation, not by itself a confirmed
+                PINT-AE violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        Original invoice rejected because it had already been
+                   captured in BATCH-EEI-00046. Updated invoice accepted:
+                   1 accepted, 0 rejected, COMPLETED.
+  2 Rules:          Updated invoice validated and captured by the platform.
+                   Outbound validation passed; inbound Schematron validation
+                   passed.
+  3 XML:            Outbound validation passed. XML was not independently
+                   inspected.
+  4 Transmission:   Sent; receiving access point delivery succeeded.
+                   Submission batch no.: BATCH-EEI-00114
+                   Processing batch no.: BATCH-EES-00080
+                   Success: 1; Failure: 0.
+  5 Receiver:       C2 AP accepted; MLS delivered to C2. TDD accepted by
+                   C5 access point; C5 MLS reported AP (accepted).
+                   Inbound document status: PROCESSED.
+                   Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+
+REMARKS:        The updated invoice was successfully captured, validated,
+                transmitted, accepted by the C2 and C5 access points, and
+                processed by the receiver. However, the supplied RCM
+                nature code DL8.48.3.1 represents crude/refined oil,
+                whereas the invoice item is a laptop. The nature code
+                therefore does not correctly classify the supplied item.
+                Actual eligibility for the electronic-device RCM treatment
+                also remains unverified.
+
+EVIDENCE:       API response BATCH-EEI-00114: HTTP 200, 1 accepted,
+                0 rejected, COMPLETED.
+                Platform processing BATCH-EES-00080: 1 of 1 completed,
+                Sent to FTA.
+                SBDH: 80368ad0-7cf2-4cba-88ea-82de6aa31bb9.
+                Outbound validation passed; Schematron validation passed;
+                C2 AP accepted; TDD accepted by C5; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  Confirmed mismatch between laptop item description and
+                RCM nature code DL8.48.3.1. Electronic-device RCM
+                eligibility and supporting declarations were not
+                independently verified. UUID retained after invoice ID
+                change.

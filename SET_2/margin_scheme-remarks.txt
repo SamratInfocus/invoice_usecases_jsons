@@ -1,0 +1,99 @@
+
+FILE:           margin_scheme
+SCENARIO:       Margin Scheme
+RULE TESTED:    Profit Margin Scheme transaction flag, VAT category, VAT rate and zero tax treatment
+
+ENVIRONMENT:    dev-api.emteja.com, external mode (end point: POST
+                /api/v1/integration/{source}/{entity}) Unified Integration API
+
+sender:         THE FIRST CHECK ACCOUNTING AND BOOK KEEPING
+
+PRECONDITIONS:  Buyer endpoint 0235:1042177970; buyer profile
+                Infocus Technologies LLC FZ. Seller profile details
+                are not included in the supplied payload.
+
+SENT AS:        invoice no. MARGIN_SCHEME-114209-16-01, issue date 2026-12-11
+                changes made to the original file: invoice ID changed
+                because the original invoice ID was already captured in
+                BATCH-EEI-00046. UUID remained unchanged.
+
+PAYLOAD ANALYSIS:
+                Transaction flag 00100000 correctly identifies the
+                Profit Margin Scheme scenario.
+
+                Invoice type code 380 is used. Line VAT category N
+                with rate 5% is consistent with current PINT-AE
+                IBR-116-AE, which requires the Standard rate additional
+                VAT category for Margin Scheme invoice lines.
+                The tax breakdown also uses category N, taxable amount
+                AED 900 and tax amount AED 0. This is consistent with
+                the applicable PINT-AE Margin Scheme treatment.
+
+                Financial calculation:
+                Gross line amount: AED 1,000 (10 × AED 100)
+                Less line discount: AED 100
+                Line net amount: AED 900
+                Taxable amount: AED 900
+                Tax amount: AED 0
+                Payable amount: AED 900
+                The supplied line amount, tax breakdown and document
+                totals reconcile.
+
+                The supplied workbook lists VATMS-SH, VATMS-WA and
+                VATMS-CA as Margin Scheme line-item categories, whereas
+                current PINT-AE IBR-116-AE specifies the Standard rate
+                additional VAT category. This is recorded as a
+                workbook-versus-current-PINT-AE mapping discrepancy.
+
+                The item is described as a Laptop 14-inch, but the
+                payload does not establish whether it is second-hand
+                or otherwise eligible for the UAE Profit Margin Scheme.
+                The required acquisition and input-tax conditions
+                cannot be verified from the supplied invoice data.
+
+                The original invoice ID was already captured in
+                BATCH-EEI-00046. The updated invoice ID differs, but
+                the UUID remains unchanged. This is a duplicate
+                document-identity/control observation, not a confirmed
+                PINT-AE validation violation.
+
+EXPECTED:       accepted, XML generated, sent to FTA, received by buyer
+
+ACTUAL BY LAYER
+  1 Intake:        HTTP 200; 1 record received, 1 accepted, 0 rejected.
+                   Status COMPLETED. Validated and captured.
+  2 Rules:         Outbound validation passed; inbound Schematron
+                   validation passed.
+  3 XML:           XML generation not independently confirmed.
+  4 Transmission:  Sent to FTA; 1 success, 0 failures.
+                   Submission batch no.: BATCH-EEI-00088
+                   Processing batch no.: BATCH-EES-00066
+  5 Receiver:      Inbound invoice received from 0235:1050631629.
+                   Receiving access point returned AP (accepted).
+                   TDD accepted by C5 access point; MLS from C5
+                   returned AP (accepted). Inbound document status:
+                   PROCESSED. Receiver endpoint: 0235:1042177970.
+
+VERDICT:        FAIL
+
+REMARKS:        The updated invoice was successfully validated,
+                captured and transmitted. The receiving access point
+                and C5 returned acceptance statuses. However, the
+                payload does not establish the underlying goods'
+                eligibility for the UAE Profit Margin Scheme. The
+                workbook and current PINT-AE line-category mapping
+                also differ and require clarification.
+
+EVIDENCE:       API batch BATCH-EEI-00088: 1 accepted, 0 rejected.
+                Processing batch BATCH-EES-00066: 1 success,
+                0 failures; record status Sent to FTA.
+                SBDH: cb83026d-034c-4756-9a87-0d9f2b802f76.
+                Schematron validation passed; C2 AP accepted;
+                C5 TDD accepted; C5 MLS AP accepted;
+                inbound document PROCESSED.
+
+DEFECT / NOTE:  Margin Scheme eligibility is not established by the
+                supplied payload. Workbook line-category mapping
+                differs from current PINT-AE IBR-116-AE.
+                Invoice ID changed after duplicate capture, but UUID
+                remained unchanged.
