@@ -9,6 +9,7 @@ Website: [https://emteja.com/](https://emteja.com/)
 ## Quick Links
 
 - [Folder Layout](#folder-layout)
+- [File-wise README Guides](#file-wise-readme-guides)
 - [PINT AE Transaction Type Codes](#pint-ae-transaction-type-codes)
 - [Official PINT AE Codelist Links](#official-pint-ae-codelist-links)
 - [PINT AE Rules Matrix](#pint-ae-rules-matrix)
@@ -22,6 +23,13 @@ Website: [https://emteja.com/](https://emteja.com/)
 - `SET_2/` — regenerated one-file-per-use-case JSON payloads plus:
   - `all_invoice_variations_bulk_request.json`
   - `all_invoice_variations_bulk_response.json`
+
+## File-wise README Guides
+
+For detailed file-by-file explanation of each payload, business rule, and important key usage, see:
+
+- [`SET_1/README.md`](SET_1/README.md) — original payload set with functional/developer notes per JSON file.
+- [`SET_2/README.md`](SET_2/README.md) — regenerated payload set, including bulk request/response notes.
 
 Payloads use the `StandardInvoiceDTO` JSON shape consumed by the External ERP intake flow. The company `SELF` seller profile is normally resolved by the backend, so the use-case JSONs focus on invoice header, buyer/customer, payment, tax totals, and line details.
 
